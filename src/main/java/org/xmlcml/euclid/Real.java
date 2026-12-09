@@ -18,7 +18,8 @@ package org.xmlcml.euclid;
 
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Real supports various utilities for real numbers Use Double where you want a
@@ -27,7 +28,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public abstract class Real implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(Real.class);
+    final static Logger LOG = LoggerFactory.getLogger(Real.class);
     /** standard for equality of numbers */
     static double epsx = 0.0000000001;
     /**
@@ -292,7 +293,7 @@ public abstract class Real implements EuclidConstants {
      */
     public static void printArray(double[] a) {
         for (int i = 0; i < a.length; i++) {
-            LOG.info(a[i] + S_SPACE);
+            LOG.info("{}{}", a[i], S_SPACE);
         }
         LOG.info("");
     }

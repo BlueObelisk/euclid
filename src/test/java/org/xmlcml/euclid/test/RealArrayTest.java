@@ -21,12 +21,13 @@ import static org.xmlcml.euclid.EuclidConstants.S_EMPTY;
 
 import java.util.Iterator;
 
-import org.apache.log4j.Logger;
 import org.hamcrest.CoreMatchers;
 import org.hamcrest.MatcherAssert;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ArrayBase.Trim;
 import org.xmlcml.euclid.EuclidConstants;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -45,7 +46,7 @@ import org.xmlcml.euclid.RealRange;
  */
 public class RealArrayTest {
 
-	private final static Logger LOG = Logger.getLogger(RealArrayTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(RealArrayTest.class);
 	RealArray a0;
 	RealArray a1;
 
@@ -118,13 +119,13 @@ public class RealArrayTest {
 	public void testScaleAndInterpolateLarge() {
 		RealArray arrayRef = new RealArray(new double[]{2., 15., 100., 40., 3.});
 		RealArray array = new RealArray(arrayRef);
-		LOG.trace(array);
+		LOG.trace("{}", array);
 		RealArray array0 = array.scaleAndInterpolate(8);
-		LOG.trace(array0);
+		LOG.trace("{}", array0);
 		DoubleTestBase.assertEquals("5->8", new double[]{2.0,7.2,15.0,83.0,88.0,40.0,17.8,3.0}, array0.getArray(), 0.1);
 		array = new RealArray(arrayRef);
 		array0 = array.scaleAndInterpolate(4);
-		LOG.trace(array0);
+		LOG.trace("{}", array0);
 		DoubleTestBase.assertEquals("5->3", new double[]{2.0, 3.75, 61.25, 83.0}, array0.getArray(), 0.1);
 	}
 	

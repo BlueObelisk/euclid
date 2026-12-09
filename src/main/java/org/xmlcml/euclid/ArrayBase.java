@@ -16,7 +16,8 @@
 
 package org.xmlcml.euclid;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * super class of array methods
@@ -24,7 +25,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public abstract class ArrayBase implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(ArrayBase.class);
+    final static Logger LOG = LoggerFactory.getLogger(ArrayBase.class);
     /** */
     public enum Trim {
         /** */

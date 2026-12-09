@@ -18,7 +18,8 @@
  */
 package org.xmlcml.stml.attribute;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.stml.STMLAttribute;
 import org.xmlcml.stml.STMLConstants;
 
@@ -34,7 +35,7 @@ public class AttributeFactory implements STMLConstants {
 	private static final String SCALAR = "scalar";
 	private static final String ARRAY = "array";
 	
-	final static Logger LOG = Logger.getLogger(AttributeFactory.class);
+	final static Logger LOG = LoggerFactory.getLogger(AttributeFactory.class);
 	
     // singleton
     /** singleton attribute factory */

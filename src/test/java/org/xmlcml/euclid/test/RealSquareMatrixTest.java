@@ -18,11 +18,11 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidTestUtils;
 import org.xmlcml.euclid.RealArray;
@@ -37,7 +37,7 @@ import org.xmlcml.euclid.RealSquareMatrix;
  */
 public class RealSquareMatrixTest extends MatrixTest {
 
-	private final static Logger LOG = Logger.getLogger(RealSquareMatrixTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(RealSquareMatrixTest.class);
 
 	RealSquareMatrix m0;
 	RealSquareMatrix m1;
@@ -51,7 +51,6 @@ public class RealSquareMatrixTest extends MatrixTest {
 	@Before
 	public void setUp() throws Exception {
 		super.setUp();
-		LOG.setLevel(Level.WARN);
 		m0 = new RealSquareMatrix();
 		m1 = new RealSquareMatrix(3);
 		m2 = new RealSquareMatrix(3, new double[] { 11., 12., 13., 21., 22.,

@@ -16,7 +16,8 @@
 
 package org.xmlcml.euclid;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Int supports various utilities for integers Use Integer where you want a
@@ -25,7 +26,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public abstract class Int implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(Int.class);
+    final static Logger LOG = LoggerFactory.getLogger(Int.class);
     /**
      * set an array to zero
      * 
@@ -57,7 +58,7 @@ public abstract class Int implements EuclidConstants {
      */
     public static void printArray(int[] a) {
         for (int i = 0; i < a.length; i++) {
-            LOG.info(a[i] + EC.S_SPACE);
+            LOG.info("{}{}", a[i], EC.S_SPACE);
         }
         LOG.info("");
     }

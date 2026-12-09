@@ -43,7 +43,8 @@ import nu.xom.XPathContext;
 import nu.xom.canonical.Canonicalizer;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Util;
 
 /**
@@ -58,7 +59,7 @@ import org.xmlcml.euclid.Util;
  */
 public abstract class XMLUtil implements XMLConstants {
 
-	private static Logger LOG = Logger.getLogger(XMLUtil.class);
+	private static Logger LOG = LoggerFactory.getLogger(XMLUtil.class);
 
 	private static final  String DOCTYPE = "\\<\\!DOCTYPE[^\\>]*\\>";
 	public  final  static String DTD     = ".dtd\">";
@@ -705,7 +706,7 @@ public abstract class XMLUtil implements XMLConstants {
 			throw new RuntimeException("Parsing failed: "+refNodeXML);
 		}
 		String message = equalsCanonically(refElement, testElement, stripWhite, "/");
-		LOG.trace("EQCAN "+message);
+		LOG.trace("EQCAN {}", message);
 		return message;
 	}
 	
@@ -920,7 +921,7 @@ public abstract class XMLUtil implements XMLConstants {
 				}
 			}
 		}
-		LOG.trace("ATT MS "+message);
+		LOG.trace("ATT MS {}", message);
 		return message;
 	}
 	
@@ -997,7 +998,7 @@ public abstract class XMLUtil implements XMLConstants {
 				message = "PI targets at ("+xpath+") differ: "+refTarget+" != "+testTarget;
 			}
 		} else {
-			LOG.warn("Unknown XML element in comparison: "+refNode.getClass());
+			LOG.warn("Unknown XML element in comparison: {}", refNode.getClass());
 		}
 		return message;
 	}

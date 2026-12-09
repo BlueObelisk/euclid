@@ -32,7 +32,8 @@ import nu.xom.ProcessingInstruction;
 import nu.xom.Serializer;
 import nu.xom.Text;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Util;
 import org.xmlcml.stml.attribute.AttributeFactory;
 import org.xmlcml.stml.attribute.DelimiterAttribute;
@@ -54,7 +55,7 @@ import org.xmlcml.xml.XMLUtil;
  */
 public class STMLElement extends Element implements XMLConstants {
 
-	private final static Logger LOG = Logger.getLogger(STMLElement.class);
+	private final static Logger LOG = LoggerFactory.getLogger(STMLElement.class);
 	
     final static String ID = "id";
 

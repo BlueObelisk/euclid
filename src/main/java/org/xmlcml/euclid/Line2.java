@@ -16,7 +16,8 @@
 
 package org.xmlcml.euclid;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** line
  * determined by one point (R) and a vector (V)
@@ -27,7 +28,7 @@ import org.apache.log4j.Logger;
  *
  */
 public class Line2 implements EuclidConstants {
-	private static Logger LOG = Logger.getLogger(Line2.class);
+	private static Logger LOG = LoggerFactory.getLogger(Line2.class);
 
 	public final static Line2 XAXIS = new Line2(new Real2(0.0, 0.0), new Real2(1.0, 0.0));
 	public final static Line2 YAXIS = new Line2(new Real2(0.0, 0.0), new Real2(0.0, 1.0));
@@ -57,7 +58,7 @@ public class Line2 implements EuclidConstants {
 	private void createVector() {
 		vector = new Vector2(to.subtract(from));
 		if (vector.getLength() < Real.EPS) {
-			LOG.trace("line has coincident points: "+from+" ... "+to);
+			LOG.trace("line has coincident points: {} ... {}", from, to);
 		}
 	}
 	
@@ -204,9 +205,9 @@ public class Line2 implements EuclidConstants {
 	public double getDistanceFromPoint(Real2 point) {
 		//FIXME for lines parallel to axis
 		getUnitVector();
-		LOG.trace(unitVector);
+		LOG.trace("{}", unitVector);
 		Vector2 w = new Vector2(point.subtract(from));
-		LOG.trace(w);
+		LOG.trace("{}", w);
 		return unitVector.getPerpProduct(w);
 	}
 
@@ -220,9 +221,9 @@ public class Line2 implements EuclidConstants {
 	 */
 	public double getSignedDistanceFromPoint(Real2 point) {
 		getUnitVector();
-		LOG.trace(unitVector);
+		LOG.trace("{}", unitVector);
 		Vector2 w = new Vector2(point.subtract(from));
-		LOG.trace(w);
+		LOG.trace("{}", w);
 		return unitVector.getPerpProduct(w);
 	}
 

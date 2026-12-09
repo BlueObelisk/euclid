@@ -15,11 +15,12 @@
  */
 package org.xmlcml.euclid;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Bivariate {
 
-	private final static Logger LOG = Logger.getLogger(Bivariate.class);
+	private final static Logger LOG = LoggerFactory.getLogger(Bivariate.class);
 	
 	private Real2Array real2Array;
 	private Double slope;
@@ -79,10 +80,10 @@ public class Bivariate {
 	
 	public RealArray getNormalizedResiduals() {
 		getResiduals();
-		LOG.trace("R> "+residuals.format(2));
+		LOG.trace("R> {}", residuals.format(2));
 		Univariate univariate = new Univariate(residuals);
 		RealArray normalisedResiduals = univariate.getNormalizedValues();
-		LOG.trace("N> "+normalisedResiduals.format(2));
+		LOG.trace("N> {}", normalisedResiduals.format(2));
 		return normalisedResiduals;
 	}
 }

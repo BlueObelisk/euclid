@@ -15,7 +15,8 @@
  */
 package org.xmlcml.stml;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.xml.XMLConstants;
 
 import nu.xom.Attribute;
@@ -36,7 +37,7 @@ import nu.xom.NamespaceConflictException;
  */
 public class STMLAttribute extends Attribute implements XMLConstants {
 
-    final static Logger logger = Logger.getLogger(STMLAttribute.class);
+    final static Logger logger = LoggerFactory.getLogger(STMLAttribute.class);
 
 	public static final String CONSTANT_TO_SI = "constantToSI";
     public final static String CONVENTION = "convention";

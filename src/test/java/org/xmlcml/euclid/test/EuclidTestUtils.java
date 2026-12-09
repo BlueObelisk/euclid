@@ -16,11 +16,12 @@
 
 package org.xmlcml.euclid.test;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class EuclidTestUtils {
 	/** logger */
-	private final static Logger LOG = Logger.getLogger(EuclidTestUtils.class);
+	private final static Logger LOG = LoggerFactory.getLogger(EuclidTestUtils.class);
 	public final static String BASE_RESOURCE = "org/xmlcml/euclid";
 
 }

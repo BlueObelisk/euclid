@@ -18,7 +18,8 @@ package org.xmlcml.euclid;
 
 import java.awt.geom.AffineTransform;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 2-D transformation matrix class
@@ -48,7 +49,7 @@ import org.apache.log4j.Logger;
  * @author PMR 20 August 2003
  */
 public class Transform2 extends RealSquareMatrix {
-    final static Logger LOG = Logger.getLogger(Transform2.class.getName());
+    final static Logger LOG = LoggerFactory.getLogger(Transform2.class.getName());
     /** type */
     public enum Type {
         /** */
@@ -555,7 +556,7 @@ public class Transform2 extends RealSquareMatrix {
     			ang = new Angle(0);
     		}
     	} else {
-    		LOG.trace("TRANSFORM "+this.toString());
+    		LOG.trace("TRANSFORM {}", this.toString());
     		ang = null;
     	}
     	return ang;

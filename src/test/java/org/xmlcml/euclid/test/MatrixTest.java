@@ -22,10 +22,10 @@ import static org.xmlcml.euclid.EC.S_RBRAK;
 import static org.xmlcml.euclid.test.EuclidTestBase.getAssertFormat;
 import junit.framework.Assert;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Int;
 import org.xmlcml.euclid.IntMatrix;
 import org.xmlcml.euclid.Real;
@@ -39,7 +39,7 @@ import org.xmlcml.euclid.RealMatrix;
  */
 public class MatrixTest {
 
-	private final static Logger LOG = Logger.getLogger(MatrixTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(MatrixTest.class);
 
 	/**
 	 * setup.
@@ -48,7 +48,6 @@ public class MatrixTest {
 	 */
 	@Before
 	public void setUp() throws Exception {
-		LOG.setLevel(Level.WARN);
 	}
 
 	/**

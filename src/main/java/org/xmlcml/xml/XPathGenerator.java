@@ -15,8 +15,8 @@
  */
 package org.xmlcml.xml;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import nu.xom.Attribute;
 import nu.xom.Element;
@@ -46,10 +46,7 @@ import nu.xom.ParentNode;
 public class XPathGenerator {
 
 	
-	private static final Logger LOG = Logger.getLogger(XPathGenerator.class);
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
+	private static final Logger LOG = LoggerFactory.getLogger(XPathGenerator.class);
 	
 	private static final String NAME = "name";
 	private static final String ID = "id";
