@@ -19,7 +19,8 @@ import java.io.IOException;
 import java.io.Writer;
 import java.text.DecimalFormat;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * rectangular real number matrix class RealMatrix represents a rectangular
@@ -35,7 +36,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public class RealMatrix implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(RealMatrix.class);
+    final static Logger LOG = LoggerFactory.getLogger(RealMatrix.class);
     /**
      * number of rows
      */
@@ -1647,40 +1648,40 @@ public class RealMatrix implements EuclidConstants {
     
 	public RealMatrix createMatrixWithOriginShifted(double deltax, double deltay) {
 		RealMatrix newMatrix = new RealMatrix(this.rows, this.cols, 0.0);
-		LOG.trace(this.rows+"/"+this.cols);
+		LOG.trace("{}/{}", this.rows, this.cols);
 		for (int irow = 0; irow < rows; irow++) {
 			RealArray rowData = extractRowData(irow);
-			LOG.trace(rowData);
+			LOG.trace("{}", rowData);
 			rowData = rowData.shiftOriginToRight(deltax);
 			newMatrix.replaceRowData(irow, rowData);
 		}
-		LOG.trace(">> "+newMatrix);
+		LOG.trace(">> {}", newMatrix);
 		for (int jcol = 0; jcol < cols; jcol++) {
 			RealArray columnData = newMatrix.extractColumnData(jcol);
 			columnData = columnData.shiftOriginToRight(deltay);
 			newMatrix.replaceColumnData(jcol, columnData);
 		}
-		LOG.trace(newMatrix.format(2));
+		LOG.trace("{}", newMatrix.format(2));
 		return newMatrix;
 	}
 	
 	public RealMatrix scaleAndInterpolate(int newRows, int newCols) {
 		RealMatrix midMatrix = new RealMatrix(this.rows, newCols, 0.0);
-		LOG.trace(this.rows+"/"+this.cols);
+		LOG.trace("{}/{}", this.rows, this.cols);
 		for (int irow = 0; irow < rows; irow++) {
 			RealArray rowData = extractRowData(irow);
-			LOG.trace(rowData);
+			LOG.trace("{}", rowData);
 			rowData = rowData.scaleAndInterpolate(newCols);
 			midMatrix.replaceRowData(irow, rowData);
 		}
-		LOG.trace(">> "+midMatrix);
+		LOG.trace(">> {}", midMatrix);
 		RealMatrix newMatrix = new RealMatrix(newRows, newCols, 0.0);
 		for (int jcol = 0; jcol < newCols; jcol++) {
 			RealArray columnData = midMatrix.extractColumnData(jcol);
 			columnData = columnData.scaleAndInterpolate(newRows);
 			newMatrix.replaceColumnData(jcol, columnData);
 		}
-		LOG.trace(newMatrix.format(2));
+		LOG.trace("{}", newMatrix.format(2));
 		return newMatrix;
 	}
 }

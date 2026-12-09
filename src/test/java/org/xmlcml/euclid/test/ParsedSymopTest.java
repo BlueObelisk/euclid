@@ -17,14 +17,15 @@ package org.xmlcml.euclid.test;
 
 import junit.framework.Assert;
 
-import org.apache.log4j.Logger;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ParsedSymop;
 import org.xmlcml.euclid.Transform3;
 
 public class ParsedSymopTest {
 
-	private final static Logger LOG = Logger.getLogger(ParsedSymopTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(ParsedSymopTest.class);
 
 	@Test
 	public void parseXYZ() {

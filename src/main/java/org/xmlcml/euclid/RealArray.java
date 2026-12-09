@@ -19,7 +19,8 @@ import java.text.DecimalFormat;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * array of doubles
@@ -46,7 +47,7 @@ import org.apache.log4j.Logger;
  */
 public class RealArray extends ArrayBase implements Iterable<Double> {
 	
-    final static Logger LOG = Logger.getLogger(RealArray.class);
+    final static Logger LOG = LoggerFactory.getLogger(RealArray.class);
     /** filter */
     public enum Filter {
         /** */
@@ -1314,9 +1315,9 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
      *            elements to append
      */
     public void addArray(RealArray f) {
-        LOG.trace("COPY0 "+array.length+"//"+nelem+"/"+f.nelem+"/"+array.length);
+        LOG.trace("COPY0 {}//{}/{}/{}", array.length, nelem, f.nelem, array.length);
         makeSpace(nelem + f.nelem);
-        LOG.trace("COPY1 "+array.length+"//"+nelem+"/"+f.nelem+"/"+array.length);
+        LOG.trace("COPY1 {}//{}/{}/{}", array.length, nelem, f.nelem, array.length);
         System.arraycopy(f.array, 0, array, nelem, f.nelem);
         nelem += f.nelem;
     }
@@ -1982,17 +1983,17 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 			offset--;
 			delta--;
 		}
-		LOG.trace(offset+" "+delta);
+		LOG.trace("{} {}", offset, delta);
 		for (int i = 0; i < nelem; i++) {
 			int index0 = i - offset +1;
 			int index1 = index0 - 1;
 			double previousValue = getValueCorrectedForEnds(index1);
 			double thisValue = getValueCorrectedForEnds(index0);
-			LOG.trace(i+" "+previousValue+" "+thisValue);
+			LOG.trace("{} {} {}", i, previousValue, thisValue);
 			double newValue = previousValue * (1.0-delta) + thisValue * delta;
 			newArray.setElementAt(i, newValue);
 		}
-		LOG.trace("newArray: "+newArray.format(2)+"\n");
+		LOG.trace("newArray: {}\n", newArray.format(2));
 		
 		return newArray;
 	}
@@ -2015,7 +2016,7 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 		double pixelScale = 1.0;
 //		double old2NewScale = 1.0;
 		for (int iold = 0; iold < nelem; iold++) {
-			LOG.trace("===="+iold+"====");
+			LOG.trace("===={}====", iold);
 			double value = this.elementAt(iold) * pixelScale;
 			// partial chunk at LH end
 			if (old2NewScale < 1) {
@@ -2024,7 +2025,7 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 				scaleManyToFew(newNelem, newArray, old2NewScale, iold, value);
 			}
 		}
-		LOG.trace("newArray: "+newArray.format(2)+"\n");
+		LOG.trace("newArray: {}\n", newArray.format(2));
 		
 		return newArray;
 	}
@@ -2037,10 +2038,10 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 		if (intUpperNew == intLowerNew) intUpperNew++;
 		lowerNew = intLowerNew * old2NewScale;
 		upperNew = intUpperNew * old2NewScale;
-		LOG.trace(lowerNew+" "+upperNew);
+		LOG.trace("{} {}", lowerNew, upperNew);
 		if (lowerNew <= iold && upperNew >= iold+1) {
 			newArray.array[intLowerNew] += value;
-			LOG.trace("complete "+intLowerNew+" "+value);
+			LOG.trace("complete {} {}", intLowerNew, value);
 		} else {
 			double delta = 0;
 			int index = -1;
@@ -2053,7 +2054,7 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 			}
 			newArray.array[index] += value * delta;
 			if (index < newNelem -1) newArray.array[index + 1] += value * (1.0 - delta);
-			LOG.trace("split "+index+" "+delta+" "+value);
+			LOG.trace("split {} {} {}", index, delta, value);
 		}
 	}
 	private void scaleFewToMany(RealArray newArray, double old2NewScale, int iold,
@@ -2064,17 +2065,17 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 		int intUpperNew = (int) upperNew;
 		if (intLowerNew + 1 < upperNew) {
 			double delta = value * (intLowerNew + 1 - lowerNew);
-			LOG.trace("deltalow: "+Util.format(delta, 2));
+			LOG.trace("deltalow: {}", Util.format(delta, 2));
 			newArray.array[intLowerNew] += delta;
 		}
 // these are complete chunks of value
 		for (int middle = intLowerNew + 1; middle < intUpperNew; middle++) {
-			LOG.trace("deltamid: "+Util.format(value, 2));
+			LOG.trace("deltamid: {}", Util.format(value, 2));
 			newArray.array[middle] += value;
 		}
 		if (intUpperNew < upperNew) {
 			double delta = value * (upperNew - intUpperNew);
-			LOG.trace("deltahi: "+Util.format(delta, 2));
+			LOG.trace("deltahi: {}", Util.format(delta, 2));
 			newArray.array[intUpperNew] += delta;
 		}
 	}
@@ -2115,7 +2116,7 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 			delta--;
 		}
 		double scale = Math.abs(delta);
-		LOG.debug("this: "+this+" "+offset+" "+Util.format(delta, 2));
+		LOG.debug("this: {} {} {}", this, offset, Util.format(delta, 2));
 		array0.shiftArrayRight(offset);
 		array1.shiftArrayRight(offset);
 		array0 = array0.multiplyBy(scale);
@@ -2125,15 +2126,15 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
 		} else if (delta < 0) {
 			array1.shiftArrayRight(1);
 		}
-		LOG.debug("array0: "+array0.format(2));
-		LOG.debug("array1: "+array1.format(2));
+		LOG.debug("array0: {}", array0.format(2));
+		LOG.debug("array1: {}", array1.format(2));
 		RealArray newArray = array0.plus(array1);
 //		if (delta <= 0) {
 //			newArray.shiftArrayRight(offset);
 //		} else {
 //			newArray.shiftArrayRight(offset);
 //		}
-		LOG.debug("newArray: "+newArray.format(2)+"\n");
+		LOG.debug("newArray: {}\n", newArray.format(2));
 		
 		return newArray;
 	}

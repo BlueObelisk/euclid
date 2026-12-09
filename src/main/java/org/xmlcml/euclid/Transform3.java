@@ -18,8 +18,10 @@ package org.xmlcml.euclid;
 import java.io.PrintStream;
 import java.util.StringTokenizer;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Axis.Axis3;
+
 /**
  * 3-D transformation matrix class Transform3 represents a transformation matrix
  * for 3-D objects. Its actual form may be implementation-dependent, but we have
@@ -41,7 +43,7 @@ import org.xmlcml.euclid.Axis.Axis3;
  */
 public class Transform3 extends RealSquareMatrix {
     private static final PrintStream SYSOUT = System.out;
-	final static Logger LOG = Logger.getLogger(Transform3.class);
+	final static Logger LOG = LoggerFactory.getLogger(Transform3.class);
     /** type */
     public enum Type {
         /** */

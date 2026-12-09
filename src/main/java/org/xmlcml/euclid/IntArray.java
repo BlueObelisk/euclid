@@ -22,7 +22,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * array of ints
@@ -40,7 +41,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public class IntArray extends ArrayBase implements Iterable<Integer> {
-    final static Logger LOG = Logger.getLogger(IntArray.class);
+    final static Logger LOG = LoggerFactory.getLogger(IntArray.class);
     /**
      * maximum number of elements (for bound checking)
      * 

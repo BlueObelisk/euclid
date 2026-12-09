@@ -21,11 +21,11 @@ import static org.xmlcml.euclid.EC.S_RBRAK;
 import java.io.IOException;
 import java.io.StringWriter;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Int;
 import org.xmlcml.euclid.Int2;
@@ -42,7 +42,7 @@ import org.xmlcml.euclid.IntSet;
  */
 public class IntMatrixTest {
 
-	final static Logger LOG = Logger.getLogger(IntMatrixTest.class);
+	final static Logger LOG = LoggerFactory.getLogger(IntMatrixTest.class);
 
 	IntMatrix m0;
 
@@ -57,7 +57,6 @@ public class IntMatrixTest {
 	 */
 	@Before
 	public void setUp() throws Exception {
-		LOG.setLevel(Level.WARN);
 		m0 = new IntMatrix();
 		m1 = new IntMatrix(3, 4);
 		m2 = new IntMatrix(3, 4, new int[] { 11, 12, 13, 14, 21, 22, 23, 24,

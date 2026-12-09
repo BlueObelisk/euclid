@@ -21,8 +21,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
@@ -39,10 +39,7 @@ import org.apache.log4j.Logger;
 public class RealRange implements EuclidConstants, Comparable<RealRange>  {
 	 
 	
-	private static final Logger LOG = Logger.getLogger(RealRange.class);
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
+	private static final Logger LOG = LoggerFactory.getLogger(RealRange.class);
 	
 	public enum Direction {
 		HORIZONTAL,
@@ -522,7 +519,7 @@ public class RealRange implements EuclidConstants, Comparable<RealRange>  {
 				}
 				intRange = new RealRange(min, max);
 			} catch (Exception e) {
-				LOG.error("Cannot parse range: "+token);
+				LOG.error("Cannot parse range: {}", token);
 			}
 		}
 		return intRange;

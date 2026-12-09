@@ -18,9 +18,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Axis.Axis3;
-/**
+
+	/**
  * a (Java) Vector of Point3s (Note that 'Vector' is used by Java to describe an
  * array of objects - there is no relationship to geometrical vectors in this
  * package.)
@@ -41,7 +43,7 @@ import org.xmlcml.euclid.Axis.Axis3;
  * @author (C) P. Murray-Rust, 1996
  */
 public class Point3Vector implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(Point3Vector.class);
+    final static Logger LOG = LoggerFactory.getLogger(Point3Vector.class);
     protected List<Point3> vector;
     /**
      * Comment for <code>serialVersionUID</code>

@@ -17,16 +17,13 @@ package org.xmlcml;
 
 import java.io.File;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Fixtures {
 
 	
-	private static final Logger LOG = Logger.getLogger(Fixtures.class);
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
+	private static final Logger LOG = LoggerFactory.getLogger(Fixtures.class);
 	
 	public final static File TEST_RESOURCES = new File("src/test/resources");
 	public final static File TEST_DIR = new File(Fixtures.TEST_RESOURCES, "org/xmlcml");

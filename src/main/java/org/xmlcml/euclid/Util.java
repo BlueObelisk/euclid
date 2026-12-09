@@ -55,7 +55,8 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
@@ -68,7 +69,7 @@ import org.apache.log4j.Logger;
 public class Util implements EuclidConstants {
 	private static final PrintStream SYSOUT = System.out;
 
-	final static Logger LOG = Logger.getLogger(Util.class);
+	final static Logger LOG = LoggerFactory.getLogger(Util.class);
 
 	/** messages */
 	public enum Message {
@@ -819,7 +820,7 @@ public class Util implements EuclidConstants {
 	 * 
 	 */
 	public static void warning(String s) {
-		LOG.info("WARNING: " + s);
+		LOG.info("WARNING: {}", s);
 	}
 
 	/**
@@ -852,7 +853,7 @@ public class Util implements EuclidConstants {
 		// errorText = new jumbo.xml.gui.XText();
 		// errorText.displayInFrame();
 		// }
-		LOG.info("ERROR: " + s);
+		LOG.info("ERROR: {}", s);
 		// errorText.addText(s);
 	}
 
@@ -1856,7 +1857,7 @@ public class Util implements EuclidConstants {
 					}
 				}
 				if (!ok) {
-					LOG.error("==Unknown DOS character==" + jj + "//" + s);
+					LOG.error("==Unknown DOS character=={}//{}", jj, s);
 				}
 			}
 		}

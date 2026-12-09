@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * maximum and minimum values
@@ -40,10 +40,7 @@ import org.apache.log4j.Logger;
 public class IntRange implements EuclidConstants, Comparable<IntRange> {
 	
 	
-	private static final Logger LOG = Logger.getLogger(IntRange.class);
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
+	private static final Logger LOG = LoggerFactory.getLogger(IntRange.class);
 	
 	private final static Pattern CURLY_PATTERN1 = Pattern.compile("\\{([^,]+)\\}");
 	private final static Pattern CURLY_PATTERN2 = Pattern.compile("\\{([^,]+),([^,]+)\\}");
@@ -341,7 +338,7 @@ public class IntRange implements EuclidConstants, Comparable<IntRange> {
 				}
 				intRange = new IntRange(min, max);
 			} catch (Exception e) {
-				LOG.error("Cannot parse range: "+token);
+				LOG.error("Cannot parse range: {}", token);
 			}
 		}
 		return intRange;

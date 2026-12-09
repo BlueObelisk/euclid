@@ -21,11 +21,11 @@ import java.io.IOException;
 
 import java.io.StringWriter;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Int;
@@ -45,11 +45,8 @@ import org.xmlcml.euclid.RealRange;
  */
 public class RealMatrixTest{
 
-	private final static Logger LOG = Logger.getLogger(RealMatrixTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(RealMatrixTest.class);
 	
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
 
 	RealMatrix m0;
 	RealMatrix m1;
@@ -62,7 +59,6 @@ public class RealMatrixTest{
 	 */
 	@Before
 	public void setUp() throws Exception {
-		LOG.setLevel(Level.WARN);
 		m0 = new RealMatrix();
 		m1 = new RealMatrix(3, 4);
 		m2 = new RealMatrix(3, 4, new double[] { 11., 12., 13., 14., 21., 22.,
@@ -777,7 +773,7 @@ public class RealMatrixTest{
 	public void testReplaceColumnDataIntRealMatrix() {
 		RealMatrix m = new RealMatrix(3, 2, new double[] { 72., 73., 82., 83.,
 				92., 93. });
-		LOG.info("\n--OK replace-- 1 " + m + "\n----");
+		LOG.info("\n--OK replace-- 1 {}\n----", m);
 		m2.replaceColumnData(1, m);
 		RealMatrix expect = new RealMatrix(3, 4, new double[] { 11.0, 72.0,
 				73.0, 14.0, 21.0, 82.0, 83.0, 24.0, 31.0, 92.0, 93.0, 34.0, });
@@ -1211,7 +1207,7 @@ public class RealMatrixTest{
 			}
 		);
 		RealMatrix matrix0 = new RealMatrix(matrix);
-		LOG.debug(">>>"+matrix0);
+		LOG.debug(">>>{}", matrix0);
 		RealMatrix newMatrix = matrix0.createMatrixWithOriginShifted(0.1, 0.2);
 		DoubleTestBase.assertEquals("shifted", new double[]{
 			3.42,12.7,42.12,6.62,1.4,
@@ -1219,7 +1215,7 @@ public class RealMatrixTest{
 			18.44,42.32,84.28,13.68,3.6,
 			11.4,27.6,55.0,9.2,2.0
 		}, newMatrix.getMatrixAsArray(), 0.1);
-		LOG.debug(">>>>>"+newMatrix);
+		LOG.debug(">>>>>{}", newMatrix);
 		
 	}
 
@@ -1237,16 +1233,16 @@ public class RealMatrixTest{
 			}
 		);
 		RealMatrix matrix0 = new RealMatrix(matrix);
-		LOG.debug(">>>"+matrix0);
+		LOG.debug(">>>{}", matrix0);
 		RealMatrix newMatrix = matrix0.scaleAndInterpolate(5, 7);
-		LOG.debug(">>>"+newMatrix);
+		LOG.debug(">>>{}", newMatrix);
 		DoubleTestBase.assertEquals("shifted", new double[]{
 				2.0,3.8,12.0,40.0,12.8,4.0,1.0,
 				5.0,14.0,28.5,62.5,20.9,7.3,2.5,
 				12.0,24.3,43.0,85.0,28.2,9.8,3.5,
 				16.0,28.0,46.8,90.0,29.6,10.1,3.5,
 				10.0,18.4,31.2,60.0,20.0,6.8,2.0,		}, newMatrix.getMatrixAsArray(), 0.1);
-		LOG.debug(">>>>>"+newMatrix);
+		LOG.debug(">>>>>{}", newMatrix);
 		
 	}
 

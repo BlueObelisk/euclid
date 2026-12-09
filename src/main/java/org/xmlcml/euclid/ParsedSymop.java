@@ -18,7 +18,8 @@ package org.xmlcml.euclid;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Parses common crystallographic representations of a single component of a symmetry operator
@@ -33,7 +34,7 @@ import org.apache.log4j.Logger;
  */
 public class ParsedSymop {
 
-	private final static Logger LOG = Logger.getLogger(ParsedSymop.class);
+	private final static Logger LOG = LoggerFactory.getLogger(ParsedSymop.class);
     /** use regex
      * 
      * ([\+\-]?)(x|y|z)                 x,+y,-z
@@ -140,10 +141,10 @@ public class ParsedSymop {
 //	Pattern.compile(SIGNED_XYZ+"("+SIGNED_XYZ+"?)");  // signedxyz signedxyz?
 	private boolean matchXYZ(String s) {
 		Matcher matcher = XYZ.matcher(s);
-		LOG.trace("XYZ "+XYZ+" "+s);
+		LOG.trace("XYZ {} {}", XYZ, s);
 		if (matcher.matches()) {
 			debug(matcher);
-			LOG.trace("groups"+matcher.groupCount()+matcher);
+			LOG.trace("groups{}{}", matcher.groupCount(), matcher);
 			xyz = deplus(matcher.group(1));
 			xyz1 = deplus(matcher.group(4));
 			return true;
@@ -154,7 +155,7 @@ public class ParsedSymop {
 	//	Pattern.compile(SIGNED_XYZ+"("+SIGNED_XYZ+")"+SIGNED_FRACT);  // xyzsign, xyz, numsign, num, denom
 	private boolean matchXYZ_FRACT(String s) {
 		Matcher matcher = XYZ_FRACT.matcher(s);
-		LOG.trace("XYZ_FRACT "+XYZ_FRACT+" "+s);
+		LOG.trace("XYZ_FRACT {} {}", XYZ_FRACT, s);
 		if (matcher.matches()) {
 			debug(matcher);
 			xyz = deplus(matcher.group(1));
@@ -168,7 +169,7 @@ public class ParsedSymop {
 //	Pattern.compile(SIGNED_FRACT+SIGNED_XYZ+"("+SIGNED_XYZ+")");  // signedfract, signedxyz signedxyz?
 	private boolean matchFRACT_XYZ(String s) {
 		Matcher matcher = FRACT_XYZ.matcher(s);
-		LOG.trace("FRACT_XYZ "+FRACT_XYZ+" "+s);
+		LOG.trace("FRACT_XYZ {} {}", FRACT_XYZ, s);
 		if (matcher.matches()) {
 			debug(matcher);
 			xyz = deplus(matcher.group(4));
@@ -182,7 +183,7 @@ public class ParsedSymop {
 //	Pattern.compile(SIGNED_NUMBER+SIGNED_XYZ+"("+SIGNED_XYZ+")");  // signednumber, signedxyz signedxyz?
 	private boolean matchNUMB_XYZ(String s) {
 		Matcher matcher = NUMB_XYZ.matcher(s);
-		LOG.trace("NUMB_XYZ "+NUMB_XYZ+" "+s);
+		LOG.trace("NUMB_XYZ {} {}", NUMB_XYZ, s);
 		if (matcher.matches()) {
 			debug(matcher);
 			xyz = deplus(matcher.group(2));

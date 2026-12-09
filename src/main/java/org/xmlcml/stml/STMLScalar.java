@@ -17,8 +17,9 @@ package org.xmlcml.stml;
 
 import java.text.ParseException;
 
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.JodaDate;
 import org.xmlcml.euclid.Util;
 import org.xmlcml.stml.attribute.DictRefAttribute;
@@ -37,7 +38,7 @@ import nu.xom.Element;
  */
 public class STMLScalar extends STMLElement implements HasUnits, HasScalar, HasDictRef, HasDataType {
 	@SuppressWarnings("unused")
-	private static Logger LOG = Logger.getLogger(STMLScalar.class);
+	private static Logger LOG = LoggerFactory.getLogger(STMLScalar.class);
 	public final static String TAG = "scalar";
 
 	/**

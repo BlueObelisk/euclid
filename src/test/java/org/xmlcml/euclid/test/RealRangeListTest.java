@@ -15,9 +15,10 @@
  */
 package org.xmlcml.euclid.test;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.RealRange;
 import org.xmlcml.euclid.RealRangeList;
 
@@ -28,7 +29,7 @@ import org.xmlcml.euclid.RealRangeList;
  */
 public class RealRangeListTest {
 
-	private final static Logger LOG = Logger.getLogger(RealRangeListTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(RealRangeListTest.class);
 	
 	@Test
 	public void testAddInitialRange() {

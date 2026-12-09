@@ -16,7 +16,8 @@
 
 package org.xmlcml.euclid;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Angle object
@@ -40,7 +41,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public class Angle {
-	private final static Logger LOG = Logger.getLogger(Angle.class);
+	private final static Logger LOG = LoggerFactory.getLogger(Angle.class);
 	
     /** units */
     public enum Units {
@@ -196,7 +197,7 @@ public class Angle {
         while (angle < 0.0) {
             angle += 2 * Math.PI;
         }
-        LOG.trace(angle);
+        LOG.trace("{}", angle);
         return angle;
     }
 

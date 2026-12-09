@@ -15,9 +15,8 @@
  */
 
 package org.xmlcml.euclid;
-
-import org.apache.log4j.Logger;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.apache.commons.math.linear.EigenDecompositionImpl;
 import org.apache.commons.math.linear.Array2DRowRealMatrix;
 import org.apache.commons.math.linear.InvalidMatrixException;
@@ -35,7 +34,7 @@ import org.apache.commons.math.linear.InvalidMatrixException;
  * @author (C) P. Murray-Rust, 1996
  */
 public class RealSquareMatrix extends RealMatrix {
-    final static Logger LOG = Logger.getLogger(RealSquareMatrix.class);
+    final static Logger LOG = LoggerFactory.getLogger(RealSquareMatrix.class);
 
     /**
      * helper class to provide types of matrix.
@@ -958,7 +957,7 @@ class Diagonalise implements EuclidConstants {
         // ivar3 = 0;
         // rvar1 = 0.0;
         /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-        RealSquareMatrix.LOG.info("O..." + order);
+        RealSquareMatrix.LOG.info("O...{}", order);
         /* Function Body */
         if (order < 2) {
             throw new EuclidRuntimeException("order too small");
@@ -978,7 +977,7 @@ class Diagonalise implements EuclidConstants {
                 }
             }
         }
-        RealSquareMatrix.LOG.info("O " + order);
+        RealSquareMatrix.LOG.info("O {}", order);
         /*----------------------------------------------------------------------- */
         /* compute initial and final norms (anorm and anormx) */
         anorm = ZERO;
@@ -1054,8 +1053,7 @@ class Diagonalise implements EuclidConstants {
                         /* test for l = second from last column */
                         // L270
                         if (l == (order - 1)) {
-                            RealSquareMatrix.LOG.info(S_LSQUARE + l + EC.S_SLASH + order
-                                    + EC.S_RSQUARE);
+                            RealSquareMatrix.LOG.info("{}{}{}{}{}", S_LSQUARE, l, EC.S_SLASH, order, EC.S_RSQUARE);
                             break;
                         }
                         // goto L100;
@@ -1063,7 +1061,7 @@ class Diagonalise implements EuclidConstants {
                         ++l;
                     }
                     // L290
-                    RealSquareMatrix.LOG.info(S_PLUS + l + EC.S_SLASH + ind);
+                    RealSquareMatrix.LOG.info("{}{}{}{}", S_PLUS, l, EC.S_SLASH, ind);
                     if (ind != 1) {
                         break;
                     }

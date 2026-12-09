@@ -16,12 +16,12 @@
 
 package org.xmlcml.euclid.test;
 
-import org.apache.log4j.Level;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Int;
 import org.xmlcml.euclid.IntArray;
 import org.xmlcml.euclid.IntMatrix;
@@ -35,7 +35,7 @@ import org.xmlcml.euclid.IntSquareMatrix;
  */
 public class IntSquareMatrixTest extends MatrixTest {
 
-    static Logger LOG = Logger.getLogger(IntSquareMatrixTest.class);
+    static Logger LOG = LoggerFactory.getLogger(IntSquareMatrixTest.class);
 
     IntSquareMatrix m0;
 
@@ -51,7 +51,6 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Before
     public void setUp() throws Exception {
         super.setUp();
-        LOG.setLevel(Level.WARN);
         m0 = new IntSquareMatrix();
         m1 = new IntSquareMatrix(3);
         m2 = new IntSquareMatrix(3, new int[] { 11, 12, 13, 21, 22, 23, 31, 32,

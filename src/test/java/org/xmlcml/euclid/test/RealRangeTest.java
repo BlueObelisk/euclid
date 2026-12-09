@@ -18,10 +18,11 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.IntRange;
 import org.xmlcml.euclid.RealRange;
 
@@ -33,7 +34,7 @@ import org.xmlcml.euclid.RealRange;
  */
 public class RealRangeTest {
 	@SuppressWarnings("unused")
-	private static Logger LOG = Logger.getLogger(RealRangeTest.class);
+	private static Logger LOG = LoggerFactory.getLogger(RealRangeTest.class);
 	
 	RealRange r0;
 	RealRange r1;

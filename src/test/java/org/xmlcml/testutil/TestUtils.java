@@ -36,9 +36,10 @@ import nu.xom.ProcessingInstruction;
 import nu.xom.Text;
 import nu.xom.tests.XOMTestCase;
 
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
 import org.junit.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.IntArray;
@@ -79,7 +80,7 @@ import org.xmlcml.xml.XMLUtil;
 public final class TestUtils implements STMLConstants {
 
 	/** logger */
-	private final static Logger logger = Logger.getLogger(TestUtils.class);
+	private final static Logger logger = LoggerFactory.getLogger(TestUtils.class);
 
 	public static final String OUTPUT_DIR_NAME = "target/test-outputs";
 
@@ -125,7 +126,7 @@ public final class TestUtils implements STMLConstants {
 		try {
 			assertEqualsIncludingFloat(message, refNode, testNode, eps);
 		} catch (AssertionError e) {
-			logger.warn(e);
+			logger.warn("XML comparison failed: {}", e.getMessage(), e);
 			reportXMLDiffInFull(message, e.getMessage(), refNode, testNode);
 		}
 	}

@@ -17,7 +17,9 @@
 package org.xmlcml.euclid;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * A pair of FPt numbers with no other assumptions
  * 
@@ -28,7 +30,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public class Real2 implements EuclidConstants {
-	private static Logger LOG = Logger.getLogger(Real2.class);
+	private static Logger LOG = LoggerFactory.getLogger(Real2.class);
     /** the first floating point value */
     public double x;
     /** the second floating point value */
@@ -395,7 +397,7 @@ public class Real2 implements EuclidConstants {
         double d23 = p2.getDistance(p3);
         double cost = (-d13*d13 + d12*d12 + d23*d23)/(2*d12*d23);
         double anglex = Math.acos(cost);
-        LOG.trace("AAA "+anglex+"/"+angle13+"//"+p1+"/"+p2+"/"+p3);
+        LOG.trace("AAA {}/{}//{}/{}/{}", anglex, angle13, p1, p2, p3);
         return angle123;
     }
     /**

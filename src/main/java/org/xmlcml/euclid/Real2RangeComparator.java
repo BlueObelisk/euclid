@@ -17,7 +17,8 @@ package org.xmlcml.euclid;
 
 import java.util.Comparator;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** comparator for use with {@code TreeSet<Double>} and other tools which normally require equals().
  * 
@@ -26,7 +27,7 @@ import org.apache.log4j.Logger;
  */
 public class Real2RangeComparator implements Comparator<Real2Range> {
 
-	private final static Logger LOG = Logger.getLogger(Real2RangeComparator.class);
+	private final static Logger LOG = LoggerFactory.getLogger(Real2RangeComparator.class);
 
 	private RealRangeComparator comparatorx;
 	private RealRangeComparator comparatory;
@@ -52,7 +53,7 @@ public class Real2RangeComparator implements Comparator<Real2Range> {
 		String s1 = "(56.689,231.236),(31.643,49.536)";
 //		(56.689,231.236),(31.643,49.536)
 		if (r0.toString().contains(s1) || r1.toString().contains(s1)) {
-			LOG.trace(r0+" / "+r1);
+			LOG.trace("{} / {}", r0, r1);
 		}
 		if (r0 == null || r1 == null) {
 			return -1;
@@ -68,7 +69,7 @@ public class Real2RangeComparator implements Comparator<Real2Range> {
 		int comparey = comparatory.compare(r0y, r1y);
 		if (limit.includes(r0) && limit.includes(r1)) {
 //		if (comparex * comparey == 0) {
-			LOG.trace(r0+" / "+r1+" / "+comparex+"/"+comparey);
+			LOG.trace("{} / {} / {}/{}", r0, r1, comparex, comparey);
 		}
 		return (comparex == comparey) ? comparex : -1;
 	}

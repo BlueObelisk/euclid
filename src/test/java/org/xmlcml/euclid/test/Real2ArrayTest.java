@@ -19,10 +19,11 @@ package org.xmlcml.euclid.test;
 import static org.xmlcml.euclid.EuclidConstants.EPS;
 import java.util.Iterator;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ArrayBase;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.Real2;
@@ -39,7 +40,7 @@ import org.xmlcml.euclid.RealRange;
  */
 public class Real2ArrayTest {
 
-	private final static Logger LOG = Logger.getLogger(Real2ArrayTest.class);
+	private final static Logger LOG = LoggerFactory.getLogger(Real2ArrayTest.class);
 	
 	Real2Array ra0;
 	Real2Array ra1;
@@ -162,7 +163,7 @@ public class Real2ArrayTest {
 				new RealArray(new double[]{41., 42., 43., 44.})
 				);
 		Real2Array midArray = r2array0.getMidPointArray(r2array1);
-		LOG.trace("mid "+midArray);
+		LOG.trace("mid {}", midArray);
 		Assert.assertEquals("mid", "((11.0,31.0)(12.0,32.0)(13.0,33.0)(14.0,34.0))", midArray.toString());
 	}
 	

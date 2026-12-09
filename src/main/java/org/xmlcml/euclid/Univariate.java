@@ -19,7 +19,8 @@ package org.xmlcml.euclid;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 
@@ -30,7 +31,7 @@ import org.apache.log4j.Logger;
 
 public class Univariate {
 
-	private static Logger LOG = Logger.getLogger(Univariate.class);
+	private static Logger LOG = LoggerFactory.getLogger(Univariate.class);
 
 	RealArray realArray;
 	double[] array;

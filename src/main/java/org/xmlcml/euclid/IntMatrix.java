@@ -21,7 +21,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * rectangular real number matrix class IntMatrix represents a rectangular m-x-n
@@ -37,7 +38,7 @@ import org.apache.log4j.Logger;
  * @author (C) P. Murray-Rust, 1996
  */
 public class IntMatrix implements EuclidConstants {
-    final static Logger LOG = Logger.getLogger(IntMatrix.class);
+    final static Logger LOG = LoggerFactory.getLogger(IntMatrix.class);
     /**
      * number of rows
      */

@@ -21,8 +21,9 @@ import java.util.List;
 
 import nu.xom.Attribute;
 import nu.xom.Element;
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.IntArray;
 import org.xmlcml.euclid.JodaDate;
@@ -45,7 +46,7 @@ import org.xmlcml.stml.interfacex.HasUnits;
 public class STMLArray extends STMLElement implements HasUnits, HasArraySize,
 		HasDataType, HasDictRef, HasDelimiter {
 
-	private static Logger logger = Logger.getLogger(STMLArray.class);
+	private static Logger logger = LoggerFactory.getLogger(STMLArray.class);
 	
 	public final static String TAG = "array";
 	/** namespaced element name. */
