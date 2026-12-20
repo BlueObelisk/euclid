@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.IntRange;
@@ -51,8 +51,8 @@ public class RealRangeTest {
 	 */
 	public static void assertEquals(String msg, RealRange ref, RealRange r,
 			double epsilon) {
-		Assert.assertEquals(msg + " min", r.getMin(), ref.getMin(), epsilon);
-		Assert.assertEquals(msg + " max", r.getMax(), ref.getMax(), epsilon);
+		Assertions.assertEquals(r.getMin(), ref.getMin(), epsilon, msg + " min");
+		Assertions.assertEquals(r.getMax(), ref.getMax(), epsilon, msg + " max");
 	}
 
 	/**
@@ -60,7 +60,7 @@ public class RealRangeTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		r0 = new RealRange();
 		r1 = new RealRange(1.0, 1.0);
@@ -72,7 +72,7 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testRealRange() {
-		Assert.assertEquals("empty", "NULL", r0.toString());
+		Assertions.assertEquals("NULL", r0.toString(), "empty");
 	}
 
 	/**
@@ -80,8 +80,8 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testRealRangeRealReal() {
-		Assert.assertEquals("i1", "(1.0,1.0)", r1.toString());
-		Assert.assertEquals("i2", "(1.0,3.0)", r2.toString());
+		Assertions.assertEquals("(1.0,1.0)", r1.toString(), "i1");
+		Assertions.assertEquals("(1.0,3.0)", r2.toString(), "i2");
 
 	}
 
@@ -91,7 +91,7 @@ public class RealRangeTest {
 	@Test
 	public void testRealRangeRealRange() {
 		RealRange ii = new RealRange(r2);
-		Assert.assertEquals("ii", "(1.0,3.0)", ii.toString());
+		Assertions.assertEquals("(1.0,3.0)", ii.toString(), "ii");
 	}
 
 	/**
@@ -99,8 +99,8 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testIsValid() {
-		Assert.assertTrue("valid", r2.isValid());
-		Assert.assertFalse("invalid", r0.isValid());
+		Assertions.assertTrue(r2.isValid(), "valid");
+		Assertions.assertFalse(r0.isValid(), "invalid");
 	}
 
 	/**
@@ -108,9 +108,9 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("equal", r2.isEqualTo(r2, 0.001));
-		Assert.assertFalse("equal", r2.isEqualTo(r0, 0.001));
-		Assert.assertFalse("equal", r0.isEqualTo(r0, 0.001));
+		Assertions.assertTrue(r2.isEqualTo(r2, 0.001), "equal");
+		Assertions.assertFalse(r2.isEqualTo(r0, 0.001), "equal");
+		Assertions.assertFalse(r0.isEqualTo(r0, 0.001), "equal");
 	}
 
 	/**
@@ -121,31 +121,31 @@ public class RealRangeTest {
 		RealRange ix = new RealRange(1.0, 4.0);
 		RealRange iy = new RealRange(2.0, 3.0);
 		RealRange ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1.0,4.0)", ii.toString());
+		Assertions.assertEquals("(1.0,4.0)", ii.toString(), "ii");
 		iy = new RealRange(0, 2);
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(0.0,4.0)", ii.toString());
+		Assertions.assertEquals("(0.0,4.0)", ii.toString(), "ii");
 		iy = new RealRange(2.0, 6.0);
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1.0,6.0)", ii.toString());
+		Assertions.assertEquals("(1.0,6.0)", ii.toString(), "ii");
 		iy = new RealRange();
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1.0,4.0)", ii.toString());
+		Assertions.assertEquals("(1.0,4.0)", ii.toString(), "ii");
 		//
 		RealRange r1 = new RealRange(-1,2);
 		RealRange r2 = new RealRange(-3,-4); // invalid
 		RealRange r = r1.plus(r2);
-		Assert.assertTrue("r1+r2", r.isEqualTo(new RealRange(-1, 2), 0.0001));
+		Assertions.assertTrue(r.isEqualTo(new RealRange(-1, 2), 0.0001), "r1+r2");
 		
 		r1 = new RealRange(-1,2);
 		r2 = new RealRange(-4,-3); // invalid
 		r = r1.plus(r2);
-		Assert.assertTrue("r1+r2", r.isEqualTo(new RealRange(-4, 2), 0.0001));
+		Assertions.assertTrue(r.isEqualTo(new RealRange(-4, 2), 0.0001), "r1+r2");
 		
 		r1 = new RealRange(-1,2);
 		r2 = new RealRange(-4,3); // invalid
 		r = r1.plus(r2);
-		Assert.assertTrue("r1+r2", r.isEqualTo(new RealRange(-4, 3), 0.0001));
+		Assertions.assertTrue(r.isEqualTo(new RealRange(-4, 3), 0.0001), "r1+r2");
 	}
 
 	/**
@@ -157,16 +157,16 @@ public class RealRangeTest {
 		RealRange ix = new RealRange(1.0, 4.0);
 		RealRange iy = new RealRange(2.0, 3.0);
 		RealRange ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(2.0,3.0)", ii.toString());
+		Assertions.assertEquals("(2.0,3.0)", ii.toString(), "ii");
 		iy = new RealRange(0.0, 2.0);
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(1.0,2.0)", ii.toString());
+		Assertions.assertEquals("(1.0,2.0)", ii.toString(), "ii");
 		iy = new RealRange(2.0, 6.0);
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(2.0,4.0)", ii.toString());
+		Assertions.assertEquals("(2.0,4.0)", ii.toString(), "ii");
 		iy = new RealRange();
 		ii = ix.intersectionWith(iy);
-		Assert.assertNull("ii", ii);
+		Assertions.assertNull(ii, "ii");
 	}
 
 	/**
@@ -174,7 +174,7 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testGetMin() {
-		Assert.assertEquals("min", 1.0, r2.getMin(), EPS);
+		Assertions.assertEquals(1.0, r2.getMin(), EPS, "min");
 	}
 
 	/**
@@ -182,7 +182,7 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testGetMax() {
-		Assert.assertEquals("max", 3.0, r2.getMax(), EPS);
+		Assertions.assertEquals(3.0, r2.getMax(), EPS, "max");
 	}
 
 	/**
@@ -190,7 +190,7 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testGetRange() {
-		Assert.assertEquals("range", 2.0, r2.getRange(), EPS);
+		Assertions.assertEquals(2.0, r2.getRange(), EPS, "range");
 	}
 
 	/**
@@ -198,8 +198,8 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testIncludesRealRange() {
-		Assert.assertTrue("includes", r2.includes(new RealRange(2.0, 3.0)));
-		Assert.assertFalse("includes", r2.includes(new RealRange(0.0, 3.0)));
+		Assertions.assertTrue(r2.includes(new RealRange(2.0, 3.0)), "includes");
+		Assertions.assertFalse(r2.includes(new RealRange(0.0, 3.0)), "includes");
 	}
 
 	/**
@@ -207,8 +207,8 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testIncludesReal() {
-		Assert.assertTrue("includes", r2.includes(1.0));
-		Assert.assertFalse("includes", r2.includes(0.0));
+		Assertions.assertTrue(r2.includes(1.0), "includes");
+		Assertions.assertFalse(r2.includes(0.0), "includes");
 	}
 
 	/**
@@ -216,8 +216,8 @@ public class RealRangeTest {
 	 */
 	@Test
 	public void testContains() {
-		Assert.assertTrue("contains", r2.contains(1.0));
-		Assert.assertFalse("contains", r2.contains(0.0));
+		Assertions.assertTrue(r2.contains(1.0), "contains");
+		Assertions.assertFalse(r2.contains(0.0), "contains");
 	}
 
 	/**
@@ -226,11 +226,11 @@ public class RealRangeTest {
 	@Test
 	public void testAdd() {
 		r2.add(2);
-		Assert.assertEquals("ii", "(1.0,3.0)", r2.toString());
+		Assertions.assertEquals("(1.0,3.0)", r2.toString(), "ii");
 		r2.add(0);
-		Assert.assertEquals("ii", "(0.0,3.0)", r2.toString());
+		Assertions.assertEquals("(0.0,3.0)", r2.toString(), "ii");
 		r2.add(9);
-		Assert.assertEquals("ii", "(0.0,9.0)", r2.toString());
+		Assertions.assertEquals("(0.0,9.0)", r2.toString(), "ii");
 	}
 
 	/**
@@ -242,12 +242,12 @@ public class RealRangeTest {
 		double sum = 0.0;
 		for (int i = 0; i < 100; i++) {
 			double d = range.getRandomVariate();
-			Assert.assertTrue("limit: ", d >= 10. && d <= 20.);
+			Assertions.assertTrue(d >= 10. && d <= 20., "limit: ");
 			sum += d;
 		}
 		// LOG.debug(sum);
 		// crude check
-		Assert.assertTrue("distribution", sum > 1400 && sum < 1600);
+		Assertions.assertTrue(sum > 1400 && sum < 1600, "distribution");
 	}
 
 	/**
@@ -256,7 +256,7 @@ public class RealRangeTest {
 	@Test
 	public void testRealRangeIntRange() {
 		RealRange r = new RealRange(new IntRange(1, 2));
-		Assert.assertEquals("int", "(1.0,2.0)", r.toString());
+		Assertions.assertEquals("(1.0,2.0)", r.toString(), "int");
 	}
 
 }

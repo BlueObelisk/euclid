@@ -31,9 +31,9 @@ import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.EuclidConstants;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Int;
@@ -53,7 +53,7 @@ public class UtilTest {
 	public final void testAddElementToStringArray() {
 		String[] array = new String[] { "a", "b" };
 		String[] array1 = Util.addElementToStringArray(array, "c");
-		Assert.assertEquals("array", 3, array1.length);
+		Assertions.assertEquals(3, array1.length, "array");
 		StringTestBase.assertEquals("array", new String[] { "a", "b", "c" },
 				array1);
 	}
@@ -66,7 +66,7 @@ public class UtilTest {
 	public final void testRemoveElement() {
 		String[] array = new String[] { "a", "b", "c" };
 		String[] array1 = Util.removeElementFromStringArray(array, "b");
-		Assert.assertEquals("array", 2, array1.length);
+		Assertions.assertEquals(2, array1.length, "array");
 		StringTestBase.assertEquals("array", new String[] { "a", "c" }, array1);
 	}
 
@@ -85,14 +85,14 @@ public class UtilTest {
 		if (junk.exists()) {
 			junk.delete();
 		}
-		Assert.assertTrue("create", !junk.exists());
+		Assertions.assertTrue(!junk.exists(), "create");
 		try {
 			Util.createFile(dir, "junk");
 		} catch (Exception e) {
 			e.printStackTrace();
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
-		Assert.assertTrue("should exist: " + junk.toString(), junk.exists());
+		Assertions.assertTrue(junk.exists(), "should exist: " + junk.toString());
 	}
 
 	@Test
@@ -105,7 +105,7 @@ public class UtilTest {
 //		Assert.assertEquals("relative", "../../e", relative);
 		try {
 			File file3 = new File(file1, relative);
-			Assert.assertEquals("canonical", file2.getCanonicalPath(), file3.getCanonicalPath());
+			Assertions.assertEquals(file2.getCanonicalPath(), file3.getCanonicalPath(), "canonical");
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -118,11 +118,11 @@ public class UtilTest {
 	public final void testBUGStringException() {
 		try {
 			Util.BUG("foo", new Exception("bar"));
-			Assert.fail("should throw exception");
+			Assertions.fail("should throw exception");
 		} catch (RuntimeException e) {
-			Assert.assertEquals("bug",
-					"BUG: (foo)should never throw: java.lang.Exception: bar", e
-							.getMessage());
+			Assertions.assertEquals("BUG: (foo)should never throw: java.lang.Exception: bar",
+					e
+							.getMessage(), "bug");
 		} catch (Exception e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
@@ -135,11 +135,11 @@ public class UtilTest {
 	public final void testBUGException() {
 		try {
 			Util.BUG(new Exception("bar"));
-			Assert.fail("should throw exception");
+			Assertions.fail("should throw exception");
 		} catch (RuntimeException e) {
-			Assert.assertEquals("bug",
-					"BUG: should never throw: java.lang.Exception: bar", e
-							.getMessage());
+			Assertions.assertEquals("BUG: should never throw: java.lang.Exception: bar",
+					e
+							.getMessage(), "bug");
 		} catch (Exception e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
@@ -152,9 +152,9 @@ public class UtilTest {
 	public final void testNYI() {
 		try {
 			Util.throwNYI();
-			Assert.fail("should throw exception");
+			Assertions.fail("should throw exception");
 		} catch (RuntimeException e) {
-			Assert.assertEquals("NYI", "not yet implemented", e.getMessage());
+			Assertions.assertEquals("not yet implemented", e.getMessage(), "NYI");
 		} catch (Exception e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
@@ -167,11 +167,11 @@ public class UtilTest {
 	public final void testBUGString() {
 		try {
 			Util.BUG("foo");
-			Assert.fail("should throw exception");
+			Assertions.fail("should throw exception");
 		} catch (RuntimeException e) {
-			Assert.assertEquals("bug",
-					"BUG: (foo)should never throw: java.lang.RuntimeException",
-					e.getMessage());
+			Assertions.assertEquals("BUG: (foo)should never throw: java.lang.RuntimeException",
+					e.getMessage(),
+					"bug");
 		} catch (Exception e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
@@ -193,7 +193,7 @@ public class UtilTest {
 		}
 		try {
 			int read=is.read();
-			Assert.assertTrue(read!=-1);
+			Assertions.assertTrue(read!=-1);
 		} catch (Exception e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
@@ -207,9 +207,9 @@ public class UtilTest {
 	public final void testGetResource() {
 		String filename = EuclidTestUtils.BASE_RESOURCE +EuclidConstants.U_S + "cml0.xml";
 		URL url = Util.getResource(filename);
-		Assert.assertNotNull("url", url);
-		Assert.assertTrue("target", url.toString().endsWith(
-				"/org/xmlcml/euclid/cml0.xml"));
+		Assertions.assertNotNull(url, "url");
+		Assertions.assertTrue(url.toString().endsWith(
+				"/org/xmlcml/euclid/cml0.xml"), "target");
 	}
 
 	/**
@@ -223,12 +223,12 @@ public class UtilTest {
 		try {
 			file = Util.getResourceFile(filename);
 		} catch (Exception e) {
-			Assert.fail("should never throw " + e);
+			Assertions.fail("should never throw " + e);
 		}
-		Assert.assertNotNull("url", file);
-		Assert.assertTrue("target", file.toString().endsWith(
-				"" + F_S + "org" + F_S + "xmlcml" + F_S + "euclid" + F_S+ "cml0.xml"));
-		Assert.assertTrue("file", file.exists());
+		Assertions.assertNotNull(file, "url");
+		Assertions.assertTrue(file.toString().endsWith(
+				"" + F_S + "org" + F_S + "xmlcml" + F_S + "euclid" + F_S+ "cml0.xml"), "target");
+		Assertions.assertTrue(file.exists(), "file");
 	}
 
 	/**
@@ -238,7 +238,7 @@ public class UtilTest {
 	@Test
 	public final void testBuildPath() {
 		String s = Util.buildPath("foo", "bar", "plugh");
-		Assert.assertEquals("build", "foo" + F_S + "bar" + F_S + "plugh", s);
+		Assertions.assertEquals("foo" + F_S + "bar" + F_S + "plugh", s, "build");
 	}
 
 	/**
@@ -251,13 +251,13 @@ public class UtilTest {
 		try {
 			Util.createFile(dir, "grot");
 		} catch (IOException e) {
-			Assert.fail("IOException " + e);
+			Assertions.fail("IOException " + e);
 		}
 		File file = new File(dir, "grot");
-		Assert.assertTrue("exists", file.exists());
+		Assertions.assertTrue(file.exists(), "exists");
 		boolean deleteDirectory = false;
 		Util.deleteFile(file, deleteDirectory);
-		Assert.assertFalse("exists", file.exists());
+		Assertions.assertFalse(file.exists(), "exists");
 	}
 
 	/**
@@ -275,9 +275,9 @@ public class UtilTest {
 			fw.close();
 			File outFile = new File(dir, "grotOut.txt");
 			Util.copyFile(file, outFile);
-			Assert.assertTrue("exists", outFile.exists());
+			Assertions.assertTrue(outFile.exists(), "exists");
 		} catch (IOException e) {
-			Assert.fail("IOException " + e);
+			Assertions.fail("IOException " + e);
 		}
 	}
 
@@ -299,9 +299,9 @@ public class UtilTest {
 					+ " 116 104 105 115  32 105 115  32  97  32   this is a \n"
 					+ " 108 105 110 101  10  97 110 100  32  97   line and a\n"
 					+ " 110 111 116 104 101 114  10   nother ";
-			Assert.assertEquals("dump", exp, s);
+			Assertions.assertEquals(exp, s, "dump");
 		} catch (Exception e) {
-			Assert.fail("IOException " + e);
+			Assertions.fail("IOException " + e);
 		}
 	}
 
@@ -310,7 +310,7 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testSpaces() {
-		Assert.assertEquals("spaces", "     ", Util.spaces(5));
+		Assertions.assertEquals("     ", Util.spaces(5), "spaces");
 	}
 
 	/**
@@ -319,7 +319,7 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testGetSuffix() {
-		Assert.assertEquals("suffix", "txt", Util.getSuffix("foo.bar.txt"));
+		Assertions.assertEquals("txt", Util.getSuffix("foo.bar.txt"), "suffix");
 	}
 
 	/**
@@ -329,8 +329,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testTruncateAndAddEllipsis() {
-		Assert.assertEquals("suffix", "qwert ... ", Util
-				.truncateAndAddEllipsis("qwertyuiop", 5));
+		Assertions.assertEquals("qwert ... ", Util
+				.truncateAndAddEllipsis("qwertyuiop", 5), "suffix");
 	}
 
 	/**
@@ -338,10 +338,10 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testDeQuote() {
-		Assert.assertEquals("deQuote", "This is a string", Util
-				.deQuote("'This is a string'"));
-		Assert.assertEquals("deQuote", "This is a string", Util
-				.deQuote("\"This is a string\""));
+		Assertions.assertEquals("This is a string", Util
+				.deQuote("'This is a string'"), "deQuote");
+		Assertions.assertEquals("This is a string", Util
+				.deQuote("\"This is a string\""), "deQuote");
 	}
 
 	/**
@@ -350,8 +350,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testRightTrim() {
-		Assert.assertEquals("deQuote", " This is a string", Util
-				.rightTrim(" This is a string "));
+		Assertions.assertEquals(" This is a string", Util
+				.rightTrim(" This is a string "), "deQuote");
 	}
 
 	/**
@@ -360,8 +360,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testLeftTrim() {
-		Assert.assertEquals("deQuote", "This is a string ", Util
-				.leftTrim(" This is a string "));
+		Assertions.assertEquals("This is a string ", Util
+				.leftTrim(" This is a string "), "deQuote");
 	}
 
 	/**
@@ -372,9 +372,9 @@ public class UtilTest {
 	@Test
 	public final void testIndexOfBalancedBracket() {
 		String s = "(foo(bar)junk)grot";
-		Assert
-				.assertEquals("balanced", 13, Util.indexOfBalancedBracket('(',
-						s));
+		Assertions
+				.assertEquals(13, Util.indexOfBalancedBracket('(',
+						s), "balanced");
 	}
 
 	/**
@@ -386,11 +386,11 @@ public class UtilTest {
 	public final void testGetCommaSeparatedStrings() {
 		List<String> ss = Util
 				.getCommaSeparatedStrings("aa, bb, \"cc dd\", ee ");
-		Assert.assertEquals("list", 4, ss.size());
-		Assert.assertEquals("s0", "aa", ss.get(0));
-		Assert.assertEquals("s1", " bb", ss.get(1));
-		Assert.assertEquals("s2", " \"cc dd\"", ss.get(2));
-		Assert.assertEquals("s3", " ee", ss.get(3));
+		Assertions.assertEquals(4, ss.size(), "list");
+		Assertions.assertEquals("aa", ss.get(0), "s0");
+		Assertions.assertEquals(" bb", ss.get(1), "s1");
+		Assertions.assertEquals(" \"cc dd\"", ss.get(2), "s2");
+		Assertions.assertEquals(" ee", ss.get(3), "s3");
 	}
 
 	/**
@@ -406,7 +406,7 @@ public class UtilTest {
 		ss.add("cc \"B\" dd");
 		ss.add("ee");
 		String s = Util.createCommaSeparatedStrings(ss);
-		Assert.assertEquals("comma", "aa,bb,\"cc \"\"B\"\" dd\",ee", s);
+		Assertions.assertEquals("aa,bb,\"cc \"\"B\"\" dd\",ee", s, "comma");
 	}
 
 	/**
@@ -421,7 +421,7 @@ public class UtilTest {
 		ss[2] = "cc \"B\" dd";
 		ss[3] = "ee";
 		String s = Util.quoteConcatenate(ss);
-		Assert.assertEquals("quote", "aa bb \"cc \"B\" dd\" ee", s);
+		Assertions.assertEquals("aa bb \"cc \"B\" dd\" ee", s, "quote");
 	}
 
 	/**
@@ -437,11 +437,11 @@ public class UtilTest {
 		ss[2] = "cc \"B\" dd";
 		ss[3] = "ee";
 		boolean ignoreCase = false;
-		Assert.assertEquals("index", 1, Util.indexOf("bb", ss, ignoreCase));
-		Assert.assertEquals("index", -1, Util.indexOf("BB", ss, ignoreCase));
+		Assertions.assertEquals(1, Util.indexOf("bb", ss, ignoreCase), "index");
+		Assertions.assertEquals(-1, Util.indexOf("BB", ss, ignoreCase), "index");
 		ignoreCase = true;
-		Assert.assertEquals("index", 1, Util.indexOf("BB", ss, ignoreCase));
-		Assert.assertEquals("index", -1, Util.indexOf("XX", ss, ignoreCase));
+		Assertions.assertEquals(1, Util.indexOf("BB", ss, ignoreCase), "index");
+		Assertions.assertEquals(-1, Util.indexOf("XX", ss, ignoreCase), "index");
 	}
 
 	/**
@@ -452,7 +452,7 @@ public class UtilTest {
 	public final void testRemoveHTML() {
 		String s = "<p>This <i>is</i> a para</p>";
 		String ss = Util.removeHTML(s);
-		Assert.assertEquals("html", "This is a para", ss);
+		Assertions.assertEquals("This is a para", ss, "html");
 	}
 
 	/**
@@ -516,7 +516,7 @@ public class UtilTest {
 		String oldSubstring = "A";
 		String newSubstring = "aa";
 		String ss = Util.substituteString(s, oldSubstring, newSubstring, 2);
-		Assert.assertEquals("substitute", "aaaaA", ss);
+		Assertions.assertEquals("aaaaA", ss, "substitute");
 	}
 
 	/**
@@ -530,7 +530,7 @@ public class UtilTest {
 		String[] oldSubstring = new String[] { "AA", "CC", "D" };
 		String[] newSubstring = new String[] { "aa", "cc", "d" };
 		String ss = Util.substituteStrings(s, oldSubstring, newSubstring);
-		Assert.assertEquals("substitute", "aaABBBccCaaAdddSS", ss);
+		Assertions.assertEquals("aaABBBccCaaAdddSS", ss, "substitute");
 	}
 
 	/**
@@ -540,7 +540,7 @@ public class UtilTest {
 	@Test
 	public final void testSubstituteDOSbyAscii() {
 		String ss = Util.substituteDOSbyAscii("" + (char) 161);
-		Assert.assertEquals("char", 237, (int) ss.charAt(0));
+		Assertions.assertEquals(237, (int) ss.charAt(0), "char");
 	}
 
 	/**
@@ -550,7 +550,7 @@ public class UtilTest {
 	@Test
 	public final void testSubstituteEquals() {
 		String ss = Util.substituteEquals("=20");
-		Assert.assertEquals("equals", EuclidConstants.S_SPACE, ss);
+		Assertions.assertEquals(EuclidConstants.S_SPACE, ss, "equals");
 	}
 
 	/**
@@ -559,7 +559,7 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testGetIntFromHex() {
-		Assert.assertEquals("hex", 2707, Util.getIntFromHex("A93"));
+		Assertions.assertEquals(2707, Util.getIntFromHex("A93"), "hex");
 	}
 
 	/**
@@ -568,8 +568,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testCapitalise() {
-		Assert.assertEquals("capital", "This is fred", Util
-				.capitalise("this is fred"));
+		Assertions.assertEquals("This is fred", Util
+				.capitalise("this is fred"), "capital");
 	}
 
 	/**
@@ -578,8 +578,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testToCamelCase() {
-		Assert.assertEquals("capital", "thisIsFred", Util
-				.toCamelCase("this is fred"));
+		Assertions.assertEquals("thisIsFred", Util
+				.toCamelCase("this is fred"), "capital");
 	}
 
 	/**
@@ -616,8 +616,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testNormaliseWhitespace() {
-		Assert.assertEquals("capital", "this is fred", Util
-				.normaliseWhitespace("this   is      fred"));
+		Assertions.assertEquals("this is fred", Util
+				.normaliseWhitespace("this   is      fred"), "capital");
 	}
 
 	/**
@@ -625,8 +625,8 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testStripNewlines() {
-		Assert.assertEquals("capital", "this is fred", Util
-				.normaliseWhitespace("this\nis\nfred"));
+		Assertions.assertEquals("this is fred", Util
+				.normaliseWhitespace("this\nis\nfred"), "capital");
 	}
 
 	/**
@@ -673,17 +673,17 @@ public class UtilTest {
 	public final void testConcatenateDoubleArrayString() {
 		double[] ss = new double[] { 1.2, 3.4, 5.6 };
 		String s = Util.concatenate(ss, EuclidConstants.S_SPACE);
-		Assert.assertEquals("Concat", "1.2 3.4 5.6", s);
+		Assertions.assertEquals("1.2 3.4 5.6", s, "Concat");
 		s = Util.concatenate(ss, EuclidConstants.S_COMMA);
-		Assert.assertEquals("Concat", "1.2,3.4,5.6", s);
+		Assertions.assertEquals("1.2,3.4,5.6", s, "Concat");
 	}
 
 	@Test
 	public void testConcatenateInfinityAndBeyond() {
 		double[] ss = new double[] { Double.POSITIVE_INFINITY,
 				Double.NEGATIVE_INFINITY, Double.NaN };
-		Assert.assertEquals("Concat infinities according to XSD",
-				"INF -INF NaN", Util.concatenate(ss, EuclidConstants.S_SPACE));
+		Assertions.assertEquals("INF -INF NaN",
+				Util.concatenate(ss, EuclidConstants.S_SPACE), "Concat infinities according to XSD");
 	}
 
 	/**
@@ -695,9 +695,9 @@ public class UtilTest {
 		double[][] ss = new double[][] { new double[] { 1.2, 3.4, 5.6 },
 				new double[] { 1.1, 2.2, 3.3, 4.4 } };
 		String s = Util.concatenate(ss, EuclidConstants.S_SPACE);
-		Assert.assertEquals("Concat", "1.2 3.4 5.6 1.1 2.2 3.3 4.4", s);
+		Assertions.assertEquals("1.2 3.4 5.6 1.1 2.2 3.3 4.4", s, "Concat");
 		s = Util.concatenate(ss, EuclidConstants.S_COMMA);
-		Assert.assertEquals("Concat", "1.2,3.4,5.6,1.1,2.2,3.3,4.4", s);
+		Assertions.assertEquals("1.2,3.4,5.6,1.1,2.2,3.3,4.4", s, "Concat");
 	}
 
 	/**
@@ -710,12 +710,12 @@ public class UtilTest {
 		int[] ii = Util.splitToIntArray("1 2 3 4", EuclidConstants.S_SPACE);
 		String s = Int.testEquals((new int[] { 1, 2, 3, 4 }), ii);
 		if (s != null) {
-			Assert.fail("int split" + "; " + s);
+			Assertions.fail("int split" + "; " + s);
 		}
 		ii = Util.splitToIntArray("1,2,3,4", EuclidConstants.S_COMMA);
 		s = Int.testEquals((new int[] { 1, 2, 3, 4 }), ii);
 		if (s != null) {
-			Assert.fail("int split" + "; " + s);
+			Assertions.fail("int split" + "; " + s);
 		}
 	}
 
@@ -742,10 +742,10 @@ public class UtilTest {
 	public final void testConcatenateIntArrayString() {
 		int[] ii = new int[] { 1, 2, 3, 4 };
 		String s = Util.concatenate(ii, EuclidConstants.S_SPACE);
-		Assert.assertEquals("int split", "1 2 3 4", s);
+		Assertions.assertEquals("1 2 3 4", s, "int split");
 		ii = new int[] { 1, 2, 3, 4 };
 		s = Util.concatenate(ii, EuclidConstants.S_COMMA);
-		Assert.assertEquals("int split", "1,2,3,4", s);
+		Assertions.assertEquals("1,2,3,4", s, "int split");
 	}
 
 	/**
@@ -757,10 +757,10 @@ public class UtilTest {
 	public final void testConcatenateStringArrayString() {
 		String[] ii = new String[] { "a", "b", "c", "d" };
 		String s = Util.concatenate(ii, EuclidConstants.S_SPACE);
-		Assert.assertEquals("int split", "a b c d", s);
+		Assertions.assertEquals("a b c d", s, "int split");
 		ii = new String[] { "a", "b", "c", "d" };
 		s = Util.concatenate(ii, EuclidConstants.S_COMMA);
-		Assert.assertEquals("int split", "a,b,c,d", s);
+		Assertions.assertEquals("a,b,c,d", s, "int split");
 	}
 
 	/**
@@ -770,10 +770,10 @@ public class UtilTest {
 	 */
 	@Test
 	public final void testContainsString() {
-		Assert.assertTrue("contains", Util.containsString(new String[] { "aa",
-				"bb", "cc" }, "bb"));
-		Assert.assertFalse("contains", Util.containsString(new String[] { "aa",
-				"bb", "cc" }, "xx"));
+		Assertions.assertTrue(Util.containsString(new String[] { "aa",
+				"bb", "cc" }, "bb"), "contains");
+		Assertions.assertFalse(Util.containsString(new String[] { "aa",
+				"bb", "cc" }, "xx"), "contains");
 	}
 
 	/**
@@ -782,19 +782,19 @@ public class UtilTest {
 	@Test
 	public final void testGetPrime() {
 		int i = Util.getPrime(0);
-		Assert.assertEquals("0", 2, i);
+		Assertions.assertEquals(2, i, "0");
 		i = Util.getPrime(1);
-		Assert.assertEquals("1", 3, i);
+		Assertions.assertEquals(3, i, "1");
 		i = Util.getPrime(4);
-		Assert.assertEquals("4", 11, i);
+		Assertions.assertEquals(11, i, "4");
 		i = Util.getPrime(10);
-		Assert.assertEquals("10", 31, i);
+		Assertions.assertEquals(31, i, "10");
 		i = Util.getPrime(100);
-		Assert.assertEquals("100", 547, i);
+		Assertions.assertEquals(547, i, "100");
 		i = Util.getPrime(1000);
-		Assert.assertEquals("1000", 7927, i);
+		Assertions.assertEquals(7927, i, "1000");
 		i = Util.getPrime(100);
-		Assert.assertEquals("100", 547, i);
+		Assertions.assertEquals(547, i, "100");
 	}
 
 	@Test
@@ -805,15 +805,15 @@ public class UtilTest {
 			ssList.add(s);
 		}
 		Util.sortByEmbeddedInteger(ssList);
-		Assert.assertEquals("0", "aa1", ssList.get(0));
-		Assert.assertEquals("1", "ac9", ssList.get(1));
-		Assert.assertEquals("2", "ax22", ssList.get(2));
-		Assert.assertEquals("3", "a123", ssList.get(3));
-		Assert.assertEquals("4", "b213", ssList.get(4));
+		Assertions.assertEquals("aa1", ssList.get(0), "0");
+		Assertions.assertEquals("ac9", ssList.get(1), "1");
+		Assertions.assertEquals("ax22", ssList.get(2), "2");
+		Assertions.assertEquals("a123", ssList.get(3), "3");
+		Assertions.assertEquals("b213", ssList.get(4), "4");
 	}
 
 	@Test
-	@Ignore ("switch off if server is down")
+	@Disabled ("switch off if server is down")
 	public void testHTTP() throws IOException {
 		// will fail if server is down
 		String s = "Isopropyl 3-(hydroxymethyl)pyridine-2-carboxylate";
@@ -821,7 +821,7 @@ public class UtilTest {
 		s = URLEncoder.encode(s, "UTF-8");
 		String mediaType = "chemical/x-cml";
 		List<String> lines = Util.getRESTQueryAsLines(s, u, mediaType);
-		Assert.assertEquals("lines", 88, lines.size());
+		Assertions.assertEquals(88, lines.size(), "lines");
 	}
 
 

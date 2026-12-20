@@ -19,9 +19,9 @@ package org.xmlcml.euclid.test;
 import static org.xmlcml.euclid.EC.EPS;
 import static org.xmlcml.euclid.EC.S_RBRAK;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Line3;
@@ -46,7 +46,7 @@ public class Point3Test extends GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 	}
@@ -62,9 +62,9 @@ public class Point3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Point3 test, Point3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getArray(), expected.getArray(),
 				epsilon);
 	}
@@ -81,10 +81,10 @@ public class Point3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, double[] test, Point3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertEquals("must be of length 3", 3, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertEquals(3, test.length, "must be of length 3");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -93,7 +93,7 @@ public class Point3Test extends GeomTest {
 	 */
 	@Test
 	public void testPoint3() {
-		Assert.assertNotNull("point", p0);
+		Assertions.assertNotNull(p0, "point");
 		Point3Test
 				.assertEquals("point 0", new double[] { 0., 0., 0. }, p0, EPS);
 	}
@@ -103,7 +103,7 @@ public class Point3Test extends GeomTest {
 	 */
 	@Test
 	public void testPoint3DoubleDoubleDouble() {
-		Assert.assertNotNull("point", p123);
+		Assertions.assertNotNull(p123, "point");
 		Point3Test.assertEquals("point 123", new double[] { 1., 2., 3. }, p123,
 				EPS);
 	}
@@ -114,7 +114,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testPoint3Point3() {
 		Point3 pp = new Point3(p123);
-		Assert.assertNotNull("point", pp);
+		Assertions.assertNotNull(pp, "point");
 		Point3Test.assertEquals("point copy", new double[] { 1., 2., 3. }, pp,
 				EPS);
 	}
@@ -125,15 +125,15 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testPoint3DoubleArray() {
 		Point3 pp = new Point3(new double[] { 1., 3., 5. });
-		Assert.assertNotNull("point", pp);
+		Assertions.assertNotNull(pp, "point");
 		Point3Test.assertEquals("point copy", new double[] { 1., 3., 5. }, pp,
 				EPS);
 		try {
 			pp = new Point3(new double[] { 1., 3. });
-			Assert.fail("should always throw " + "must have 3 coordinates");
+			Assertions.fail("should always throw " + "must have 3 coordinates");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("bad coordinates",
-					"array size required (3) found 2", e.getMessage());
+			Assertions.assertEquals("array size required (3) found 2",
+					e.getMessage(), "bad coordinates");
 		}
 	}
 
@@ -143,7 +143,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testPoint3Vector3() {
 		Point3 pp = new Point3(v123);
-		Assert.assertNotNull("point", pp);
+		Assertions.assertNotNull(pp, "point");
 		Point3Test.assertEquals("point copy", new double[] { 1., 2., 3. }, pp,
 				EPS);
 	}
@@ -173,7 +173,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testIsEqualToPoint3() {
 		Point3 pp = new Point3(p123);
-		Assert.assertTrue("point isEqualTo", p123.isEqualTo(pp));
+		Assertions.assertTrue(p123.isEqualTo(pp), "point isEqualTo");
 	}
 
 	/**
@@ -182,7 +182,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testIsEqualToPoint3Double() {
 		Point3 pp = new Point3(p123);
-		Assert.assertTrue("point isEqualTo", p123.isEqualTo(pp, EPS));
+		Assertions.assertTrue(p123.isEqualTo(pp, EPS), "point isEqualTo");
 	}
 
 	/**
@@ -191,10 +191,10 @@ public class Point3Test extends GeomTest {
 	 */
 	@Test
 	public void testEqualsCrystallographically() {
-		Assert.assertTrue("point isEqualToCrystallographically", p123
-				.equalsCrystallographically(p000));
-		Assert.assertFalse("point isEqualToCrystallographically", p123
-				.equalsCrystallographically(new Point3(0.1, 0.2, 0.3)));
+		Assertions.assertTrue(p123
+				.equalsCrystallographically(p000), "point isEqualToCrystallographically");
+		Assertions.assertFalse(p123
+				.equalsCrystallographically(new Point3(0.1, 0.2, 0.3)), "point isEqualToCrystallographically");
 	}
 
 	/**
@@ -216,13 +216,13 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testIsInvariant() {
 		boolean allowTranslate = false;
-		Assert.assertTrue("invariant", p123.isInvariant(tr0, allowTranslate));
+		Assertions.assertTrue(p123.isInvariant(tr0, allowTranslate), "invariant");
 		allowTranslate = true;
-		Assert.assertTrue("invariant", p123.isInvariant(tr0, allowTranslate));
+		Assertions.assertTrue(p123.isInvariant(tr0, allowTranslate), "invariant");
 		allowTranslate = false;
-		Assert.assertFalse("invariant", p123.isInvariant(tr1, allowTranslate));
+		Assertions.assertFalse(p123.isInvariant(tr1, allowTranslate), "invariant");
 		allowTranslate = true;
-		Assert.assertTrue("invariant", p123.isInvariant(tr0, allowTranslate));
+		Assertions.assertTrue(p123.isInvariant(tr0, allowTranslate), "invariant");
 	}
 
 	/**
@@ -359,12 +359,12 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testElementAt() {
 		double d = p123.elementAt(1);
-		Assert.assertEquals("element at", 2., d, EPS);
+		Assertions.assertEquals(2., d, EPS, "element at");
 		try {
 			d = p123.elementAt(3);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("element at", "index (3)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (3)out of range: 0/2", e
+					.getMessage(), "element at");
 		}
 	}
 
@@ -379,8 +379,8 @@ public class Point3Test extends GeomTest {
 		try {
 			p123.setElementAt(3, 10.);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("element at", "index (3)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (3)out of range: 0/2", e
+					.getMessage(), "element at");
 		}
 	}
 
@@ -410,7 +410,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testGetDistanceFromOrigin() {
 		double d = p123.getDistanceFromOrigin();
-		Assert.assertEquals("distance from origin", Math.sqrt(14.), d, EPS);
+		Assertions.assertEquals(Math.sqrt(14.), d, EPS, "distance from origin");
 	}
 
 	/**
@@ -420,7 +420,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testGetSquaredDistanceFromPoint() {
 		double d = p123.getSquaredDistanceFromPoint(p321);
-		Assert.assertEquals("distance from origin", 8., d, EPS);
+		Assertions.assertEquals(8., d, EPS, "distance from origin");
 	}
 
 	/**
@@ -429,7 +429,7 @@ public class Point3Test extends GeomTest {
 	@Test
 	public void testGetDistanceFromPoint() {
 		double d = p123.getDistanceFromPoint(p321);
-		Assert.assertEquals("distance from origin", Math.sqrt(8.), d, EPS);
+		Assertions.assertEquals(Math.sqrt(8.), d, EPS, "distance from origin");
 	}
 
 	/**
@@ -445,10 +445,10 @@ public class Point3Test extends GeomTest {
 			Util.BUG(e);
 		}
 		double d = p.distanceFromPlane(pl);
-		Assert.assertEquals("distance ", -1.0, d, EPS);
+		Assertions.assertEquals(-1.0, d, EPS, "distance ");
 		p = new Point3(1., 1., 1.);
 		d = p.distanceFromPlane(pl);
-		Assert.assertEquals("distance ", Math.sqrt(3.) - 1., d, EPS);
+		Assertions.assertEquals(Math.sqrt(3.) - 1., d, EPS, "distance ");
 	}
 
 	/**
@@ -459,20 +459,20 @@ public class Point3Test extends GeomTest {
 		Vector3 vv = new Vector3(1., 1., 1.);
 		Point3 pp = new Point3(1., 2., 3.);
 		Line3 ll = new Line3(pp, vv);
-		Assert.assertTrue("on line", pp.isOnLine(ll));
+		Assertions.assertTrue(pp.isOnLine(ll), "on line");
 		double d = pp.distanceFromLine(ll);
 
 		Point3 p0 = new Point3(0., 0., 0.);
-		Assert.assertFalse("on line", p0.isOnLine(ll));
+		Assertions.assertFalse(p0.isOnLine(ll), "on line");
 		Point3 pClose = p0.getClosestPointOnLine(ll);
 		Point3Test.assertEquals("nearest point", new double[] { -1, 0., 1. },
 				pClose, EPS);
 		d = pClose.distanceFromLine(ll);
-		Assert.assertEquals("distance", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "distance");
 		Vector3 v = pClose.subtract(p0);
 		Angle a = null;
 		a = v.getAngleMadeWith(vv);
-		Assert.assertEquals("angle ", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "angle ");
 	}
 
 	/**
@@ -483,7 +483,7 @@ public class Point3Test extends GeomTest {
 		Vector3 vv = new Vector3(1., 1., 1.);
 		Point3 p = new Point3(1., 2., 3.);
 		Line3 l3 = new Line3(p, vv);
-		Assert.assertTrue("on line", p.isOnLine(l3));
+		Assertions.assertTrue(p.isOnLine(l3), "on line");
 	}
 
 	/**
@@ -495,10 +495,10 @@ public class Point3Test extends GeomTest {
 		Vector3 vv = new Vector3(1., 2., 3.);
 		Line3 ll = new Line3(pp, vv);
 		double d = pp.distanceFromLine(ll);
-		Assert.assertEquals("distance from line", 0.0, d,EPS);
+		Assertions.assertEquals(0.0, d, EPS,"distance from line");
 		Point3 p0 = new Point3(0., 0., 0.);
 		d = p0.distanceFromLine(ll);
-		Assert.assertEquals("distance", 1.9639610121239313, d, EPS);
+		Assertions.assertEquals(1.9639610121239313, d, EPS, "distance");
 
 	}
 
@@ -520,12 +520,12 @@ public class Point3Test extends GeomTest {
 	public void testGetAngle() {
 		Point3 p444 = new Point3(4., 4., 4.);
 		Angle p = Point3.getAngle(p123, p444, p321);
-		Assert.assertNotNull("angle ", p);
-		Assert.assertEquals("angle", 0.7751933733103613, p.getRadian(), EPS);
+		Assertions.assertNotNull(p, "angle ");
+		Assertions.assertEquals(0.7751933733103613, p.getRadian(), EPS, "angle");
 		p = Point3
 				.getAngle(new Point3(1., 0., 0), p000, new Point3(0., 1., 0.));
-		Assert.assertNotNull("angle ", p);
-		Assert.assertEquals("angle", Math.PI / 2., p.getRadian(), EPS);
+		Assertions.assertNotNull(p, "angle ");
+		Assertions.assertEquals(Math.PI / 2., p.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -537,7 +537,7 @@ public class Point3Test extends GeomTest {
 		Angle p = null;
 		p = Point3.getTorsion(new Point3(1., 0., 0), p000, new Point3(0., 1.,
 				0.), new Point3(0., 1., 1.));
-		Assert.assertEquals("angle", -Math.PI / 2., p.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI / 2., p.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -562,8 +562,8 @@ public class Point3Test extends GeomTest {
 	 */
 	@Test
 	public void testIsOrigin() {
-		Assert.assertTrue("origin", p000.isOrigin());
-		Assert.assertFalse("origin", p123.isOrigin());
+		Assertions.assertTrue(p000.isOrigin(), "origin");
+		Assertions.assertFalse(p123.isOrigin(), "origin");
 	}
 
 }

@@ -19,9 +19,9 @@ package org.xmlcml.euclid.test;
 import static org.xmlcml.euclid.EuclidConstants.EPS;
 import java.util.Iterator;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ArrayBase;
@@ -50,7 +50,7 @@ public class Real2ArrayTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		ra0 = new Real2Array();
 		ra1 = new Real2Array(new RealArray(new double[] { 1, 2, 3, 4, 5, 6 }),
@@ -62,7 +62,7 @@ public class Real2ArrayTest {
 	 */
 	@Test
 	public void testReal2Array() {
-		Assert.assertEquals("empty", "()", ra0.toString());
+		Assertions.assertEquals("()", ra0.toString(), "empty");
 	}
 
 	/**
@@ -71,8 +71,8 @@ public class Real2ArrayTest {
 	@Test
 	public void testGetRange2() {
 		Real2Range real2Range = ra1.getRange2();
-		Assert.assertTrue("range2", real2Range.isEqualTo(new Real2Range(
-				new RealRange(1, 6), new RealRange(11, 16)), 0.001));
+		Assertions.assertTrue(real2Range.isEqualTo(new Real2Range(
+				new RealRange(1, 6), new RealRange(11, 16)), 0.001), "range2");
 	}
 
 	/**
@@ -81,9 +81,9 @@ public class Real2ArrayTest {
 	 */
 	@Test
 	public void testReal2ArrayRealArrayRealArray() {
-		Assert.assertEquals("realArrays", EC.S_LBRAK + "(1.0,11.0)" + "(2.0,12.0)"
+		Assertions.assertEquals(EC.S_LBRAK + "(1.0,11.0)" + "(2.0,12.0)"
 				+ "(3.0,13.0)" + "(4.0,14.0)" + "(5.0,15.0)" + "(6.0,16.0)"
-				+ EC.S_RBRAK, ra1.toString());
+				+ EC.S_RBRAK, ra1.toString(), "realArrays");
 	}
 
 	/**
@@ -92,8 +92,8 @@ public class Real2ArrayTest {
 	@Test
 	public void testGetXArray() {
 		RealArray xarr = ra1.getXArray();
-		Assert.assertTrue("getXArray", xarr.isEqualTo(new RealArray(
-				new double[] { 1., 2., 3., 4., 5., 6. })));
+		Assertions.assertTrue(xarr.isEqualTo(new RealArray(
+				new double[] { 1., 2., 3., 4., 5., 6. })), "getXArray");
 	}
 
 	/**
@@ -102,8 +102,8 @@ public class Real2ArrayTest {
 	@Test
 	public void testGetYArray() {
 		RealArray yarr = ra1.getYArray();
-		Assert.assertTrue("getYArray", yarr.isEqualTo(new RealArray(
-				new double[] { 11., 12., 13., 14., 15., 16. })));
+		Assertions.assertTrue(yarr.isEqualTo(new RealArray(
+				new double[] { 11., 12., 13., 14., 15., 16. })), "getYArray");
 	}
 
 	/**
@@ -111,26 +111,26 @@ public class Real2ArrayTest {
 	 */
 	@Test
 	public void testSize() {
-		Assert.assertEquals("size", 6, ra1.size());
+		Assertions.assertEquals(6, ra1.size(), "size");
 	}
 
 
 	@Test
 	public void testSumProductOfAllElements() {
-		Assert.assertEquals("sum", 301., ra1.sumProductOfAllElements(), 0.001);
+		Assertions.assertEquals(301., ra1.sumProductOfAllElements(), 0.001, "sum");
 	}
 
 	@Test
 	public void testCreateFromPairs() {
 		String s = "1,2 3,4 5,6 7,8";
 		Real2Array real2Array = Real2Array.createFromPairs(s, ArrayBase.ARRAY_REGEX);
-		Assert.assertEquals("size", 4, real2Array.size());
+		Assertions.assertEquals(4, real2Array.size(), "size");
 		RealArray xarr = real2Array.getXArray();
-		Assert.assertTrue("getXArray", xarr.isEqualTo(new RealArray(
-				new double[] { 1., 3., 5., 7. })));
+		Assertions.assertTrue(xarr.isEqualTo(new RealArray(
+				new double[] { 1., 3., 5., 7. })), "getXArray");
 		RealArray yarr = real2Array.getYArray();
-		Assert.assertTrue("getYArray", yarr.isEqualTo(new RealArray(
-				new double[] { 2., 4., 6., 8. })));
+		Assertions.assertTrue(yarr.isEqualTo(new RealArray(
+				new double[] { 2., 4., 6., 8. })), "getYArray");
 	}
 
 	/**
@@ -139,17 +139,17 @@ public class Real2ArrayTest {
 	@Test
 	public void testElementAt() {
 		Real2 real2 = ra1.elementAt(4);
-		Assert.assertEquals("elementAt", 5., real2.getX(), EPS);
-		Assert.assertEquals("elementAt", 15., real2.getY(), EPS);
+		Assertions.assertEquals(5., real2.getX(), EPS, "elementAt");
+		Assertions.assertEquals(15., real2.getY(), EPS, "elementAt");
 	}
 	@Test
 	public void testCreateFromCoords() {
 		String coords = "((112.559,238.695)(121.217,238.695)(129.215,238.695)(139.877,238.695)(146.543,238.695)(149.543,238.695)(153.533,238.695)(160.295,238.695)(167.621,238.695)(176.279,238.695)(182.876,238.695)(186.836,238.695)(197.498,238.695)(204.164,238.695)(208.154,238.695)(211.199,238.695)(219.863,238.695)(223.199,238.695)(227.879,238.695)(230.879,238.695)(236.189,238.695)(241.499,238.695)(244.817,238.695)(250.127,238.695)(256.109,238.695)(259.091,238.695)(262.091,238.695)(266.069,238.695)(272.051,238.695)(276.029,238.695)(279.029,238.695))"	;
 		Real2Array real2Array = Real2Array.createFromCoords(coords);
-		Assert.assertNotNull("coords", real2Array);
-		Assert.assertEquals("coords", 31, real2Array.size());
+		Assertions.assertNotNull(real2Array, "coords");
+		Assertions.assertEquals(31, real2Array.size(), "coords");
 		
-		Assert.assertTrue("coords 0, found: "+real2Array.get(0), new Real2(112.559,238.695).isEqualTo(real2Array.get(0), 0.001));
+		Assertions.assertTrue(new Real2(112.559,238.695).isEqualTo(real2Array.get(0), 0.001), "coords 0, found: "+real2Array.get(0));
 	}
 	
 	@Test
@@ -164,7 +164,7 @@ public class Real2ArrayTest {
 				);
 		Real2Array midArray = r2array0.getMidPointArray(r2array1);
 		LOG.trace("mid {}", midArray);
-		Assert.assertEquals("mid", "((11.0,31.0)(12.0,32.0)(13.0,33.0)(14.0,34.0))", midArray.toString());
+		Assertions.assertEquals("((11.0,31.0)(12.0,32.0)(13.0,33.0)(14.0,34.0))", midArray.toString(), "mid");
 	}
 	
 	@Test
@@ -173,16 +173,16 @@ public class Real2ArrayTest {
 		RealArray yArray = new RealArray(new double[]{10.,11.,12.});
 		Real2Array real2Array = new Real2Array(xArray, yArray);
 		Iterator<Real2> realIterator = real2Array.iterator();
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", new Real2(0., 10.).isEqualTo(realIterator.next(), 0.001));
-		Assert.assertTrue("start", new Real2(1., 11.).isEqualTo(realIterator.next(), 0.001));
-		Assert.assertTrue("after 1", realIterator.hasNext());
-		Assert.assertTrue("after 1", new Real2(2., 12.).isEqualTo(realIterator.next(), 0.001));
-		Assert.assertFalse("end", realIterator.hasNext());
-		Assert.assertNull("after 2", realIterator.next());
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(new Real2(0., 10.).isEqualTo(realIterator.next(), 0.001), "start");
+		Assertions.assertTrue(new Real2(1., 11.).isEqualTo(realIterator.next(), 0.001), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "after 1");
+		Assertions.assertTrue(new Real2(2., 12.).isEqualTo(realIterator.next(), 0.001), "after 1");
+		Assertions.assertFalse(realIterator.hasNext(), "end");
+		Assertions.assertNull(realIterator.next(), "after 2");
 	}
 	
 
@@ -191,15 +191,15 @@ public class Real2ArrayTest {
 		RealArray realArray = new RealArray(new double[]{0,1,2});
 		Iterator<Double> realIterator00 = realArray.iterator();
 		Iterator<Double> realIterator01 = realArray.iterator();
-		Assert.assertTrue("start", realIterator00.hasNext());
-		Assert.assertEquals("start", 0., (double) realIterator00.next(), 0.001);
-		Assert.assertEquals("start", 1., (double) realIterator00.next(), 0.001);
-		Assert.assertEquals("start", 0., (double) realIterator01.next(), 0.001);
-		Assert.assertEquals("end0", 2., (double) realIterator00.next(), 0.001);
-		Assert.assertFalse("end0", realIterator00.hasNext());
-		Assert.assertTrue("middle1", realIterator01.hasNext());
-		Assert.assertNull("endo", realIterator00.next());
-		Assert.assertEquals("start", 1., (double) realIterator01.next(), 0.001);
+		Assertions.assertTrue(realIterator00.hasNext(), "start");
+		Assertions.assertEquals(0., (double) realIterator00.next(), 0.001, "start");
+		Assertions.assertEquals(1., (double) realIterator00.next(), 0.001, "start");
+		Assertions.assertEquals(0., (double) realIterator01.next(), 0.001, "start");
+		Assertions.assertEquals(2., (double) realIterator00.next(), 0.001, "end0");
+		Assertions.assertFalse(realIterator00.hasNext(), "end0");
+		Assertions.assertTrue(realIterator01.hasNext(), "middle1");
+		Assertions.assertNull(realIterator00.next(), "endo");
+		Assertions.assertEquals(1., (double) realIterator01.next(), 0.001, "start");
 	}
 	
 	@Test
@@ -212,12 +212,12 @@ public class Real2ArrayTest {
 		r2a.add(new Real2(4.0, 7.0));
 		r2a.add(new Real2(8.0, 6.0));
 		r2a.sortAscending(0);
-		Assert.assertEquals("xa", "((1.0,9.0)(2.0,8.0)(4.0,7.0)(5.0,1.0)(7.0,3.0)(8.0,6.0))", r2a.toString());
+		Assertions.assertEquals("((1.0,9.0)(2.0,8.0)(4.0,7.0)(5.0,1.0)(7.0,3.0)(8.0,6.0))", r2a.toString(), "xa");
 		r2a.sortAscending(1);
-		Assert.assertEquals("xa", "((5.0,1.0)(7.0,3.0)(8.0,6.0)(4.0,7.0)(2.0,8.0)(1.0,9.0))", r2a.toString());
+		Assertions.assertEquals("((5.0,1.0)(7.0,3.0)(8.0,6.0)(4.0,7.0)(2.0,8.0)(1.0,9.0))", r2a.toString(), "xa");
 		r2a.sortDescending(0);
-		Assert.assertEquals("xa", "((8.0,6.0)(7.0,3.0)(5.0,1.0)(4.0,7.0)(2.0,8.0)(1.0,9.0))", r2a.toString());
+		Assertions.assertEquals("((8.0,6.0)(7.0,3.0)(5.0,1.0)(4.0,7.0)(2.0,8.0)(1.0,9.0))", r2a.toString(), "xa");
 		r2a.sortDescending(1);
-		Assert.assertEquals("xa", "((1.0,9.0)(2.0,8.0)(4.0,7.0)(8.0,6.0)(7.0,3.0)(5.0,1.0))", r2a.toString());
+		Assertions.assertEquals("((1.0,9.0)(2.0,8.0)(4.0,7.0)(8.0,6.0)(7.0,3.0)(5.0,1.0))", r2a.toString(), "xa");
 	}
 }

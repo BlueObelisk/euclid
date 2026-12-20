@@ -14,8 +14,8 @@
  */
 package org.xmlcml.stml;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import nu.xom.Attribute;
 
@@ -24,15 +24,15 @@ public class STMLAttributeTest {
 	@Test
 	public void testDefaultConstructor() {
 		STMLAttribute attribute = new STMLAttribute("naam");
-		Assert.assertNotNull(attribute);
-		Assert.assertEquals("naam", attribute.getLocalName());
+		Assertions.assertNotNull(attribute);
+		Assertions.assertEquals("naam", attribute.getLocalName());
 	}
 
 	@Test
 	public void testCopy() {
 		STMLAttribute attribute = new STMLAttribute("naam");
 		Attribute copy = attribute.copy();
-		Assert.assertTrue(copy instanceof STMLAttribute);
+		Assertions.assertTrue(copy instanceof STMLAttribute);
 	}
 
 }

@@ -16,9 +16,9 @@
 
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Int2;
 import org.xmlcml.euclid.Int2Range;
 import org.xmlcml.euclid.IntRange;
@@ -50,7 +50,7 @@ public class Int2RangeTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		i2r0 = new Int2Range();
 		i2r1 = new Int2Range(new IntRange(1, 2), new IntRange(1, 2));
@@ -62,7 +62,7 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testInt2Range() {
-		Assert.assertEquals("empty", "(NULL,NULL)", i2r0.toString());
+		Assertions.assertEquals("(NULL,NULL)", i2r0.toString(), "empty");
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testInt2RangeIntRangeIntRange() {
-		Assert.assertEquals("empty", "((1,2),(3,4))", i2r2.toString());
+		Assertions.assertEquals("((1,2),(3,4))", i2r2.toString(), "empty");
 	}
 
 	/**
@@ -80,7 +80,7 @@ public class Int2RangeTest {
 	@Test
 	public void testInt2RangeInt2Range() {
 		Int2Range ii = new Int2Range(i2r2);
-		Assert.assertEquals("empty", "((1,2),(3,4))", ii.toString());
+		Assertions.assertEquals("((1,2),(3,4))", ii.toString(), "empty");
 	}
 
 	/**
@@ -88,8 +88,8 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testIsValid() {
-		Assert.assertTrue("valid", i2r2.isValid());
-		Assert.assertFalse("invalid", i2r0.isValid());
+		Assertions.assertTrue(i2r2.isValid(), "valid");
+		Assertions.assertFalse(i2r0.isValid(), "invalid");
 	}
 
 	/**
@@ -97,9 +97,9 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqual", i2r2.isEqualTo(i2r2));
-		Assert.assertFalse("isEqual", i2r2.isEqualTo(i2r1));
-		Assert.assertFalse("isEqual", i2r0.isEqualTo(i2r0));
+		Assertions.assertTrue(i2r2.isEqualTo(i2r2), "isEqual");
+		Assertions.assertFalse(i2r2.isEqualTo(i2r1), "isEqual");
+		Assertions.assertFalse(i2r0.isEqualTo(i2r0), "isEqual");
 	}
 
 	/**
@@ -110,13 +110,13 @@ public class Int2RangeTest {
 		Int2Range ix = new Int2Range(new IntRange(1, 4), new IntRange(11, 14));
 		Int2Range iy = new Int2Range(new IntRange(2, 5), new IntRange(12, 15));
 		Int2Range ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((1,5),(11,15))", ii.toString());
+		Assertions.assertEquals("((1,5),(11,15))", ii.toString(), "plus");
 		iy = new Int2Range(new IntRange(2, 3), new IntRange(12, 13));
 		ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((1,4),(11,14))", ii.toString());
+		Assertions.assertEquals("((1,4),(11,14))", ii.toString(), "plus");
 		iy = new Int2Range(new IntRange(0, 8), new IntRange(10, 18));
 		ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((0,8),(10,18))", ii.toString());
+		Assertions.assertEquals("((0,8),(10,18))", ii.toString(), "plus");
 	}
 
 	/**
@@ -127,13 +127,13 @@ public class Int2RangeTest {
 		Int2Range ix = new Int2Range(new IntRange(1, 4), new IntRange(11, 14));
 		Int2Range iy = new Int2Range(new IntRange(2, 5), new IntRange(12, 15));
 		Int2Range ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((2,4),(12,14))", ii.toString());
+		Assertions.assertEquals("((2,4),(12,14))", ii.toString(), "plus");
 		iy = new Int2Range(new IntRange(2, 3), new IntRange(12, 13));
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((2,3),(12,13))", ii.toString());
+		Assertions.assertEquals("((2,3),(12,13))", ii.toString(), "plus");
 		iy = new Int2Range(new IntRange(0, 8), new IntRange(10, 18));
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((1,4),(11,14))", ii.toString());
+		Assertions.assertEquals("((1,4),(11,14))", ii.toString(), "plus");
 	}
 
 	/**
@@ -141,8 +141,8 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testGetXRange() {
-		Assert.assertEquals("getXRange", "NULL", i2r0.getXRange().toString());
-		Assert.assertEquals("getXRange", "(1,2)", i2r2.getXRange().toString());
+		Assertions.assertEquals("NULL", i2r0.getXRange().toString(), "getXRange");
+		Assertions.assertEquals("(1,2)", i2r2.getXRange().toString(), "getXRange");
 	}
 
 	/**
@@ -150,8 +150,8 @@ public class Int2RangeTest {
 	 */
 	@Test
 	public void testGetYRange() {
-		Assert.assertEquals("getXRange", "NULL", i2r0.getYRange().toString());
-		Assert.assertEquals("getXRange", "(3,4)", i2r2.getYRange().toString());
+		Assertions.assertEquals("NULL", i2r0.getYRange().toString(), "getXRange");
+		Assertions.assertEquals("(3,4)", i2r2.getYRange().toString(), "getXRange");
 	}
 
 	/**
@@ -160,10 +160,10 @@ public class Int2RangeTest {
 	@Test
 	public void testIncludesInt2() {
 		Int2Range ix = new Int2Range(new IntRange(1, 4), new IntRange(11, 14));
-		Assert.assertTrue("include", ix.includes(new Int2(2, 12)));
-		Assert.assertTrue("include", ix.includes(new Int2(1, 11)));
-		Assert.assertTrue("include", ix.includes(new Int2(4, 14)));
-		Assert.assertFalse("include", ix.includes(new Int2(1, 15)));
+		Assertions.assertTrue(ix.includes(new Int2(2, 12)), "include");
+		Assertions.assertTrue(ix.includes(new Int2(1, 11)), "include");
+		Assertions.assertTrue(ix.includes(new Int2(4, 14)), "include");
+		Assertions.assertFalse(ix.includes(new Int2(1, 15)), "include");
 	}
 
 	/**
@@ -172,14 +172,14 @@ public class Int2RangeTest {
 	@Test
 	public void testIncludesInt2Range() {
 		Int2Range ix = new Int2Range(new IntRange(1, 4), new IntRange(11, 14));
-		Assert.assertTrue("include", ix.includes(new Int2Range(new IntRange(2,
-				3), new IntRange(12, 13))));
-		Assert.assertTrue("include", ix.includes(new Int2Range(new IntRange(1,
-				4), new IntRange(11, 14))));
-		Assert.assertFalse("include", ix.includes(new Int2Range(new IntRange(0,
-				4), new IntRange(10, 14))));
-		Assert.assertFalse("include", ix.includes(new Int2Range(new IntRange(2,
-				5), new IntRange(12, 15))));
+		Assertions.assertTrue(ix.includes(new Int2Range(new IntRange(2,
+				3), new IntRange(12, 13))), "include");
+		Assertions.assertTrue(ix.includes(new Int2Range(new IntRange(1,
+				4), new IntRange(11, 14))), "include");
+		Assertions.assertFalse(ix.includes(new Int2Range(new IntRange(0,
+				4), new IntRange(10, 14))), "include");
+		Assertions.assertFalse(ix.includes(new Int2Range(new IntRange(2,
+				5), new IntRange(12, 15))), "include");
 	}
 
 	/**
@@ -188,16 +188,16 @@ public class Int2RangeTest {
 	@Test
 	public void testAdd() {
 		Int2Range ii = new Int2Range(new IntRange(1, 4), new IntRange(11, 14));
-		Assert.assertEquals("plus", "((1,4),(11,14))", ii.toString());
+		Assertions.assertEquals("((1,4),(11,14))", ii.toString(), "plus");
 		Int2 i2 = new Int2(2, 12);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((1,4),(11,14))", ii.toString());
+		Assertions.assertEquals("((1,4),(11,14))", ii.toString(), "plus");
 		i2 = new Int2(0, 15);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((0,4),(11,15))", ii.toString());
+		Assertions.assertEquals("((0,4),(11,15))", ii.toString(), "plus");
 		i2 = new Int2(8, 7);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((0,8),(7,15))", ii.toString());
+		Assertions.assertEquals("((0,8),(7,15))", ii.toString(), "plus");
 	}
 
 }

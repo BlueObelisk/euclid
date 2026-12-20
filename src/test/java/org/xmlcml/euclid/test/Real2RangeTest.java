@@ -19,10 +19,10 @@ package org.xmlcml.euclid.test;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Real2;
 import org.xmlcml.euclid.Real2Range;
 import org.xmlcml.euclid.RealRange;
@@ -46,7 +46,7 @@ public class Real2RangeTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		i2r0 = new Real2Range();
 		i2r1 = new Real2Range(new RealRange(1.0, 2.0), new RealRange(1.0, 2.0));
@@ -58,7 +58,7 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testReal2Range() {
-		Assert.assertEquals("empty", "(NULL,NULL)", i2r0.toString());
+		Assertions.assertEquals("(NULL,NULL)", i2r0.toString(), "empty");
 	}
 
 	/**
@@ -67,8 +67,8 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testReal2RangeRealRangeRealRange() {
-		Assert.assertEquals("real range", "((1.0,2.0),(3.0,4.0))", i2r2
-				.toString());
+		Assertions.assertEquals("((1.0,2.0),(3.0,4.0))", i2r2
+				.toString(), "real range");
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class Real2RangeTest {
 	@Test
 	public void testReal2RangeReal2Range() {
 		Real2Range ii = new Real2Range(i2r2);
-		Assert.assertEquals("empty", "((1.0,2.0),(3.0,4.0))", ii.toString());
+		Assertions.assertEquals("((1.0,2.0),(3.0,4.0))", ii.toString(), "empty");
 	}
 
 	/**
@@ -85,8 +85,8 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testIsValid() {
-		Assert.assertTrue("valid", i2r2.isValid());
-		Assert.assertFalse("invalid", i2r0.isValid());
+		Assertions.assertTrue(i2r2.isValid(), "valid");
+		Assertions.assertFalse(i2r0.isValid(), "invalid");
 	}
 
 	/**
@@ -94,9 +94,9 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqual", i2r2.isEqualTo(i2r2, 0.001));
-		Assert.assertFalse("isEqual", i2r2.isEqualTo(i2r1, 0.001));
-		Assert.assertFalse("isEqual", i2r0.isEqualTo(i2r0, 0.001));
+		Assertions.assertTrue(i2r2.isEqualTo(i2r2, 0.001), "isEqual");
+		Assertions.assertFalse(i2r2.isEqualTo(i2r1, 0.001), "isEqual");
+		Assertions.assertFalse(i2r0.isEqualTo(i2r0, 0.001), "isEqual");
 	}
 
 	/**
@@ -109,13 +109,13 @@ public class Real2RangeTest {
 		Real2Range iy = new Real2Range(new RealRange(2.0, 5.0), new RealRange(
 				12.0, 15.0));
 		Real2Range ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((1.0,5.0),(11.0,15.0))", ii.toString());
+		Assertions.assertEquals("((1.0,5.0),(11.0,15.0))", ii.toString(), "plus");
 		iy = new Real2Range(new RealRange(2.0, 3.0), new RealRange(12.0, 13.0));
 		ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((1.0,4.0),(11.0,14.0))", ii.toString());
+		Assertions.assertEquals("((1.0,4.0),(11.0,14.0))", ii.toString(), "plus");
 		iy = new Real2Range(new RealRange(0.0, 8.0), new RealRange(10.0, 18.0));
 		ii = ix.plus(iy);
-		Assert.assertEquals("plus", "((0.0,8.0),(10.0,18.0))", ii.toString());
+		Assertions.assertEquals("((0.0,8.0),(10.0,18.0))", ii.toString(), "plus");
 	}
 
 	/**
@@ -129,13 +129,13 @@ public class Real2RangeTest {
 		Real2Range iy = new Real2Range(new RealRange(2.0, 5.0), new RealRange(
 				12.0, 15.0));
 		Real2Range ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((2.0,4.0),(12.0,14.0))", ii.toString());
+		Assertions.assertEquals("((2.0,4.0),(12.0,14.0))", ii.toString(), "plus");
 		iy = new Real2Range(new RealRange(2.0, 3.0), new RealRange(12.0, 13.0));
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((2.0,3.0),(12.0,13.0))", ii.toString());
+		Assertions.assertEquals("((2.0,3.0),(12.0,13.0))", ii.toString(), "plus");
 		iy = new Real2Range(new RealRange(0.0, 8.0), new RealRange(10.0, 18.0));
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("plus", "((1.0,4.0),(11.0,14.0))", ii.toString());
+		Assertions.assertEquals("((1.0,4.0),(11.0,14.0))", ii.toString(), "plus");
 	}
 
 	/**
@@ -143,9 +143,9 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testGetXRange() {
-		Assert.assertNull("getXRange", i2r0.getXRange());
-		Assert.assertEquals("getXRange", "(1.0,2.0)", i2r2.getXRange()
-				.toString());
+		Assertions.assertNull(i2r0.getXRange(), "getXRange");
+		Assertions.assertEquals("(1.0,2.0)", i2r2.getXRange()
+				.toString(), "getXRange");
 	}
 
 	/**
@@ -153,9 +153,9 @@ public class Real2RangeTest {
 	 */
 	@Test
 	public void testGetYRange() {
-		Assert.assertNull("getXRange", i2r0.getYRange());
-		Assert.assertEquals("getXRange", "(3.0,4.0)", i2r2.getYRange()
-				.toString());
+		Assertions.assertNull(i2r0.getYRange(), "getXRange");
+		Assertions.assertEquals("(3.0,4.0)", i2r2.getYRange()
+				.toString(), "getXRange");
 	}
 
 	/**
@@ -165,10 +165,10 @@ public class Real2RangeTest {
 	public void testIncludesReal2() {
 		Real2Range ix = new Real2Range(new RealRange(1.0, 4.0), new RealRange(
 				11.0, 14.0));
-		Assert.assertTrue("include", ix.includes(new Real2(2.0, 12.0)));
-		Assert.assertTrue("include", ix.includes(new Real2(1.0, 11.0)));
-		Assert.assertTrue("include", ix.includes(new Real2(4.0, 14.0)));
-		Assert.assertFalse("include", ix.includes(new Real2(1.0, 15.0)));
+		Assertions.assertTrue(ix.includes(new Real2(2.0, 12.0)), "include");
+		Assertions.assertTrue(ix.includes(new Real2(1.0, 11.0)), "include");
+		Assertions.assertTrue(ix.includes(new Real2(4.0, 14.0)), "include");
+		Assertions.assertFalse(ix.includes(new Real2(1.0, 15.0)), "include");
 	}
 
 	/**
@@ -178,14 +178,14 @@ public class Real2RangeTest {
 	public void testIncludesReal2Range() {
 		Real2Range ix = new Real2Range(new RealRange(1.0, 4.0), new RealRange(
 				11.0, 14.0));
-		Assert.assertTrue("include", ix.includes(new Real2Range(new RealRange(
-				2.0, 3.0), new RealRange(12.0, 13.0))));
-		Assert.assertTrue("include", ix.includes(new Real2Range(new RealRange(
-				1.0, 4.0), new RealRange(11.0, 14.0))));
-		Assert.assertFalse("include", ix.includes(new Real2Range(new RealRange(
-				0.0, 4.0), new RealRange(10.0, 14.0))));
-		Assert.assertFalse("include", ix.includes(new Real2Range(new RealRange(
-				2.0, 5.0), new RealRange(12.0, 15.0))));
+		Assertions.assertTrue(ix.includes(new Real2Range(new RealRange(
+				2.0, 3.0), new RealRange(12.0, 13.0))), "include");
+		Assertions.assertTrue(ix.includes(new Real2Range(new RealRange(
+				1.0, 4.0), new RealRange(11.0, 14.0))), "include");
+		Assertions.assertFalse(ix.includes(new Real2Range(new RealRange(
+				0.0, 4.0), new RealRange(10.0, 14.0))), "include");
+		Assertions.assertFalse(ix.includes(new Real2Range(new RealRange(
+				2.0, 5.0), new RealRange(12.0, 15.0))), "include");
 	}
 
 	/**
@@ -195,37 +195,37 @@ public class Real2RangeTest {
 	public void testAdd() {
 		Real2Range ii = new Real2Range(new RealRange(1.0, 4.0), new RealRange(
 				11.0, 14.0));
-		Assert.assertEquals("plus", "((1.0,4.0),(11.0,14.0))", ii.toString());
+		Assertions.assertEquals("((1.0,4.0),(11.0,14.0))", ii.toString(), "plus");
 		Real2 i2 = new Real2(2.0, 12.0);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((1.0,4.0),(11.0,14.0))", ii.toString());
+		Assertions.assertEquals("((1.0,4.0),(11.0,14.0))", ii.toString(), "plus");
 		i2 = new Real2(0.0, 15.0);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((0.0,4.0),(11.0,15.0))", ii.toString());
+		Assertions.assertEquals("((0.0,4.0),(11.0,15.0))", ii.toString(), "plus");
 		i2 = new Real2(8.0, 7.0);
 		ii.add(i2);
-		Assert.assertEquals("plus", "((0.0,8.0),(7.0,15.0))", ii.toString());
+		Assertions.assertEquals("((0.0,8.0),(7.0,15.0))", ii.toString(), "plus");
 	}
 
 	@Test
 	public void testIsHorizontal() {
 		Real2Range r2r = new Real2Range(new RealRange(0., 200.), new RealRange(0., 0.5));
-		Assert.assertTrue("horizontal", r2r.isHorizontal());
-		Assert.assertFalse("vertical", r2r.isVertical());
+		Assertions.assertTrue(r2r.isHorizontal(), "horizontal");
+		Assertions.assertFalse(r2r.isVertical(), "vertical");
 	}
 
 	@Test
 	public void testIsHorizontal1() {
 		Real2Range r2r = new Real2Range(new RealRange(0., 200.), new RealRange(0., 200.));
-		Assert.assertFalse("horizontal", r2r.isHorizontal());
-		Assert.assertFalse("vertical", r2r.isVertical());
+		Assertions.assertFalse(r2r.isHorizontal(), "horizontal");
+		Assertions.assertFalse(r2r.isVertical(), "vertical");
 	}
 
 	@Test
 	public void testHorizontalVerticalRatio() {
 		Real2Range r2r = new Real2Range(new RealRange(0., 100.), new RealRange(0., 1.));
-		Assert.assertTrue("horizontal", r2r.isHorizontal());
-		Assert.assertEquals("aspect ratio", 100., r2r.getHorizontalVerticalRatio(), 0.001);
+		Assertions.assertTrue(r2r.isHorizontal(), "horizontal");
+		Assertions.assertEquals(100., r2r.getHorizontalVerticalRatio(), 0.001, "aspect ratio");
 	}
 	
 	@Test
@@ -233,25 +233,25 @@ public class Real2RangeTest {
 		List<Real2Range> r2rList = new ArrayList<Real2Range>();
 		Real2Range box = new Real2Range(new RealRange(50, 60),new RealRange(70, 80));
 		r2rList.add(new Real2Range(new RealRange(0, 30),new RealRange(0, 100)));
-		Assert.assertFalse(box.isContainedInAnyRange(r2rList));
+		Assertions.assertFalse(box.isContainedInAnyRange(r2rList));
 		r2rList.add(new Real2Range(new RealRange(0, 100),new RealRange(0, 30)));
-		Assert.assertFalse(box.isContainedInAnyRange(r2rList));
+		Assertions.assertFalse(box.isContainedInAnyRange(r2rList));
 		r2rList.add(new Real2Range(new RealRange(40, 80),new RealRange(40, 80)));
-		Assert.assertTrue(box.isContainedInAnyRange(r2rList));
+		Assertions.assertTrue(box.isContainedInAnyRange(r2rList));
 	}
 	
 	@Test
 	public void testArea() {
 		Real2Range r2r = new Real2Range(new RealRange(1.0, 4.0), new RealRange(
 				11.0, 24.0));
-		Assert.assertEquals("area", 39.0, (double) r2r.calculateArea(), 0.01);
+		Assertions.assertEquals(39.0, (double) r2r.calculateArea(), 0.01, "area");
 	}
 	
 	@Test
-	@Ignore //null in constructor fails
+	@Disabled //null in constructor fails
 	public void testAreaNull() {
 		Real2Range r2r = new Real2Range(null, new RealRange(
 				11.0, 24.0));
-		Assert.assertNull("area", r2r.calculateArea());
+		Assertions.assertNull(r2r.calculateArea(), "area");
 	}
 }

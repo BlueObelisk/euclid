@@ -21,9 +21,9 @@ import static org.xmlcml.euclid.EC.S_RBRAK;
 import java.io.IOException;
 import java.io.StringWriter;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -55,7 +55,7 @@ public class IntMatrixTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		m0 = new IntMatrix();
 		m1 = new IntMatrix(3, 4);
@@ -74,25 +74,25 @@ public class IntMatrixTest {
 	 */
 	public static void assertEquals(String msg, IntMatrix test,
 			IntMatrix expected) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + S_RBRAK, test
-				.getCols(), expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + S_RBRAK);
 		String s = Int.testEquals(test.getMatrixAsArray(), expected
 						.getMatrixAsArray());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -108,16 +108,16 @@ public class IntMatrixTest {
 	 */
 	public static void assertEquals(String msg, int rows, int cols, int[] test,
 			IntMatrix expected) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + S_RBRAK, rows,
-				expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + S_RBRAK, cols,
-				expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + S_RBRAK);
+		Assertions.assertEquals(cols, expected.getCols(),
+				"columns should be equal (" + msg + S_RBRAK);
 		String s = Int.testEquals(test, expected.getMatrixAsArray());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -126,7 +126,7 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testIntMatrix() {
-		Assert.assertEquals("empty", "()", m0.toString());
+		Assertions.assertEquals("()", m0.toString(), "empty");
 	}
 
 	/**
@@ -134,10 +134,10 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testIntMatrixIntInt() {
-		Assert.assertEquals("int int", "{3,4}" + "\n(0,0,0,0)" + "\n(0,0,0,0)"
-				+ "\n(0,0,0,0)", m1.toString());
-		Assert.assertEquals("int int rows", 3, m1.getRows());
-		Assert.assertEquals("int int cols", 4, m1.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(0,0,0,0)" + "\n(0,0,0,0)"
+				+ "\n(0,0,0,0)", m1.toString(), "int int");
+		Assertions.assertEquals(3, m1.getRows(), "int int rows");
+		Assertions.assertEquals(4, m1.getCols(), "int int cols");
 	}
 
 	/**
@@ -145,10 +145,10 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testIntMatrixIntIntIntegerArray() {
-		Assert.assertEquals("int int int[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m2.toString());
-		Assert.assertEquals("int int int[] rows", 3, m2.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m2.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m2.toString(), "int int int[]");
+		Assertions.assertEquals(3, m2.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m2.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -157,10 +157,10 @@ public class IntMatrixTest {
 	@Test
 	public void testIntMatrixIntIntInteger() {
 		IntMatrix m = new IntMatrix(3, 4, 10);
-		Assert.assertEquals("int int int[]", "{3,4}" + "\n(10,10,10,10)"
-				+ "\n(10,10,10,10)" + "\n(10,10,10,10)", m.toString());
-		Assert.assertEquals("int int int[] rows", 3, m.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(10,10,10,10)"
+				+ "\n(10,10,10,10)" + "\n(10,10,10,10)", m.toString(), "int int int[]");
+		Assertions.assertEquals(3, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -170,10 +170,10 @@ public class IntMatrixTest {
 	@Test
 	public void testIntMatrixIntMatrixIntIntIntInt() {
 		IntMatrix m = new IntMatrix(m2, 1, 2, 1, 3);
-		Assert.assertEquals("int int int[]", "{2,3}" + "\n(22,23,24)"
-				+ "\n(32,33,34)", m.toString());
-		Assert.assertEquals("int int int[] rows", 2, m.getRows());
-		Assert.assertEquals("int int int[] cols", 3, m.getCols());
+		Assertions.assertEquals("{2,3}" + "\n(22,23,24)"
+				+ "\n(32,33,34)", m.toString(), "int int int[]");
+		Assertions.assertEquals(2, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(3, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -182,10 +182,10 @@ public class IntMatrixTest {
 	@Test
 	public void testIntMatrixIntMatrix() {
 		IntMatrix m = new IntMatrix(m2);
-		Assert.assertEquals("int int int[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString());
-		Assert.assertEquals("int int int[] rows", 3, m.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString(), "int int int[]");
+		Assertions.assertEquals(3, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -196,10 +196,10 @@ public class IntMatrixTest {
 		IntMatrix mm2 = new IntMatrix(3, 4, new int[] { 11, 12, 13, 14, 21, 22,
 				23, 24, 31, 32, 33, 34, });
 		IntMatrix m = mm2.getIntMatrix();
-		Assert.assertEquals("int int int[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString());
-		Assert.assertEquals("int int int[] rows", 3, m.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString(), "int int int[]");
+		Assertions.assertEquals(3, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -211,10 +211,10 @@ public class IntMatrixTest {
 				new int[] { 11, 12, 13, 14 }, new int[] { 21, 22, 23, 24 },
 				new int[] { 31, 32, 33, 34 } });
 		IntMatrix m = mm2.getIntMatrix();
-		Assert.assertEquals("int int int[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString());
-		Assert.assertEquals("int int int[] rows", 3, m.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString(), "int int int[]");
+		Assertions.assertEquals(3, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -238,8 +238,8 @@ public class IntMatrixTest {
 	public void testGetRowsCols() {
 		IntMatrix m = new IntMatrix(new int[][] { new int[] { 11, 12, 13, 14 },
 				new int[] { 21, 22, 23, 24 }, new int[] { 31, 32, 33, 34 } });
-		Assert.assertEquals("int int int[] rows", 3, m.getRows());
-		Assert.assertEquals("int int int[] cols", 4, m.getCols());
+		Assertions.assertEquals(3, m.getRows(), "int int int[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int int[] cols");
 	}
 
 	/**
@@ -248,8 +248,8 @@ public class IntMatrixTest {
 	@Test
 	public void testGetMatrix() {
 		int[][] matrix = m1.getMatrix();
-		Assert.assertEquals("getMatrix", 3, matrix.length);
-		Assert.assertEquals("getMatrix", 4, matrix[0].length);
+		Assertions.assertEquals(3, matrix.length, "getMatrix");
+		Assertions.assertEquals(4, matrix[0].length, "getMatrix");
 	}
 
 	/**
@@ -261,7 +261,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals((new int[] { 11, 12, 13, 14, 21,
 						22, 23, 24, 31, 32, 33, 34 }), array);
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -270,7 +270,7 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqualTo", m2.isEqualTo(m2));
+		Assertions.assertTrue(m2.isEqualTo(m2), "isEqualTo");
 	}
 
 	/**
@@ -336,10 +336,10 @@ public class IntMatrixTest {
 				new int[] { 40, 50, 60 }, });
 		try {
 			m2.multiplyEquals(m);
-			Assert.fail("should always throw " + "non-conformable matrices");
+			Assertions.fail("should always throw " + "non-conformable matrices");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("multiplyEquals", "unequal matrices (4, 2)", e
-					.getMessage());
+			Assertions.assertEquals("unequal matrices (4, 2)", e
+					.getMessage(), "multiplyEquals");
 		}
 		m.multiplyEquals(m2);
 		IntMatrixTest.assertEquals("matrix as array", 2, 4, new int[] { 1460,
@@ -372,12 +372,12 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testElementAtIntInt() {
-		Assert.assertEquals("elementAt ", 32, m2.elementAt(2, 1));
+		Assertions.assertEquals(32, m2.elementAt(2, 1), "elementAt ");
 		try {
 			m2.elementAt(5, 5);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "Bad value of row: 5/3", e
-					.getMessage());
+			Assertions.assertEquals("Bad value of row: 5/3", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -386,12 +386,12 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testElementAtInt2() {
-		Assert.assertEquals("elementAt ", 32, m2.elementAt(new Int2(2, 1)));
+		Assertions.assertEquals(32, m2.elementAt(new Int2(2, 1)), "elementAt ");
 		try {
 			m2.elementAt(new Int2(5, 5));
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "Bad value of row: 5/3", e
-					.getMessage());
+			Assertions.assertEquals("Bad value of row: 5/3", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -411,7 +411,7 @@ public class IntMatrixTest {
 	@Test
 	public void testLargestElement() {
 		int d = m2.largestElement();
-		Assert.assertEquals("largestElement", 34, d);
+		Assertions.assertEquals(34, d, "largestElement");
 	}
 
 	/**
@@ -420,8 +420,8 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfLargestElement() {
 		Int2 ii = m2.indexOfLargestElement();
-		Assert.assertEquals("indexOfLargestElement", 2, ii.getX());
-		Assert.assertEquals("indexOfLargestElement", 3, ii.getY());
+		Assertions.assertEquals(2, ii.getX(), "indexOfLargestElement");
+		Assertions.assertEquals(3, ii.getY(), "indexOfLargestElement");
 	}
 
 	/**
@@ -430,7 +430,7 @@ public class IntMatrixTest {
 	@Test
 	public void testLargestElementInColumn() {
 		int d = m2.largestElementInColumn(1);
-		Assert.assertEquals("largestElement", 32, d);
+		Assertions.assertEquals(32, d, "largestElement");
 	}
 
 	/**
@@ -440,7 +440,7 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfLargestElementInColumn() {
 		int i = m2.indexOfLargestElementInColumn(1);
-		Assert.assertEquals("largestElement", 2, i);
+		Assertions.assertEquals(2, i, "largestElement");
 	}
 
 	/**
@@ -449,7 +449,7 @@ public class IntMatrixTest {
 	@Test
 	public void testLargestElementInRow() {
 		int d = m2.largestElementInRow(1);
-		Assert.assertEquals("largestElement", 24, d);
+		Assertions.assertEquals(24, d, "largestElement");
 	}
 
 	/**
@@ -459,7 +459,7 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfLargestElementInRow() {
 		int i = m2.indexOfLargestElementInRow(1);
-		Assert.assertEquals("largestElement", 3, i);
+		Assertions.assertEquals(3, i, "largestElement");
 	}
 
 	/**
@@ -468,7 +468,7 @@ public class IntMatrixTest {
 	@Test
 	public void testSmallestElement() {
 		int d = m2.smallestElement();
-		Assert.assertEquals("smallestElement", 11, d);
+		Assertions.assertEquals(11, d, "smallestElement");
 	}
 
 	/**
@@ -477,8 +477,8 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfSmallestElement() {
 		Int2 ii = m2.indexOfSmallestElement();
-		Assert.assertEquals("indexOfSmallestElement", 0, ii.getX());
-		Assert.assertEquals("indexOfSmallestElement", 0, ii.getY());
+		Assertions.assertEquals(0, ii.getX(), "indexOfSmallestElement");
+		Assertions.assertEquals(0, ii.getY(), "indexOfSmallestElement");
 	}
 
 	/**
@@ -488,7 +488,7 @@ public class IntMatrixTest {
 	@Test
 	public void testSmallestElementInColumn() {
 		int d = m2.smallestElementInColumn(1);
-		Assert.assertEquals("smallestElement", 12, d);
+		Assertions.assertEquals(12, d, "smallestElement");
 	}
 
 	/**
@@ -498,7 +498,7 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfSmallestElementInColumn() {
 		int i = m2.indexOfSmallestElementInColumn(1);
-		Assert.assertEquals("largestElement", 0, i);
+		Assertions.assertEquals(0, i, "largestElement");
 	}
 
 	/**
@@ -507,7 +507,7 @@ public class IntMatrixTest {
 	@Test
 	public void testSmallestElementInRow() {
 		int d = m2.smallestElementInRow(1);
-		Assert.assertEquals("smallestElement", 21, d);
+		Assertions.assertEquals(21, d, "smallestElement");
 	}
 
 	/**
@@ -517,7 +517,7 @@ public class IntMatrixTest {
 	@Test
 	public void testIndexOfSmallestElementInRow() {
 		int i = m2.indexOfSmallestElementInRow(1);
-		Assert.assertEquals("largestElement", 0, i);
+		Assertions.assertEquals(0, i, "largestElement");
 	}
 
 	/**
@@ -575,9 +575,9 @@ public class IntMatrixTest {
 	 */
 	@Test
 	public void testIsSquare() {
-		Assert.assertFalse("isSquare", m2.isSquare());
-		Assert.assertTrue("isSquare", new IntMatrix(2, 2, new int[] { 11, 12,
-				21, 22 }).isSquare());
+		Assertions.assertFalse(m2.isSquare(), "isSquare");
+		Assertions.assertTrue(new IntMatrix(2, 2, new int[] { 11, 12,
+				21, 22 }).isSquare(), "isSquare");
 	}
 
 	/**
@@ -707,7 +707,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals((new int[] { 11, 12, 13, 14, 0,
 						0, 0, 0, 0, 0, 0, 0, 21, 22, 23, 24, 31, 32, 33, 34, }), array);
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -722,7 +722,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals((new int[] { 11, 12, 13, 14, 71,
 						72, 73, 74, 31, 32, 33, 34, }), array);
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -736,7 +736,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals((new int[] { 11, 12, 13, 14, 71,
 						72, 73, 74, 31, 32, 33, 34, }), array);
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -771,7 +771,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals(expect.getMatrixAsArray(), m2
 						.getMatrixAsArray());
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -798,7 +798,7 @@ public class IntMatrixTest {
 		String s = Int.testEquals((new int[] { 11, 12, 13, 14, 17,
 						21, 22, 23, 24, 27, 31, 32, 33, 34, 37 }), array);
 		if (s != null) {
-			Assert.fail("matrix as array" + "; " + s);
+			Assertions.fail("matrix as array" + "; " + s);
 		}
 	}
 
@@ -911,11 +911,11 @@ public class IntMatrixTest {
 		} catch (IOException e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
-		Assert
+		Assertions
 				.assertEquals(
-						"writeXML",
 						"<matrix rows='3' columns='4'>11 12 13 14 21 22 23 24 31 32 33 34</matrix>",
-						w.toString());
+						w.toString(),
+						"writeXML");
 	}
 
 }

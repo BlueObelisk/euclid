@@ -15,7 +15,7 @@
  */
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * 
@@ -50,7 +50,7 @@ public class DoubleTestBase {
 			double eps) {
 		String s = testEquals(expected, actual, eps);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			Assertions.fail(message + "; " + s);
 		}
 	}
 
@@ -92,7 +92,7 @@ public class DoubleTestBase {
 			}
 		}
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			Assertions.fail(message + "; " + s);
 		}
 	}
 
@@ -113,7 +113,7 @@ public class DoubleTestBase {
 			double eps) {
 		String s = testEquals(a, b, eps);
 		if (s == null) {
-			Assert.fail(message + "; arrays are equal");
+			Assertions.fail(message + "; arrays are equal");
 		}
 	}
 

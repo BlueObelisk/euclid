@@ -15,12 +15,15 @@
  */
 package org.xmlcml.euclid.test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import junit.framework.Assert;
-
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.RealRange;
 import org.xmlcml.euclid.RealRangeArray;
 
@@ -36,14 +39,14 @@ public class RealRangeArrayTest {
 	@Test
 	public void testAdd() {
 		RealRangeArray array = new RealRangeArray();
-		Assert.assertEquals(0, array.size());
+		assertEquals(0, array.size());
 	}
 	
 	@Test
 	public void testAdd1() {
 		RealRangeArray array = new RealRangeArray();
 		array.add(rr10_20);
-		Assert.assertEquals(1, array.size());
+		assertEquals(1, array.size());
 	}
 	
 	@Test
@@ -51,7 +54,7 @@ public class RealRangeArrayTest {
 		RealRangeArray array = new RealRangeArray();
 		array.add(rr10_20);
 		array.add(rr15_25);
-		Assert.assertEquals(2, array.size());
+		assertEquals(2, array.size());
 	}
 	
 	@Test
@@ -62,7 +65,7 @@ public class RealRangeArrayTest {
 		RealRangeArray array2 = new RealRangeArray();
 		array2.add(rr10_20);
 		array2.add(rr15_25);
-		Assert.assertTrue(array.equals(array2));
+		assertTrue(array.equals(array2));
 	}
 	
 	@Test
@@ -76,7 +79,7 @@ public class RealRangeArrayTest {
 		RealRangeArray array2 = new RealRangeArray();
 		array2.add(rr15_25);
 		array2.add(rr10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 	}
 	
 	@Test
@@ -96,9 +99,9 @@ public class RealRangeArrayTest {
 		array2.add(rr30_40);
 		array2.add(rr15_17);
 		array2.add(rr10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 		array2.sort();
-		Assert.assertTrue("after sorting", array.equals(array2));
+		assertTrue(array.equals(array2), "after sorting");
 	}
 	
 	@Test
@@ -116,9 +119,9 @@ public class RealRangeArrayTest {
 		array2.add(rr30_40);
 		array2.add(rr15_17);
 		array2.add(rr10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 		array2.sortAndRemoveOverlapping();
-		Assert.assertTrue("after sorting", array.equals(array2));
+		assertTrue(array.equals(array2), "after sorting");
 	}
 	
 	@Test
@@ -137,7 +140,7 @@ public class RealRangeArrayTest {
 		ref.add(rr10_25);
 		ref.add(rr30_40);
 		ref.add(rr50_60);
-		Assert.assertTrue("after sorting", ref.equals(plus));
+		assertTrue(ref.equals(plus), "after sorting");
 	}
 	
 	@Test
@@ -152,7 +155,7 @@ public class RealRangeArrayTest {
 		RealRangeArray ref = new RealRangeArray();
 		ref.add(new RealRange(20.1, 30.1));
 		ref.add(new RealRange(40.1, 50.1));
-		Assert.assertTrue("after sorting", ref.equals(inverse));
+		assertTrue(ref.equals(inverse), "after sorting");
 	}
 	
 	@Test
@@ -161,7 +164,7 @@ public class RealRangeArrayTest {
 	public void testInverse0() {
 		RealRangeArray array = new RealRangeArray();
 		RealRangeArray inverse = array.inverse();
-		Assert.assertNull(inverse);
+		assertNull(inverse);
 	}
 	
 	@Test
@@ -171,7 +174,7 @@ public class RealRangeArrayTest {
 		RealRangeArray array = new RealRangeArray();
 		array.add(rr10_20);
 		RealRangeArray inverse = array.inverse();
-		Assert.assertEquals(0, inverse.size());
+		assertEquals(0, inverse.size());
 	}
 	@Test
 	/**
@@ -181,7 +184,7 @@ public class RealRangeArrayTest {
 		array.add(rr10_20);
 		array.add(rr15_25);
 		RealRangeArray inverse = array.inverse();
-		Assert.assertEquals("inverse without caps", 0, inverse.size());
+		assertEquals(0, inverse.size(), "inverse without caps");
 	}
 	
 	@Test
@@ -192,10 +195,10 @@ public class RealRangeArrayTest {
 		array.add(new RealRange(0.1,0.1));
 		array.add(new RealRange(100.1,100.1));
 		RealRangeArray inverse = array.inverse();
-		Assert.assertEquals(1, inverse.size());
+		assertEquals(1, inverse.size());
 		RealRangeArray ref = new RealRangeArray();
 		ref.add(new RealRange(0.1,100.1));
-		Assert.assertTrue("inverse", ref.equals(inverse));
+		assertTrue(ref.equals(inverse), "inverse");
 	}
 	
 	@Test
@@ -204,16 +207,16 @@ public class RealRangeArrayTest {
 	public void testExtendRanges100() {
 		List<RealRange> rangeList = createRealRangeArray();
 		RealRangeArray mask = new RealRangeArray(rangeList);
-		Assert.assertEquals("raw mask", "Direction: null; size: 14\n"+
+		assertEquals("Direction: null; size: 14\n"+
 "((124.838,132.808)(136.802,144.772)(148.765,156.735)(160.672,168.642)(172.636,180.606)\n"+
 "(184.599,192.569)(196.562,204.532)(208.525,216.495)(220.489,228.459)(232.452,240.422)\n"+
-"(244.415,252.385)(256.323,264.293)(268.286,276.256)(280.249,288.219))", mask.toString());
+"(244.415,252.385)(256.323,264.293)(268.286,276.256)(280.249,288.219))", mask.toString(), "raw mask");
 		mask.extendRangesBy(100.);
 		mask.format(3);
-		Assert.assertEquals("raw mask", "Direction: null; size: 14\n"+
+		assertEquals("Direction: null; size: 14\n"+
 "((24.838,134.805)(134.805,146.769)(146.769,158.704)(158.704,170.639)(170.639,182.603)\n"+
 "(182.603,194.566)(194.566,206.529)(206.529,218.492)(218.492,230.456)(230.456,242.419)\n"+
-"(242.419,254.354)(254.354,266.29)(266.29,278.253)(278.253,388.219))", mask.toString());
+"(242.419,254.354)(254.354,266.29)(266.29,278.253)(278.253,388.219))", mask.toString(), "raw mask");
 	}
 
 	
@@ -223,16 +226,16 @@ public class RealRangeArrayTest {
 	public void testExtendRanges1() {
 		List<RealRange> rangeList = createRealRangeArray();
 		RealRangeArray mask = new RealRangeArray(rangeList);
-		Assert.assertEquals("raw mask", "Direction: null; size: 14\n"+
+		assertEquals("Direction: null; size: 14\n"+
 		"((124.838,132.808)(136.802,144.772)(148.765,156.735)(160.672,168.642)(172.636,180.606)\n"+
 		"(184.599,192.569)(196.562,204.532)(208.525,216.495)(220.489,228.459)(232.452,240.422)\n"+
-		"(244.415,252.385)(256.323,264.293)(268.286,276.256)(280.249,288.219))", mask.toString());
+		"(244.415,252.385)(256.323,264.293)(268.286,276.256)(280.249,288.219))", mask.toString(), "raw mask");
 		mask.extendRangesBy(1.);
 		mask.format(3);
-		Assert.assertEquals("raw mask", "Direction: null; size: 14\n"+
+		assertEquals("Direction: null; size: 14\n"+
 		"((123.838,133.808)(135.802,145.772)(147.765,157.735)(159.672,169.642)(171.636,181.606)\n"+
 		"(183.599,193.569)(195.562,205.532)(207.525,217.495)(219.489,229.459)(231.452,241.422)\n"+
-		"(243.415,253.385)(255.323,265.293)(267.286,277.256)(279.249,289.219))", mask.toString());
+		"(243.415,253.385)(255.323,265.293)(267.286,277.256)(279.249,289.219))", mask.toString(), "raw mask");
 	}
 		
 	private static List<RealRange> createRealRangeArray() {

@@ -15,9 +15,12 @@
  */
 package org.xmlcml.euclid.test;
 
-import junit.framework.Assert;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.IntRange;
 import org.xmlcml.euclid.IntRangeArray;
 
@@ -33,14 +36,14 @@ public class IntRangeArrayTest {
 	@Test
 	public void testAdd() {
 		IntRangeArray array = new IntRangeArray();
-		Assert.assertEquals(0, array.size());
+		assertEquals(0, array.size());
 	}
 	
 	@Test
 	public void testAdd1() {
 		IntRangeArray array = new IntRangeArray();
 		array.add(ir10_20);
-		Assert.assertEquals(1, array.size());
+		assertEquals(1, array.size());
 	}
 	
 	@Test
@@ -48,7 +51,7 @@ public class IntRangeArrayTest {
 		IntRangeArray array = new IntRangeArray();
 		array.add(ir10_20);
 		array.add(ir15_25);
-		Assert.assertEquals(2, array.size());
+		assertEquals(2, array.size());
 	}
 	
 	@Test
@@ -59,7 +62,7 @@ public class IntRangeArrayTest {
 		IntRangeArray array2 = new IntRangeArray();
 		array2.add(ir10_20);
 		array2.add(ir15_25);
-		Assert.assertTrue(array.equals(array2));
+		assertTrue(array.equals(array2));
 	}
 	
 	@Test
@@ -73,7 +76,7 @@ public class IntRangeArrayTest {
 		IntRangeArray array2 = new IntRangeArray();
 		array2.add(ir15_25);
 		array2.add(ir10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 	}
 	
 	@Test
@@ -93,9 +96,9 @@ public class IntRangeArrayTest {
 		array2.add(ir30_40);
 		array2.add(ir15_17);
 		array2.add(ir10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 		array2.sort();
-		Assert.assertTrue("after sorting", array.equals(array2));
+		assertTrue(array.equals(array2), "after sorting");
 	}
 	
 	@Test
@@ -113,9 +116,9 @@ public class IntRangeArrayTest {
 		array2.add(ir30_40);
 		array2.add(ir15_17);
 		array2.add(ir10_20);
-		Assert.assertFalse("order matters", array.equals(array2));
+		assertFalse(array.equals(array2), "order matters");
 		array2.sortAndRemoveOverlapping();
-		Assert.assertTrue("after sorting", array.equals(array2));
+		assertTrue(array.equals(array2), "after sorting");
 	}
 	
 	@Test
@@ -134,7 +137,7 @@ public class IntRangeArrayTest {
 		ref.add(ir10_25);
 		ref.add(ir30_40);
 		ref.add(ir50_60);
-		Assert.assertTrue("after sorting", ref.equals(plus));
+		assertTrue(ref.equals(plus), "after sorting");
 	}
 	
 	@Test
@@ -149,7 +152,7 @@ public class IntRangeArrayTest {
 		IntRangeArray ref = new IntRangeArray();
 		ref.add(new IntRange(20, 30));
 		ref.add(new IntRange(40, 50));
-		Assert.assertTrue("after sorting", ref.equals(inverse));
+		assertTrue(ref.equals(inverse), "after sorting");
 	}
 	
 	@Test
@@ -158,7 +161,7 @@ public class IntRangeArrayTest {
 	public void testInverse0() {
 		IntRangeArray array = new IntRangeArray();
 		IntRangeArray inverse = array.inverse();
-		Assert.assertNull(inverse);
+		assertNull(inverse);
 	}
 	
 	@Test
@@ -168,7 +171,7 @@ public class IntRangeArrayTest {
 		IntRangeArray array = new IntRangeArray();
 		array.add(ir10_20);
 		IntRangeArray inverse = array.inverse();
-		Assert.assertEquals(0, inverse.size());
+		assertEquals(0, inverse.size());
 	}
 	@Test
 	/**
@@ -178,7 +181,7 @@ public class IntRangeArrayTest {
 		array.add(ir10_20);
 		array.add(ir15_25);
 		IntRangeArray inverse = array.inverse();
-		Assert.assertEquals("inverse without caps", 0, inverse.size());
+		assertEquals(0, inverse.size(), "inverse without caps");
 	}
 	
 	@Test
@@ -189,9 +192,9 @@ public class IntRangeArrayTest {
 		array.add(new IntRange(0,0));
 		array.add(new IntRange(100,100));
 		IntRangeArray inverse = array.inverse();
-		Assert.assertEquals(1, inverse.size());
+		assertEquals(1, inverse.size());
 		IntRangeArray ref = new IntRangeArray();
 		ref.add(new IntRange(0,100));
-		Assert.assertTrue("inverse", ref.equals(inverse));
+		assertTrue(ref.equals(inverse), "inverse");
 	}
 }

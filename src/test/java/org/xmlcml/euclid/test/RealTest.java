@@ -18,8 +18,8 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Real;
 
 /**
@@ -55,7 +55,7 @@ public class RealTest {
 	
 	@Test
 	public void testIsRealDDD() {
-		Assert.assertTrue(Real.isEqual(2.0, 1.99, 0.1));
+		Assertions.assertTrue(Real.isEqual(2.0, 1.99, 0.1));
 	}
 
 }

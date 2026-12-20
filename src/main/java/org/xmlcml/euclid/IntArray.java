@@ -257,6 +257,7 @@ public class IntArray extends ArrayBase implements Iterable<Integer> {
      */
     public IntArray(IntArray m) {
         this.shallowCopy(m);
+        array = new int[m.array.length];
         System.arraycopy(m.array, 0, array, 0, nelem);
     }
     /**

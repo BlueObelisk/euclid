@@ -18,8 +18,8 @@ package org.xmlcml.euclid.test;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.RealComparator;
 import org.xmlcml.euclid.RealRange;
 import org.xmlcml.euclid.RealRangeComparator;
@@ -41,24 +41,24 @@ public class RealRangeComparatorTest {
 	@Test
 	public void comparatorTest() {
 		RealRangeComparator comparator = new RealRangeComparator(RZERO);
-		Assert.assertEquals(0, comparator.compare(ONE_TWO, ONE_TWO));
-		Assert.assertEquals(1, comparator.compare(ONE_TWO, ZERO_ONE));
-		Assert.assertEquals(-1, comparator.compare(ZERO_ONE, ONE_TWO));
-		Assert.assertEquals(-1, comparator.compare(ZERO_ONE, null));
+		Assertions.assertEquals(0, comparator.compare(ONE_TWO, ONE_TWO));
+		Assertions.assertEquals(1, comparator.compare(ONE_TWO, ZERO_ONE));
+		Assertions.assertEquals(-1, comparator.compare(ZERO_ONE, ONE_TWO));
+		Assertions.assertEquals(-1, comparator.compare(ZERO_ONE, null));
 	}
 	
 	@Test
 	public void comparatorTest1() {
 		RealRangeComparator comparator = new RealRangeComparator(REPS);
-		Assert.assertEquals(0, comparator.compare(ONE_TWO, new RealRange(ONE-EPS/2., TWO+EPS/2.)));
+		Assertions.assertEquals(0, comparator.compare(ONE_TWO, new RealRange(ONE-EPS/2., TWO+EPS/2.)));
 		// both min and max in first range are larger
-		Assert.assertEquals(1, comparator.compare(ONE_TWO, new RealRange(ONE-EPS*2., TWO-EPS*2)));
+		Assertions.assertEquals(1, comparator.compare(ONE_TWO, new RealRange(ONE-EPS*2., TWO-EPS*2)));
 		// both min and max in first range are smaller
-		Assert.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE+EPS*2., TWO+EPS*2)));
+		Assertions.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE+EPS*2., TWO+EPS*2)));
 		// this gives -1 because there is a disagreement
-		Assert.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE+EPS*2., TWO-EPS*2)));
+		Assertions.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE+EPS*2., TWO-EPS*2)));
 		// this gives -1 because there is a disagreement
-		Assert.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE-EPS*2., TWO+EPS*2)));
+		Assertions.assertEquals(-1, comparator.compare(ONE_TWO, new RealRange(ONE-EPS*2., TWO+EPS*2)));
 	}
 	
 	/** TreeSet works
@@ -72,7 +72,7 @@ public class RealRangeComparatorTest {
 		set.add(ZERO_ONE);
 		set.add(ONE_TWO);
 		set.add(new RealRange(ONE, TWO-0.01));
-		Assert.assertEquals(3, set.size());
+		Assertions.assertEquals(3, set.size());
 	}
 	
 	/** TreeSet works
@@ -87,7 +87,7 @@ public class RealRangeComparatorTest {
 		set.add(ONE_TWO);
 		set.add(new RealRange(ONE, TWO-0.005));
 		set.add(new RealRange(ONE+0.005, TWO-0.005));
-		Assert.assertEquals(2, set.size());
+		Assertions.assertEquals(2, set.size());
 	}
 	
 }

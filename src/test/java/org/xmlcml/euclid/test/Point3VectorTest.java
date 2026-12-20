@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EuclidConstants.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.Axis.Axis3;
 import org.xmlcml.euclid.EC;
@@ -58,7 +58,7 @@ public class Point3VectorTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		p0 = new Point3Vector();
 		p1 = new Point3Vector(new double[] { 11., 21., 31., 12., 22., 32., 13.,
@@ -78,9 +78,9 @@ public class Point3VectorTest {
 	 */
 	public static void assertEquals(String msg, Point3Vector test,
 			Point3Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getArray(), expected.getArray(),
 				epsilon);
 	}
@@ -97,11 +97,11 @@ public class Point3VectorTest {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Point3Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
 		DoubleTestBase.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -110,8 +110,8 @@ public class Point3VectorTest {
 	 */
 	@Test
 	public void testPoint3Vector() {
-		Assert.assertNotNull("p3v", p0);
-		Assert.assertEquals("p3v", 0, p0.size());
+		Assertions.assertNotNull(p0, "p3v");
+		Assertions.assertEquals(0, p0.size(), "p3v");
 	}
 
 	/**
@@ -119,13 +119,13 @@ public class Point3VectorTest {
 	 */
 	@Test
 	public void testPoint3VectorDoubleArray() {
-		Assert.assertNotNull("p3v", p1);
-		Assert.assertEquals("p3v", 4, p1.size());
+		Assertions.assertNotNull(p1, "p3v");
+		Assertions.assertEquals(4, p1.size(), "p3v");
 		try {
 			new Point3Vector(new double[] { 1., 2., 3., 4. });
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("bad array",
-					"array length must be multiple of 3", e.getMessage());
+			Assertions.assertEquals("array length must be multiple of 3",
+					e.getMessage(), "bad array");
 		}
 
 	}
@@ -142,8 +142,8 @@ public class Point3VectorTest {
 			new Point3Vector(3, new double[] { 11., 12., 13., }, new double[] {
 					21., 22., 23., }, new double[] { 31., 32., });
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("bad array", "array size required (3) found 2",
-					e.getMessage());
+			Assertions.assertEquals("array size required (3) found 2", e.getMessage(),
+					"bad array");
 		}
 	}
 
@@ -154,7 +154,7 @@ public class Point3VectorTest {
 	public void testPoint3VectorRealArray() {
 		Point3Vector p3v = new Point3Vector(new RealArray(new double[] { 11.,
 				12., 13., 21., 22., 23., 31., 32., 33., 41., 42., 43., }));
-		Assert.assertEquals("p3v", 4, p3v.size());
+		Assertions.assertEquals(4, p3v.size(), "p3v");
 	}
 
 	/**
@@ -164,7 +164,7 @@ public class Point3VectorTest {
 	@Test
 	public void testPoint3VectorPoint3Vector() {
 		Point3Vector p = new Point3Vector(p1);
-		Assert.assertTrue("copy", p.isEqualTo(p1));
+		Assertions.assertTrue(p.isEqualTo(p1), "copy");
 	}
 
 	/**
@@ -172,7 +172,7 @@ public class Point3VectorTest {
 	 */
 	@Test
 	public void testSize() {
-		Assert.assertEquals("size", 4, p1.size());
+		Assertions.assertEquals(4, p1.size(), "size");
 	}
 
 	/**
@@ -183,9 +183,9 @@ public class Point3VectorTest {
 		Point3 p = new Point3(10., 11., 12.);
 		Point3Test.assertEquals("add", new double[] { 14., 24., 34. }, p1
 				.get(3), EPS);
-		Assert.assertEquals("add", 4, p1.size());
+		Assertions.assertEquals(4, p1.size(), "add");
 		p1.add(p);
-		Assert.assertEquals("add", 5, p1.size());
+		Assertions.assertEquals(5, p1.size(), "add");
 		Point3Test.assertEquals("add", p, p1.get(4), EPS);
 	}
 
@@ -249,25 +249,25 @@ public class Point3VectorTest {
 	@Test
 	public void testGetRange() {
 		RealRange r = p1.getRange(Axis3.X);
-		Assert.assertEquals("range", 11., r.getMin(), EPS);
-		Assert.assertEquals("range", 14., r.getMax(), EPS);
+		Assertions.assertEquals(11., r.getMin(), EPS, "range");
+		Assertions.assertEquals(14., r.getMax(), EPS, "range");
 		r = p1.getRange(Axis3.Y);
-		Assert.assertEquals("range", 21., r.getMin(), EPS);
-		Assert.assertEquals("range", 24., r.getMax(), EPS);
+		Assertions.assertEquals(21., r.getMin(), EPS, "range");
+		Assertions.assertEquals(24., r.getMax(), EPS, "range");
 		r = p1.getRange(Axis3.Z);
-		Assert.assertEquals("range", 31., r.getMin(), EPS);
-		Assert.assertEquals("range", 34., r.getMax(), EPS);
+		Assertions.assertEquals(31., r.getMin(), EPS, "range");
+		Assertions.assertEquals(34., r.getMax(), EPS, "range");
 		Point3 p = new Point3(51., 52., 53.);
 		p1.addElement(p);
 		r = p1.getRange(Axis3.X);
-		Assert.assertEquals("range", 11., r.getMin(), EPS);
-		Assert.assertEquals("range", 51., r.getMax(), EPS);
+		Assertions.assertEquals(11., r.getMin(), EPS, "range");
+		Assertions.assertEquals(51., r.getMax(), EPS, "range");
 		r = p1.getRange(Axis3.Y);
-		Assert.assertEquals("range", 21., r.getMin(), EPS);
-		Assert.assertEquals("range", 52., r.getMax(), EPS);
+		Assertions.assertEquals(21., r.getMin(), EPS, "range");
+		Assertions.assertEquals(52., r.getMax(), EPS, "range");
 		r = p1.getRange(Axis3.Z);
-		Assert.assertEquals("range", 31., r.getMin(), EPS);
-		Assert.assertEquals("range", 53., r.getMax(), EPS);
+		Assertions.assertEquals(31., r.getMin(), EPS, "range");
+		Assertions.assertEquals(53., r.getMax(), EPS, "range");
 	}
 
 	/**
@@ -277,14 +277,14 @@ public class Point3VectorTest {
 	public void testGetRange3() {
 		Real3Range rr = p1.getRange3();
 		RealRange r = rr.getXRange();
-		Assert.assertEquals("range", 11., r.getMin(), EPS);
-		Assert.assertEquals("range", 14., r.getMax(), EPS);
+		Assertions.assertEquals(11., r.getMin(), EPS, "range");
+		Assertions.assertEquals(14., r.getMax(), EPS, "range");
 		r = rr.getYRange();
-		Assert.assertEquals("range", 21., r.getMin(), EPS);
-		Assert.assertEquals("range", 24., r.getMax(), EPS);
+		Assertions.assertEquals(21., r.getMin(), EPS, "range");
+		Assertions.assertEquals(24., r.getMax(), EPS, "range");
 		r = rr.getZRange();
-		Assert.assertEquals("range", 31., r.getMin(), EPS);
-		Assert.assertEquals("range", 34., r.getMax(), EPS);
+		Assertions.assertEquals(31., r.getMin(), EPS, "range");
+		Assertions.assertEquals(34., r.getMax(), EPS, "range");
 	}
 
 	/**
@@ -295,12 +295,12 @@ public class Point3VectorTest {
 	public void testGetSigmaDeltaSquared() {
 		Point3Vector p = new Point3Vector(p1);
 		double d = p1.getSigmaDeltaSquared(p);
-		Assert.assertEquals("sigma", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "sigma");
 		for (Point3 pp : p.getPoint3List()) {
 			pp.plusEquals(new Vector3(0.1, 0.2, 0.3));
 		}
 		d = p1.getSigmaDeltaSquared(p);
-		Assert.assertEquals("sigma", 0.56, d, EPS);
+		Assertions.assertEquals(0.56, d, EPS, "sigma");
 	}
 
 	/**
@@ -322,10 +322,10 @@ public class Point3VectorTest {
 				72., 73. });
 		try {
 			p1.plus(p);
-			Assert.fail("should always throw " + "incompatible sizes");
+			Assertions.fail("should always throw " + "incompatible sizes");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("plus", "incompatible Point3Vector sizes: 4/2",
-					e.getMessage());
+			Assertions.assertEquals("incompatible Point3Vector sizes: 4/2", e.getMessage(),
+					"plus");
 		}
 		p = new Point3Vector(new double[] { 61., 62., 63., 71., 72., 73., 81.,
 				82., 83., 91., 92., 93. });
@@ -344,10 +344,10 @@ public class Point3VectorTest {
 				72., 73. });
 		try {
 			p1.subtract(p);
-			Assert.fail("should always throw " + "incompatible sizes");
+			Assertions.fail("should always throw " + "incompatible sizes");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("plus", "incompatible Point3Vector sizes: 4/2",
-					e.getMessage());
+			Assertions.assertEquals("incompatible Point3Vector sizes: 4/2", e.getMessage(),
+					"plus");
 		}
 		p = new Point3Vector(new double[] { 61., 62., 63., 71., 72., 73., 81.,
 				82., 83., 91., 92., 93. });
@@ -456,7 +456,7 @@ public class Point3VectorTest {
 	@Test
 	public void testDistanceIntInt() {
 		double d = p1.distance(1, 3);
-		Assert.assertEquals("distance", 3.464101, d, 0.00001);
+		Assertions.assertEquals(3.464101, d, 0.00001, "distance");
 	}
 
 	/**
@@ -468,11 +468,11 @@ public class Point3VectorTest {
 		try {
 			d = p1.distance(new IntSet(new int[] { 3, 1, 2 }));
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("distance",
-					"int set must have exactly 2 points", e.getMessage());
+			Assertions.assertEquals("int set must have exactly 2 points",
+					e.getMessage(), "distance");
 		}
 		d = p1.distance(new IntSet(new int[] { 3, 1 }));
-		Assert.assertEquals("distance", 3.464101, d, 0.00001);
+		Assertions.assertEquals(3.464101, d, 0.00001, "distance");
 	}
 
 	/**
@@ -481,9 +481,9 @@ public class Point3VectorTest {
 	@Test
 	public void testAngleIntIntInt() {
 		Angle a = p2.angle(1, 2, 3);
-		Assert.assertEquals("angle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "angle");
 		a = p2.angle(3, 1, 2);
-		Assert.assertEquals("angle", Math.PI / 4., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 4., a.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -492,9 +492,9 @@ public class Point3VectorTest {
 	@Test
 	public void testAngleIntSet() {
 		Angle a = p2.angle(new IntSet(new int[] { 1, 2, 3 }));
-		Assert.assertEquals("angle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "angle");
 		a = p2.angle(new IntSet(new int[] { 2, 0, 1 }));
-		Assert.assertEquals("angle", Math.PI / 4., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 4., a.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -504,7 +504,7 @@ public class Point3VectorTest {
 	@Test
 	public void testTorsionIntIntIntInt() {
 		Angle t = p2.torsion(0, 1, 2, 3);
-		Assert.assertEquals("torsion", -Math.PI / 2., t.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI / 2., t.getRadian(), EPS, "torsion");
 	}
 
 	/**
@@ -513,7 +513,7 @@ public class Point3VectorTest {
 	@Test
 	public void testTorsionIntSet() {
 		Angle t = p2.torsion(new IntSet(new int[] { 0, 1, 2, 3 }));
-		Assert.assertEquals("torsion", -Math.PI / 2., t.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI / 2., t.getRadian(), EPS, "torsion");
 	}
 
 	/**
@@ -567,7 +567,7 @@ public class Point3VectorTest {
 	@Test
 	public void testGetCoordinateIntAxis3() {
 		double d = p1.getCoordinate(3, Axis3.Y);
-		Assert.assertEquals("get coord", 24., d, EPS);
+		Assertions.assertEquals(24., d, EPS, "get coord");
 	}
 
 	/**
@@ -588,7 +588,7 @@ public class Point3VectorTest {
 		p1.moveToCentroid();
 		p2.moveToCentroid();
 		double d = p1.rms(p2);
-		Assert.assertEquals("rms", 0.9185586535436918, d, EPS);
+		Assertions.assertEquals(0.9185586535436918, d, EPS, "rms");
 	}
 
 	/**
@@ -598,7 +598,7 @@ public class Point3VectorTest {
 	@Test
 	public void testGetFurthestPointFrom() {
 		int idx = p1.getFurthestPointFrom(new Point3(0., 0., 0.));
-		Assert.assertEquals("furthest point", 3, idx);
+		Assertions.assertEquals(3, idx, "furthest point");
 
 	}
 
@@ -611,7 +611,7 @@ public class Point3VectorTest {
 	public void testGetPointMakingSmallestAngle() {
 		int idx = p1.getPointMakingSmallestAngle(new Point3(0., 0., 0.),
 				new Point3(20., 15., 10.));
-		Assert.assertEquals("smallest angle point", 3, idx);
+		Assertions.assertEquals(3, idx, "smallest angle point");
 	}
 
 	/**
@@ -640,7 +640,7 @@ public class Point3VectorTest {
 		int[] idx = p1.get3SeparatedPoints();
 		String s = Int.testEquals((new int[] { 4, 3, 0 }), idx);
 		if (s != null) {
-			Assert.fail("separated points" + "; " + s);
+			Assertions.fail("separated points" + "; " + s);
 		}
 	}
 
@@ -654,8 +654,8 @@ public class Point3VectorTest {
 		try {
 			t = p1.align3PointVectors(p2);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("align", "this requires 3 points", e
-					.getMessage());
+			Assertions.assertEquals("this requires 3 points", e
+					.getMessage(), "align");
 		}
 		Point3Vector pa = new Point3Vector(new double[] { 1., 0., 0., 0., 1.,
 				0., 0., 0., 1. });
@@ -705,7 +705,7 @@ public class Point3VectorTest {
 		t = pa.fitTo(pb);
 		pa.transform(t);
 		double rms = pa.rms(pb);
-		Assert.assertEquals("rms", 0.0, rms, 0.000000001);
+		Assertions.assertEquals(0.0, rms, 0.000000001, "rms");
 		DoubleTestBase.assertEquals("align", new double[] { 0.0, 0.0, 1.0, 0.0,
 				1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 }, t
 				.getMatrixAsArray(), EPS);
@@ -715,7 +715,7 @@ public class Point3VectorTest {
 		t = pa.fitTo(pb);
 		pa.transform(t);
 		rms = pa.rms(pb);
-		Assert.assertEquals("rms", 0.03470386605101721, rms, 0.0001);
+		Assertions.assertEquals(0.03470386605101721, rms, 0.0001, "rms");
 	}
 
 	@Test

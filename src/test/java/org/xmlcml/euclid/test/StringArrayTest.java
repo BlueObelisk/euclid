@@ -20,8 +20,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * 
@@ -36,20 +36,20 @@ public class StringArrayTest {
 	public void testGetSets() {
 		String[] strings = {"a", "b", "c",};
 		List<String> stringList = Arrays.asList(strings);
-		Assert.assertEquals("stringList", 3, stringList.size());	
+		Assertions.assertEquals(3, stringList.size(), "stringList");	
 		Set stringSet = new HashSet<String>();
 		stringSet.addAll(stringList);
-		Assert.assertEquals("set", 3, stringSet.size());
+		Assertions.assertEquals(3, stringSet.size(), "set");
 	}
 	
 	@Test
 	public void testGetSets1() {
 		String[] strings = {"a", "a", "c",};
 		List<String> stringList = Arrays.asList(strings);
-		Assert.assertEquals("stringList", 3, stringList.size());	
+		Assertions.assertEquals(3, stringList.size(), "stringList");	
 		Set stringSet = new HashSet<String>();
 		stringSet.addAll(stringList);
-		Assert.assertEquals("set", 2, stringSet.size());
+		Assertions.assertEquals(2, stringSet.size(), "set");
 	}
 	
 	
@@ -57,9 +57,9 @@ public class StringArrayTest {
 	public void testGetSetsIdentical() {
 		String[] strings = {"a", "a", "a",};
 		List<String> stringList = Arrays.asList(strings);
-		Assert.assertEquals("stringList", 3, stringList.size());	
+		Assertions.assertEquals(3, stringList.size(), "stringList");	
 		Set stringSet = new HashSet<String>();
 		stringSet.addAll(stringList);
-		Assert.assertEquals("set", 1, stringSet.size());
+		Assertions.assertEquals(1, stringSet.size(), "set");
 	}
 }

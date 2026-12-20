@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Point3;
 import org.xmlcml.euclid.Real3Range;
 import org.xmlcml.euclid.RealRange;
@@ -44,7 +44,7 @@ public class Real3RangeTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		r0 = new Real3Range();
 		r1 = new Real3Range(new RealRange(1., 2.), new RealRange(3., 4.),
@@ -56,7 +56,7 @@ public class Real3RangeTest {
 	 */
 	@Test
 	public void testReal3Range() {
-		Assert.assertEquals("real3", "(NULL,NULL,NULL)", r0.toString());
+		Assertions.assertEquals("(NULL,NULL,NULL)", r0.toString(), "real3");
 	}
 
 	/**
@@ -65,8 +65,8 @@ public class Real3RangeTest {
 	 */
 	@Test
 	public void testReal3RangeRealRangeRealRangeRealRange() {
-		Assert.assertEquals("real3", "((1.0,2.0),(3.0,4.0),(5.0,6.0))", r1
-				.toString());
+		Assertions.assertEquals("((1.0,2.0),(3.0,4.0),(5.0,6.0))", r1
+				.toString(), "real3");
 	}
 
 	/**
@@ -75,8 +75,8 @@ public class Real3RangeTest {
 	@Test
 	public void testReal3RangeReal3Range() {
 		Real3Range rr = new Real3Range(r1);
-		Assert.assertEquals("real3", "((1.0,2.0),(3.0,4.0),(5.0,6.0))", rr
-				.toString());
+		Assertions.assertEquals("((1.0,2.0),(3.0,4.0),(5.0,6.0))", rr
+				.toString(), "real3");
 	}
 
 	/**
@@ -103,7 +103,7 @@ public class Real3RangeTest {
 	@Test
 	public void testIsEqualTo() {
 		Real3Range rr = new Real3Range(r1);
-		Assert.assertTrue("real3", rr.isEqualTo(r1, 0.001));
+		Assertions.assertTrue(rr.isEqualTo(r1, 0.001), "real3");
 	}
 
 	/**
@@ -114,8 +114,8 @@ public class Real3RangeTest {
 		Real3Range r = new Real3Range(new RealRange(1., 3.), new RealRange(2.,
 				7.), new RealRange(2., 3.));
 		Real3Range rr = r.plus(r1);
-		Assert.assertEquals("real3", "((1.0,3.0),(2.0,7.0),(2.0,6.0))", rr
-				.toString());
+		Assertions.assertEquals("((1.0,3.0),(2.0,7.0),(2.0,6.0))", rr
+				.toString(), "real3");
 	}
 
 	/**
@@ -124,11 +124,11 @@ public class Real3RangeTest {
 	@Test
 	public void testGetXYZRange() {
 		RealRange x = r1.getXRange();
-		Assert.assertEquals("realx", "(1.0,2.0)", x.toString());
+		Assertions.assertEquals("(1.0,2.0)", x.toString(), "realx");
 		RealRange y = r1.getYRange();
-		Assert.assertEquals("realy", "(3.0,4.0)", y.toString());
+		Assertions.assertEquals("(3.0,4.0)", y.toString(), "realy");
 		RealRange z = r1.getZRange();
-		Assert.assertEquals("realz", "(5.0,6.0)", z.toString());
+		Assertions.assertEquals("(5.0,6.0)", z.toString(), "realz");
 	}
 
 	/**
@@ -137,11 +137,11 @@ public class Real3RangeTest {
 	@Test
 	public void testAddAxis3Double() {
 		r1.add(Axis3.X, 10.);
-		Assert.assertEquals("add", "((1.0,10.0),(3.0,4.0),(5.0,6.0))", r1
-				.toString());
+		Assertions.assertEquals("((1.0,10.0),(3.0,4.0),(5.0,6.0))", r1
+				.toString(), "add");
 		r1.add(Axis3.X, -1.);
-		Assert.assertEquals("add", "((-1.0,10.0),(3.0,4.0),(5.0,6.0))", r1
-				.toString());
+		Assertions.assertEquals("((-1.0,10.0),(3.0,4.0),(5.0,6.0))", r1
+				.toString(), "add");
 	}
 
 	/**
@@ -149,8 +149,8 @@ public class Real3RangeTest {
 	 */
 	@Test
 	public void testIncludes() {
-		Assert.assertTrue("includes", r1.includes(new Point3(1.1, 3.3, 5.5)));
-		Assert.assertFalse("includes", r1.includes(new Point3(0.9, 3.3, 5.5)));
+		Assertions.assertTrue(r1.includes(new Point3(1.1, 3.3, 5.5)), "includes");
+		Assertions.assertFalse(r1.includes(new Point3(0.9, 3.3, 5.5)), "includes");
 	}
 
 	/**
@@ -159,8 +159,8 @@ public class Real3RangeTest {
 	@Test
 	public void testAddPoint3() {
 		r1.add(new Point3(1.1, 1.2, 10.8));
-		Assert.assertEquals("add", "((1.0,2.0),(1.2,4.0),(5.0,10.8))", r1
-				.toString());
+		Assertions.assertEquals("((1.0,2.0),(1.2,4.0),(5.0,10.8))", r1
+				.toString(), "add");
 	}
 
 	/**
@@ -188,18 +188,18 @@ public class Real3RangeTest {
 	public void testTransformEquals() {
 		Transform3 tr = new Transform3("y, -z, -x");
 		r1.transformEquals(tr);
-		Assert.assertEquals("transformed x range min", 3., r1.getXRange()
-				.getMin(), EPS);
-		Assert.assertEquals("transformed x range max", 4., r1.getXRange()
-				.getMax(), EPS);
-		Assert.assertEquals("transformed y range min", -6., r1.getYRange()
-				.getMin(), EPS);
-		Assert.assertEquals("transformed y range max", -5., r1.getYRange()
-				.getMax(), EPS);
-		Assert.assertEquals("transformed z range min", -2., r1.getZRange()
-				.getMin(), EPS);
-		Assert.assertEquals("transformed z range max", -1., r1.getZRange()
-				.getMax(), EPS);
+		Assertions.assertEquals(3., r1.getXRange()
+				.getMin(), EPS, "transformed x range min");
+		Assertions.assertEquals(4., r1.getXRange()
+				.getMax(), EPS, "transformed x range max");
+		Assertions.assertEquals(-6., r1.getYRange()
+				.getMin(), EPS, "transformed y range min");
+		Assertions.assertEquals(-5., r1.getYRange()
+				.getMax(), EPS, "transformed y range max");
+		Assertions.assertEquals(-2., r1.getZRange()
+				.getMin(), EPS, "transformed z range min");
+		Assertions.assertEquals(-1., r1.getZRange()
+				.getMax(), EPS, "transformed z range max");
 	}
 
 }

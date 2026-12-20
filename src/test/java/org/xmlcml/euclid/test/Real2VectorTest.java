@@ -21,9 +21,9 @@ import static org.xmlcml.euclid.EuclidConstants.EPS;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -54,7 +54,7 @@ public class Real2VectorTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		r0 = new Real2Vector();
 		r1 = new Real2Vector(new double[] { 1., 2., 3., 4., 5., 6., });
@@ -73,9 +73,9 @@ public class Real2VectorTest {
 	 */
 	public static void assertEquals(String msg, Real2Vector expected,
 			Real2Vector test, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, expected.getXY().getArray(), test
 				.getXY().getArray(), epsilon);
 	}
@@ -92,11 +92,11 @@ public class Real2VectorTest {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Real2Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getXY().getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getXY().getArray().length, "must be of equal length ");
 		DoubleTestBase.assertEquals(msg, test, expected.getXY().getArray(),
 				epsilon);
 	}
@@ -106,7 +106,7 @@ public class Real2VectorTest {
 	 */
 	@Test
 	public void testReal2Vector() {
-		Assert.assertEquals("r2v", 0, r0.size());
+		Assertions.assertEquals(0, r0.size(), "r2v");
 	}
 
 	/**
@@ -115,12 +115,12 @@ public class Real2VectorTest {
 	@Test
 	public void testReal2VectorDoubleArray() {
 		Real2Vector r = new Real2Vector(new double[] { 1., 2., 3., 4., 5., 6. });
-		Assert.assertEquals("r2v", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r2v");
 		try {
 			r = new Real2Vector(new double[] { 1., 2., 3., 4., 5. });
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("r2v", "size must be multiple of 2", e
-					.getMessage());
+			Assertions.assertEquals("size must be multiple of 2", e
+					.getMessage(), "r2v");
 		}
 	}
 
@@ -132,13 +132,13 @@ public class Real2VectorTest {
 	public void testReal2VectorIntDoubleArrayDoubleArray() {
 		Real2Vector r = new Real2Vector(3, new double[] { 1., 2., 3. },
 				new double[] { 4., 5., 6. });
-		Assert.assertEquals("r2v", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r2v");
 		try {
 			r = new Real2Vector(3, new double[] { 1., 2., 3. }, new double[] {
 					4., 5. });
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("r2v", "array size required (3) found 2", e
-					.getMessage());
+			Assertions.assertEquals("array size required (3) found 2", e
+					.getMessage(), "r2v");
 		}
 	}
 
@@ -149,13 +149,13 @@ public class Real2VectorTest {
 	public void testReal2VectorRealArray() {
 		Real2Vector r = new Real2Vector(new RealArray(new double[] { 1., 2.,
 				3., 4., 5., 6. }));
-		Assert.assertEquals("r2v", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r2v");
 		try {
 			r = new Real2Vector(new RealArray(
 					new double[] { 1., 2., 3., 4., 5. }));
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("r2v", "size must be multiple of 2", e
-					.getMessage());
+			Assertions.assertEquals("size must be multiple of 2", e
+					.getMessage(), "r2v");
 		}
 	}
 
@@ -166,7 +166,7 @@ public class Real2VectorTest {
 	public void testReal2VectorReal2Vector() {
 
 		Real2Vector r = new Real2Vector(r1);
-		Assert.assertEquals("r2v", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r2v");
 	}
 
 	/**
@@ -175,9 +175,9 @@ public class Real2VectorTest {
 	@Test
 	public void testAdd() {
 		r1.add(new Real2(7., 8.));
-		Assert.assertEquals("add", 4, r1.size());
-		Assert.assertEquals("add", 7., r1.get(3).getX(),EPS);
-		Assert.assertEquals("add", 8., r1.get(3).getY(),EPS);
+		Assertions.assertEquals(4, r1.size(), "add");
+		Assertions.assertEquals(7., r1.get(3).getX(), EPS,"add");
+		Assertions.assertEquals(8., r1.get(3).getY(), EPS,"add");
 	}
 
 	/**
@@ -186,9 +186,9 @@ public class Real2VectorTest {
 	@Test
 	public void testSet() {
 		r1.set(1, new Real2(9., 8.));
-		Assert.assertEquals("set", 9., r1.get(1).getX(),EPS);
-		Assert.assertEquals("set", 8., r1.get(1).getY(),EPS);
-		Assert.assertEquals("add", 3, r1.size());
+		Assertions.assertEquals(9., r1.get(1).getX(), EPS,"set");
+		Assertions.assertEquals(8., r1.get(1).getY(), EPS,"set");
+		Assertions.assertEquals(3, r1.size(), "add");
 	}
 
 	/**
@@ -197,21 +197,21 @@ public class Real2VectorTest {
 	@Test
 	public void testGetRange() {
 		RealRange r = r1.getRange(Axis2.X);
-		Assert.assertEquals("range", 1., r.getMin(),EPS);
-		Assert.assertEquals("range", 5., r.getMax(),EPS);
+		Assertions.assertEquals(1., r.getMin(), EPS,"range");
+		Assertions.assertEquals(5., r.getMax(), EPS,"range");
 		r1.set(0, new Real2(-9., 8.));
 		r1.set(1, new Real2(9., 8.));
 		r = r1.getRange(Axis2.X);
-		Assert.assertEquals("range", -9., r.getMin(),EPS);
-		Assert.assertEquals("range", 9., r.getMax(),EPS);
+		Assertions.assertEquals(-9., r.getMin(), EPS,"range");
+		Assertions.assertEquals(9., r.getMax(), EPS,"range");
 		r = r1.getRange(Axis2.Y);
-		Assert.assertEquals("range", 6., r.getMin(),EPS);
-		Assert.assertEquals("range", 8., r.getMax(),EPS);
+		Assertions.assertEquals(6., r.getMin(), EPS,"range");
+		Assertions.assertEquals(8., r.getMax(), EPS,"range");
 		r1.set(0, new Real2(-9., 8.));
 		r1.set(1, new Real2(9., 8.));
 		r = r1.getRange(Axis2.Y);
-		Assert.assertEquals("range", 6., r.getMin(),EPS);
-		Assert.assertEquals("range", 8., r.getMax(),EPS);
+		Assertions.assertEquals(6., r.getMin(), EPS,"range");
+		Assertions.assertEquals(8., r.getMax(), EPS,"range");
 	}
 
 	/**
@@ -222,19 +222,19 @@ public class Real2VectorTest {
 		Real2Range r2 = r1.getRange2();
 		RealRange xr = r2.getXRange();
 		RealRange yr = r2.getYRange();
-		Assert.assertEquals("range", 1., xr.getMin(),EPS);
-		Assert.assertEquals("range", 5., xr.getMax(),EPS);
-		Assert.assertEquals("range", 2., yr.getMin(),EPS);
-		Assert.assertEquals("range", 6., yr.getMax(),EPS);
+		Assertions.assertEquals(1., xr.getMin(), EPS,"range");
+		Assertions.assertEquals(5., xr.getMax(), EPS,"range");
+		Assertions.assertEquals(2., yr.getMin(), EPS,"range");
+		Assertions.assertEquals(6., yr.getMax(), EPS,"range");
 		r1.set(0, new Real2(-9., 8.));
 		r1.set(1, new Real2(9., 8.));
 		r2 = r1.getRange2();
 		xr = r2.getXRange();
 		yr = r2.getYRange();
-		Assert.assertEquals("range", -9., xr.getMin(),EPS);
-		Assert.assertEquals("range", 9., xr.getMax(),EPS);
-		Assert.assertEquals("range", 6., yr.getMin(),EPS);
-		Assert.assertEquals("range", 8., yr.getMax(),EPS);
+		Assertions.assertEquals(-9., xr.getMin(), EPS,"range");
+		Assertions.assertEquals(9., xr.getMax(), EPS,"range");
+		Assertions.assertEquals(6., yr.getMin(), EPS,"range");
+		Assertions.assertEquals(8., yr.getMax(), EPS,"range");
 	}
 
 	/**
@@ -265,7 +265,7 @@ public class Real2VectorTest {
 	@Test
 	public void testGetClosestPoint() {
 		int ip = r2.getClosestPoint(new Real2(3.5, 6.7));
-		Assert.assertEquals("closest", 2, ip);
+		Assertions.assertEquals(2, ip, "closest");
 	}
 
 	/**
@@ -275,9 +275,9 @@ public class Real2VectorTest {
 	@Test
 	public void testGetPoint() {
 		int ip = r2.getPoint(new Real2(4., 5.), 0.5, 0.5);
-		Assert.assertEquals("closest", -1, ip);
+		Assertions.assertEquals(-1, ip, "closest");
 		ip = r2.getPoint(new Real2(4., 5.), 2.0, 2.0);
-		Assert.assertEquals("closest", 1, ip);
+		Assertions.assertEquals(1, ip, "closest");
 	}
 
 	/**
@@ -326,7 +326,7 @@ public class Real2VectorTest {
 	@Test
 	public void testDistanceIntInt() {
 		double d = r2.distance(2, 3);
-		Assert.assertEquals("distance", Math.sqrt(8.), d, EPS);
+		Assertions.assertEquals(Math.sqrt(8.), d, EPS, "distance");
 	}
 
 	/**
@@ -335,7 +335,7 @@ public class Real2VectorTest {
 	@Test
 	public void testDistanceIntSet() {
 		double d = r2.distance(new IntSet(new int[] { 2, 3 }));
-		Assert.assertEquals("distance", Math.sqrt(8.), d, EPS);
+		Assertions.assertEquals(Math.sqrt(8.), d, EPS, "distance");
 	}
 
 	/**
@@ -344,7 +344,7 @@ public class Real2VectorTest {
 	@Test
 	public void testAngleIntIntInt() {
 		Angle a = r2.angle(1, 2, 3);
-		Assert.assertEquals("angle", -Math.PI, a.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI, a.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -353,7 +353,7 @@ public class Real2VectorTest {
 	@Test
 	public void testAngleIntSet() {
 		Angle a = r2.angle(new IntSet(new int[] { 1, 2, 3 }));
-		Assert.assertEquals("angle", -Math.PI, a.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI, a.getRadian(), EPS, "angle");
 	}
 
 	/**
@@ -362,8 +362,8 @@ public class Real2VectorTest {
 	@Test
 	public void testGetReal2() {
 		Real2 r = r2.getReal2(1);
-		Assert.assertEquals("angle", 3., r.getX(), EPS);
-		Assert.assertEquals("angle", 4., r.getY(), EPS);
+		Assertions.assertEquals(3., r.getX(), EPS, "angle");
+		Assertions.assertEquals(4., r.getY(), EPS, "angle");
 	}
 
 	/**
@@ -382,9 +382,9 @@ public class Real2VectorTest {
 	@Test
 	public void testGetCoordinate() {
 		double d = r2.getCoordinate(2, Axis2.X);
-		Assert.assertEquals("coord", 5., d, EPS);
+		Assertions.assertEquals(5., d, EPS, "coord");
 		d = r2.getCoordinate(3, Axis2.Y);
-		Assert.assertEquals("coord", 8., d, EPS);
+		Assertions.assertEquals(8., d, EPS, "coord");
 	}
 
 	/**
@@ -452,7 +452,7 @@ public class Real2VectorTest {
 		Real2Vector r = new Real2Vector(new double[] { 1.1, 2.2, 3.3, 4.4, 5.5,
 				6.6 });
 		double d = r1.getSquaredDifference(r);
-		Assert.assertEquals("squared difference", 0.91, d, EPS);
+		Assertions.assertEquals(0.91, d, EPS, "squared difference");
 	}
 
 	/**
@@ -502,8 +502,8 @@ public class Real2VectorTest {
 		Real2Vector r = new Real2Vector(new double[] { 1.1, 2.2, 3.3, 4.4, 5.5,
 				6.6 });
 		Real2 c = r.getCentroid();
-		Assert.assertEquals("centroid", 3.3, c.getX(), EPS);
-		Assert.assertEquals("centroid", 4.4, c.getY(), EPS);
+		Assertions.assertEquals(3.3, c.getX(), EPS, "centroid");
+		Assertions.assertEquals(4.4, c.getY(), EPS, "centroid");
 	}
 
 	/**
@@ -515,7 +515,7 @@ public class Real2VectorTest {
 		Real2Vector r = new Real2Vector(new double[] { 1.1, 2.2, 3.3, 4.4, 5.5,
 				6.6 });
 		int idx = r.getSerialOfNearestPoint(new Real2(3., 4.));
-		Assert.assertEquals("nearest point", 1, idx);
+		Assertions.assertEquals(1, idx, "nearest point");
 	}
 
 	/**
@@ -562,7 +562,7 @@ public class Real2VectorTest {
 	 */
 	@Test
 	public final void testSize() {
-		Assert.assertEquals("real list", 5, r2.size());
+		Assertions.assertEquals(5, r2.size(), "real list");
 	}
 
 	/**
@@ -571,7 +571,7 @@ public class Real2VectorTest {
 	@Test
 	public final void testGetReal2List() {
 		List<Real2> r2l = r2.getReal2List();
-		Assert.assertEquals("real list", 5, r2l.size());
+		Assertions.assertEquals(5, r2l.size(), "real list");
 	}
 
 	/**
@@ -697,13 +697,13 @@ public class Real2VectorTest {
 		r2v.add(new Real2(10., 0.));
 		Real2 point = new Real2(5., 3.);
 		// simple box
-		Assert.assertTrue("inside", r2v.encloses(point));
+		Assertions.assertTrue(r2v.encloses(point), "inside");
 		// make concave
 		r2v.add(new Real2(5., 5.));
-		Assert.assertFalse("inside", r2v.encloses(point));
+		Assertions.assertFalse(r2v.encloses(point), "inside");
 		// avoid point
 		r2v.add(new Real2(6., 0.));
-		Assert.assertTrue("inside", r2v.encloses(point));
+		Assertions.assertTrue(r2v.encloses(point), "inside");
 	}
 
 }

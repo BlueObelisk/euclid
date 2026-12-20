@@ -15,9 +15,11 @@
  */
 package org.xmlcml.euclid.test;
 
-import junit.framework.Assert;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ParsedSymop;
@@ -30,20 +32,20 @@ public class ParsedSymopTest {
 	@Test
 	public void parseXYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("x");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
+		assertEquals("x", symop.getXyz(), "xyz");
 		symop = ParsedSymop.createSymop("X");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
+		assertEquals("x", symop.getXyz(), "xyz");
 		symop = ParsedSymop.createSymop("y");
-		Assert.assertEquals("xyz", "y", symop.getXyz());
+		assertEquals("y", symop.getXyz(), "xyz");
 		symop = ParsedSymop.createSymop("+z");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
+		assertEquals("z", symop.getXyz(), "xyz");
 		symop = ParsedSymop.createSymop("-z");
-		Assert.assertEquals("xyz", "-z", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertNull("xyz", symop.getNumber());
+		assertEquals("-z", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertNull(symop.getNumber(), "xyz");
 		try {
 			symop = ParsedSymop.createSymop("a");
-			Assert.fail();
+			fail();
 		} catch (Exception e) {
 			
 		}
@@ -52,14 +54,14 @@ public class ParsedSymopTest {
 	@Test
 	public void parseXYZXYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("+x-y");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "-y", symop.getXyz1());
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("-y", symop.getXyz1(), "xyz");
 		symop = ParsedSymop.createSymop("-x-y");
-		Assert.assertEquals("xyz", "-x", symop.getXyz());
-		Assert.assertEquals("xyz", "-y", symop.getXyz1());
+		assertEquals("-x", symop.getXyz(), "xyz");
+		assertEquals("-y", symop.getXyz1(), "xyz");
 		symop = ParsedSymop.createSymop("-x+y");
-		Assert.assertEquals("xyz", "-x", symop.getXyz());
-		Assert.assertEquals("xyz", "y", symop.getXyz1());
+		assertEquals("-x", symop.getXyz(), "xyz");
+		assertEquals("y", symop.getXyz1(), "xyz");
 		try {
 			symop = ParsedSymop.createSymop("xy");
 		} catch (Exception e) {
@@ -70,66 +72,66 @@ public class ParsedSymopTest {
 	@Test
 	public void parseNUMB_XYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("0.5+x");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop(".25-y");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-0.75+z");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	
 	@Test
 	public void parseNUMB_XYZXYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("0.5+x+y");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "y", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("y", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop(".25-y-x");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-0.75+z-x");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	@Test
 	public void parseFRACT_XYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("1/2+x");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("1/4-y");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-3/4+z");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	@Test
 	public void parseFRACT_XYZXYZ() {
 		ParsedSymop symop = ParsedSymop.createSymop("1/2+x+y");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "y", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("y", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("1/4-y-x");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-3/4+z-x");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	
@@ -137,76 +139,76 @@ public class ParsedSymopTest {
 	@Test
 	public void parseXYZ_NUMB() {
 		ParsedSymop symop = ParsedSymop.createSymop("x+0.5");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-y+.25");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("z-0.75");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	
 	@Test
 	public void parseXYZXYZ_NUMB() {
 		ParsedSymop symop = ParsedSymop.createSymop("x+y+0.5");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "y", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("y", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-y-x+.25");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("z-x-0.75");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	@Test
 	public void parseXYZ_FRACT() {
 		ParsedSymop symop = ParsedSymop.createSymop("x+1/2");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-y+1/4");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("z-3/4");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	@Test
 	public void parseXYZXYZ_FRACT() {
 		ParsedSymop symop = ParsedSymop.createSymop("x+y+1/2");
-		Assert.assertEquals("xyz", "x", symop.getXyz());
-		Assert.assertEquals("xyz", "y", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.5, symop.getNumber(), 0.001);
+		assertEquals("x", symop.getXyz(), "xyz");
+		assertEquals("y", symop.getXyz1(), "xyz");
+		assertEquals(0.5, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("-y-x+1/4");
-		Assert.assertEquals("xyz", "-y", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", 0.25, symop.getNumber(), 0.001);
+		assertEquals("-y", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(0.25, symop.getNumber(), 0.001, "xyz");
 		symop = ParsedSymop.createSymop("z-x-3/4");
-		Assert.assertEquals("xyz", "z", symop.getXyz());
-		Assert.assertEquals("xyz", "-x", symop.getXyz1());
-		Assert.assertEquals("xyz", -0.75, symop.getNumber(), 0.001);
+		assertEquals("z", symop.getXyz(), "xyz");
+		assertEquals("-x", symop.getXyz1(), "xyz");
+		assertEquals(-0.75, symop.getNumber(), 0.001, "xyz");
 	}
 	
 	@Test
 	public void createTransformTest() {
 		Transform3 transform = ParsedSymop.createTransform(new String[]{"x+y+1/2", "-y-x+1/4", "z-x-3/4"});
-		Assert.assertEquals("matrix", "{4,4}\n"+
+		assertEquals("{4,4}\n"+
 "(1.0,1.0,0.0,0.5)\n"+
 "(-1.0,-1.0,0.0,0.25)\n"+
 "(-1.0,0.0,1.0,-0.75)\n"+
-"(0.0,0.0,0.0,1.0)", transform.toString());
+"(0.0,0.0,0.0,1.0)", transform.toString(), "matrix");
 	}
 	
 	

@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EuclidConstants;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -40,7 +40,7 @@ public class Vector3Test extends GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 	}
@@ -56,9 +56,9 @@ public class Vector3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Vector3 test, Vector3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EuclidConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EuclidConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EuclidConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EuclidConstants.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getArray(), expected.getArray(),
 				epsilon);
 	}
@@ -75,10 +75,10 @@ public class Vector3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Vector3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EuclidConstants.S_RBRAK, test);
-		Assert.assertEquals("must be of length 3", 3, test.length);
-		Assert.assertNotNull("expected should not be null (" + msg + EuclidConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EuclidConstants.S_RBRAK);
+		Assertions.assertEquals(3, test.length, "must be of length 3");
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EuclidConstants.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -165,7 +165,7 @@ public class Vector3Test extends GeomTest {
 	@Test
 	public void testIsEqualTo() {
 		Vector3 v = new Vector3(v123);
-		Assert.assertTrue("isEqualTo", v.isEqualTo(v));
+		Assertions.assertTrue(v.isEqualTo(v), "isEqualTo");
 	}
 
 	/**
@@ -174,7 +174,7 @@ public class Vector3Test extends GeomTest {
 	@Test
 	public void testLongerThan() {
 		Vector3 v = new Vector3(v123).plus(v100);
-		Assert.assertTrue("isLongerThan", v.longerThan(v123));
+		Assertions.assertTrue(v.longerThan(v123), "isLongerThan");
 	}
 
 	/**
@@ -232,22 +232,22 @@ public class Vector3Test extends GeomTest {
 	@Test
 	public void testElementAt() {
 		double d = v123.elementAt(0);
-		Assert.assertEquals("elementAt", 1., d, EPS);
+		Assertions.assertEquals(1., d, EPS, "elementAt");
 		d = v123.elementAt(1);
-		Assert.assertEquals("elementAt", 2., d, EPS);
+		Assertions.assertEquals(2., d, EPS, "elementAt");
 		d = v123.elementAt(2);
-		Assert.assertEquals("elementAt", 3., d, EPS);
+		Assertions.assertEquals(3., d, EPS, "elementAt");
 		try {
 			v123.elementAt(-1);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "index (-1)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (-1)out of range: 0/2", e
+					.getMessage(), "elementAt");
 		}
 		try {
 			v123.elementAt(3);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "index (3)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (3)out of range: 0/2", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -268,14 +268,14 @@ public class Vector3Test extends GeomTest {
 		try {
 			v123.elementAt(-1);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "index (-1)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (-1)out of range: 0/2", e
+					.getMessage(), "elementAt");
 		}
 		try {
 			v123.elementAt(3);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "index (3)out of range: 0/2", e
-					.getMessage());
+			Assertions.assertEquals("index (3)out of range: 0/2", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -285,8 +285,8 @@ public class Vector3Test extends GeomTest {
 	@Test
 	public void testIsIdenticalTo() {
 		Vector3 v = new Vector3(v123);
-		Assert.assertTrue("identical to", v123.isIdenticalTo(v));
-		Assert.assertFalse("identical to", v123.isIdenticalTo(v100));
+		Assertions.assertTrue(v123.isIdenticalTo(v), "identical to");
+		Assertions.assertFalse(v123.isIdenticalTo(v100), "identical to");
 	}
 
 	/**
@@ -294,8 +294,8 @@ public class Vector3Test extends GeomTest {
 	 */
 	@Test
 	public void testIsZero() {
-		Assert.assertTrue("isZero", v000.isZero());
-		Assert.assertFalse("isZero", v123.isZero());
+		Assertions.assertTrue(v000.isZero(), "isZero");
+		Assertions.assertFalse(v123.isZero(), "isZero");
 	}
 
 	/**
@@ -359,8 +359,8 @@ public class Vector3Test extends GeomTest {
 	 */
 	@Test
 	public void testGetLength() {
-		Assert.assertEquals("length", Math.sqrt(14.), v123.getLength(), EPS);
-		Assert.assertEquals("length", Math.sqrt(0.), v000.getLength(), EPS);
+		Assertions.assertEquals(Math.sqrt(14.), v123.getLength(), EPS, "length");
+		Assertions.assertEquals(Math.sqrt(0.), v000.getLength(), EPS, "length");
 	}
 
 	/**
@@ -368,8 +368,8 @@ public class Vector3Test extends GeomTest {
 	 */
 	@Test
 	public void testDotVector3() {
-		Assert.assertEquals("dot", 3., v001.dot(v123),EPS);
-		Assert.assertEquals("dot", 0., v100.dot(v001),EPS);
+		Assertions.assertEquals(3., v001.dot(v123), EPS,"dot");
+		Assertions.assertEquals(0., v100.dot(v001), EPS,"dot");
 	}
 
 	/**
@@ -379,13 +379,13 @@ public class Vector3Test extends GeomTest {
 	public void testGetAngleMadeWith() {
 		Angle a = null;
 		a = v001.getAngleMadeWith(v100);
-		Assert.assertNotNull("angle", a);
-		Assert.assertEquals("angle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertNotNull(a, "angle");
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "angle");
 		a = v001.getAngleMadeWith(v001);
-		Assert.assertNotNull("angle", a);
-		Assert.assertEquals("angle", 0., a.getRadian(), EPS);
+		Assertions.assertNotNull(a, "angle");
+		Assertions.assertEquals(0., a.getRadian(), EPS, "angle");
 		a = v001.getAngleMadeWith(v000);
-		Assert.assertNull("angle zero length", a);
+		Assertions.assertNull(a, "angle zero length");
 	}
 
 	/**
@@ -394,12 +394,12 @@ public class Vector3Test extends GeomTest {
 	 */
 	@Test
 	public void testGetScalarTripleProduct() {
-		Assert.assertEquals("stp", 0., v001.getScalarTripleProduct(v001, v010),
-				EPS);
-		Assert.assertEquals("stp", -1.,
-				v001.getScalarTripleProduct(v010, v100), EPS);
-		Assert.assertEquals("stp", 1., v001.getScalarTripleProduct(v100, v010),
-				EPS);
+		Assertions.assertEquals(0., v001.getScalarTripleProduct(v001, v010), EPS,
+				"stp");
+		Assertions.assertEquals(-1., v001.getScalarTripleProduct(v010, v100),
+				EPS, "stp");
+		Assertions.assertEquals(1., v001.getScalarTripleProduct(v100, v010), EPS,
+				"stp");
 	}
 
 	/**
@@ -420,7 +420,7 @@ public class Vector3Test extends GeomTest {
 	 */
 	@Test
 	public void testIsColinearVector() {
-		Assert.assertTrue("colinear", v123.isColinearVector(v123));
+		Assertions.assertTrue(v123.isColinearVector(v123), "colinear");
 	}
 
 	/**
@@ -429,7 +429,7 @@ public class Vector3Test extends GeomTest {
 	@Test
 	public void testGetNonColinearVector() {
 		Vector3 v = v123.getNonColinearVector();
-		Assert.assertFalse("colinear", v123.isColinearVector(v));
+		Assertions.assertFalse(v123.isColinearVector(v), "colinear");
 	}
 
 	/**
@@ -439,8 +439,8 @@ public class Vector3Test extends GeomTest {
 	public void testGetPerpendicularVector() {
 		Vector3 v = v123.getPerpendicularVector();
 		Angle a = v.getAngleMadeWith(v123);
-		Assert.assertNotNull("perpendicular vector", a);
-		Assert.assertEquals("perpendicular", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertNotNull(a, "perpendicular vector");
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "perpendicular");
 	}
 
 }

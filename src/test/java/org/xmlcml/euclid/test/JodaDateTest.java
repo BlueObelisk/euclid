@@ -16,14 +16,16 @@
 
 package org.xmlcml.euclid.test;
 
-import java.util.Date;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import junit.framework.Assert;
+import java.util.Date;
 
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.JodaDate;
 
 public class JodaDateTest {
@@ -33,33 +35,33 @@ public class JodaDateTest {
 		DateTime datetime = new DateTime(1288135627973L);
 		datetime = datetime.withZone(DateTimeZone.forID("UTC"));
 		String dateTimeString = JodaDate.formatIsoDate(datetime);
-		Assert.assertEquals("date string", "2010-10-26T23:27:07.973Z",
-				dateTimeString);
+		assertEquals("2010-10-26T23:27:07.973Z", dateTimeString,
+				"date string");
 	}
 
 	@Test
 	public void testParseDate() {
 		DateTime dateTime = JodaDate.parseDate("2010-10-27T00:27:07+01:00");
-		Assert.assertEquals("date millis", 1288135627000L, dateTime.getMillis());
+		assertEquals(1288135627000L, dateTime.getMillis(), "date millis");
 	}
 
 	@Test
 	public void testParseDate1() {
 		DateTime dateTime = JodaDate.parseDate("25/12/1984", "dd/mm/yyyy");
-		Assert.assertEquals("date format", 443837520000L, dateTime.getMillis());
+		assertEquals(443837520000L, dateTime.getMillis(), "date format");
 	}
 
 	@SuppressWarnings("deprecation")
 	@Test
-	@Ignore
+	@Disabled
 	// This test seems to be time zone dependent - failed in Australia//
 	public void testParseJavaDate() {
 		Date date = new Date(2001 - 1900, 12, 25, 10, 20, 30);
-		Assert.assertNotNull(date);
+		assertNotNull(date);
 		DateTime dateTime = JodaDate.parseJavaDate(date);
-		Assert.assertNotNull(dateTime);
-		Assert.assertEquals("date to datetime", 1011954030000L,
-				dateTime.getMillis());
+		assertNotNull(dateTime);
+		assertEquals(1011954030000L, dateTime.getMillis(),
+				"date to datetime");
 	}
 
 	@Test
@@ -70,8 +72,8 @@ public class JodaDateTest {
 		// I can't hack this at present
 		// Assert.assertEquals("datetime to date",
 		// "Sat Nov 27 22:27:07 GMT 2010", date.toString());
-		Assert.assertTrue("datetime to date",
-				date.toString().indexOf("Nov 27") != -1);
+		assertTrue(date.toString().indexOf("Nov 27") != -1,
+				"datetime to date");
 	}
 
 }

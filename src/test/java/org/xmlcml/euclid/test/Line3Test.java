@@ -19,9 +19,9 @@ package org.xmlcml.euclid.test;
 import static org.xmlcml.euclid.EC.EPS;
 
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.Line3;
@@ -45,7 +45,7 @@ public class Line3Test extends GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 	}
@@ -61,9 +61,9 @@ public class Line3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Line3 test, Line3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
 		Point3Test.assertEquals(msg, test.getPoint(), expected.getPoint(),
 				epsilon);
 		Vector3Test.assertEquals(msg, test.getVector(), expected.getVector(),
@@ -82,12 +82,12 @@ public class Line3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Point3 testPoint,
 			Vector3 testVector, Line3 expected, double epsilon) {
-		Assert.assertNotNull("testPoint should not be null (" + msg + EC.S_RBRAK,
-				testPoint);
-		Assert.assertNotNull("testVector should not be null (" + msg + EC.S_RBRAK,
-				testVector);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(testPoint,
+				"testPoint should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(testVector,
+				"testVector should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		Point3Test.assertEquals(msg, testPoint, expected.getPoint(), epsilon);
 		Vector3Test
 				.assertEquals(msg, testVector, expected.getVector(), epsilon);
@@ -98,7 +98,7 @@ public class Line3Test extends GeomTest {
 	 */
 	@Test
 	public void testLine3() {
-		Assert.assertNotNull("line", l0);
+		Assertions.assertNotNull(l0, "line");
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class Line3Test extends GeomTest {
 	 */
 	@Test
 	public void testLine3Point3Vector3() {
-		Assert.assertNotNull("line", l123456);
+		Assertions.assertNotNull(l123456, "line");
 		Point3 p = l123456.getPoint();
 		Vector3 v = l123456.getVector();
 		Point3Test.assertEquals("line", new double[] { 4., 5., 6. }, p, EPS);
@@ -120,7 +120,7 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testLine3Point3Point3() {
 		Line3 l = new Line3(p100, p001);
-		Assert.assertNotNull("line", l);
+		Assertions.assertNotNull(l, "line");
 		Point3 p = l.getPoint();
 		Vector3 v = l.getVector();
 		Point3Test.assertEquals("line", new double[] { 1., 0., 0. }, p, EPS);
@@ -134,7 +134,7 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testLine3Line3() {
 		Line3 l = new Line3(l123456);
-		Assert.assertNotNull("line", l);
+		Assertions.assertNotNull(l, "line");
 		Point3 p = l.getPoint();
 		Vector3 v = l.getVector();
 		Point3Test.assertEquals("line", new double[] { 4., 5., 6. }, p, EPS);
@@ -148,7 +148,7 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testIsEqualTo() {
 		Line3 l = new Line3(l123456);
-		Assert.assertTrue("isEqualTo", l.isEqualTo(l123456));
+		Assertions.assertTrue(l.isEqualTo(l123456), "isEqualTo");
 	}
 
 	/**
@@ -182,9 +182,9 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testIsParallelTo() {
 		Line3 l = new Line3(l123456);
-		Assert.assertTrue("isParallel", l.isParallelTo(l123456));
+		Assertions.assertTrue(l.isParallelTo(l123456), "isParallel");
 		l = l.negative();
-		Assert.assertFalse("isParallel", l.isParallelTo(l123456));
+		Assertions.assertFalse(l.isParallelTo(l123456), "isParallel");
 	}
 
 	/**
@@ -193,9 +193,9 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testIsAntiparallelTo() {
 		Line3 l = new Line3(l123456);
-		Assert.assertFalse("isAntiParallel", l.isAntiparallelTo(l123456));
+		Assertions.assertFalse(l.isAntiparallelTo(l123456), "isAntiParallel");
 		l = l.negative();
-		Assert.assertTrue("isAntiParallel", l.isAntiparallelTo(l123456));
+		Assertions.assertTrue(l.isAntiparallelTo(l123456), "isAntiParallel");
 	}
 
 	/**
@@ -203,14 +203,14 @@ public class Line3Test extends GeomTest {
 	 */
 	@Test
 	public void testContainsPoint() {
-		Assert.assertTrue("contains", l123456.containsPoint(new Point3(4., 5.,
-				6.)));
-		Assert.assertTrue("contains", l123456.containsPoint(new Point3(3., 3.,
-				3.)));
-		Assert.assertTrue("contains", l123456.containsPoint(new Point3(2., 1.,
-				0.)));
-		Assert.assertFalse("contains", l123456.containsPoint(new Point3(3., 5.,
-				6.)));
+		Assertions.assertTrue(l123456.containsPoint(new Point3(4., 5.,
+				6.)), "contains");
+		Assertions.assertTrue(l123456.containsPoint(new Point3(3., 3.,
+				3.)), "contains");
+		Assertions.assertTrue(l123456.containsPoint(new Point3(2., 1.,
+				0.)), "contains");
+		Assertions.assertFalse(l123456.containsPoint(new Point3(3., 5.,
+				6.)), "contains");
 	}
 
 	/**
@@ -219,8 +219,8 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testGetClosestPointTo() {
 		Point3 p = l123456.getClosestPointTo(p100);
-		Assert.assertTrue("contains", l123456.containsPoint(p));
-		Assert.assertFalse("contains", l123456.containsPoint(p100));
+		Assertions.assertTrue(l123456.containsPoint(p), "contains");
+		Assertions.assertFalse(l123456.containsPoint(p100), "contains");
 
 	}
 
@@ -230,14 +230,14 @@ public class Line3Test extends GeomTest {
 	@Test
 	public void testGetDistanceFromPoint() {
 		double d = l123456.getDistanceFromPoint(p100);
-		Assert.assertEquals("distance from", 1.1649647450214353, d, EPS);
+		Assertions.assertEquals(1.1649647450214353, d, EPS, "distance from");
 		Point3 p = l123456.getClosestPointTo(p100);
 		double dd = p.getDistanceFromPoint(p100);
-		Assert.assertEquals("distance from", 1.1649647450214353, dd, EPS);
+		Assertions.assertEquals(1.1649647450214353, dd, EPS, "distance from");
 		Vector3 v = p.subtract(p100);
 		Angle a = v.getAngleMadeWith(l123456.getVector());
-		Assert.assertNotNull("angle ", a);
-		Assert.assertEquals("check angle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertNotNull(a, "angle ");
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "check angle");
 	}
 
 	/**
@@ -249,8 +249,8 @@ public class Line3Test extends GeomTest {
 		Point3Test.assertEquals("intersection", new double[] {
 				1.788675134594813, 0.5773502691896262, -0.6339745962155607 },
 				p, EPS);
-		Assert.assertTrue("contains", l123456.containsPoint(p));
-		Assert.assertTrue("contains", pl1111.containsPoint(p));
+		Assertions.assertTrue(l123456.containsPoint(p), "contains");
+		Assertions.assertTrue(pl1111.containsPoint(p), "contains");
 	}
 
 }

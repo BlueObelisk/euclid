@@ -16,9 +16,9 @@
 
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Line3;
 import org.xmlcml.euclid.Plane3;
 import org.xmlcml.euclid.Point3;
@@ -98,7 +98,7 @@ public class GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		l0 = new Line3();
 		l100000 = new Line3(new Point3(0., 0., 0.), new Vector3(1., 0., 0.));
@@ -136,7 +136,7 @@ public class GeomTest {
 	/** test */
 	@Test
 	public void testDummy() {
-		Assert.assertNotNull(p0);
+		Assertions.assertNotNull(p0);
 	}
 
 }

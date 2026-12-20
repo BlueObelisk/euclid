@@ -19,9 +19,9 @@ package org.xmlcml.euclid.test;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.IntRange;
 
 /**
@@ -49,7 +49,7 @@ public class IntRangeTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		i0 = new IntRange();
 		i1 = new IntRange(1, 1);
@@ -61,7 +61,7 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIntRange() {
-		Assert.assertEquals("empty", "NULL", i0.toString());
+		Assertions.assertEquals("NULL", i0.toString(), "empty");
 	}
 
 	/**
@@ -69,8 +69,8 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIntRangeIntInt() {
-		Assert.assertEquals("i1", "(1,1)", i1.toString());
-		Assert.assertEquals("i2", "(1,3)", i2.toString());
+		Assertions.assertEquals("(1,1)", i1.toString(), "i1");
+		Assertions.assertEquals("(1,3)", i2.toString(), "i2");
 
 	}
 
@@ -80,7 +80,7 @@ public class IntRangeTest {
 	@Test
 	public void testIntRangeIntRange() {
 		IntRange ii = new IntRange(i2);
-		Assert.assertEquals("ii", "(1,3)", ii.toString());
+		Assertions.assertEquals("(1,3)", ii.toString(), "ii");
 	}
 
 	/**
@@ -88,8 +88,8 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIsValid() {
-		Assert.assertTrue("valid", i2.isValid());
-		Assert.assertFalse("invalid", i0.isValid());
+		Assertions.assertTrue(i2.isValid(), "valid");
+		Assertions.assertFalse(i0.isValid(), "invalid");
 	}
 
 	/**
@@ -97,9 +97,9 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("equal", i2.isEqualTo(i2));
-		Assert.assertFalse("equal", i2.isEqualTo(i0));
-		Assert.assertFalse("equal", i0.isEqualTo(i0));
+		Assertions.assertTrue(i2.isEqualTo(i2), "equal");
+		Assertions.assertFalse(i2.isEqualTo(i0), "equal");
+		Assertions.assertFalse(i0.isEqualTo(i0), "equal");
 	}
 
 	/**
@@ -110,16 +110,16 @@ public class IntRangeTest {
 		IntRange ix = new IntRange(1, 4);
 		IntRange iy = new IntRange(2, 3);
 		IntRange ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1,4)", ii.toString());
+		Assertions.assertEquals("(1,4)", ii.toString(), "ii");
 		iy = new IntRange(0, 2);
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(0,4)", ii.toString());
+		Assertions.assertEquals("(0,4)", ii.toString(), "ii");
 		iy = new IntRange(2, 6);
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1,6)", ii.toString());
+		Assertions.assertEquals("(1,6)", ii.toString(), "ii");
 		iy = new IntRange();
 		ii = ix.plus(iy);
-		Assert.assertEquals("ii", "(1,4)", ii.toString());
+		Assertions.assertEquals("(1,4)", ii.toString(), "ii");
 	}
 
 	/**
@@ -130,16 +130,16 @@ public class IntRangeTest {
 		IntRange ix = new IntRange(1, 4);
 		IntRange iy = new IntRange(2, 3);
 		IntRange ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(2,3)", ii.toString());
+		Assertions.assertEquals("(2,3)", ii.toString(), "ii");
 		iy = new IntRange(0, 2);
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(1,2)", ii.toString());
+		Assertions.assertEquals("(1,2)", ii.toString(), "ii");
 		iy = new IntRange(2, 6);
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "(2,4)", ii.toString());
+		Assertions.assertEquals("(2,4)", ii.toString(), "ii");
 		iy = new IntRange();
 		ii = ix.intersectionWith(iy);
-		Assert.assertEquals("ii", "NULL", ii.toString());
+		Assertions.assertEquals("NULL", ii.toString(), "ii");
 	}
 
 	/**
@@ -147,7 +147,7 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testGetMin() {
-		Assert.assertEquals("min", 1, i2.getMin());
+		Assertions.assertEquals(1, i2.getMin(), "min");
 	}
 
 	/**
@@ -155,7 +155,7 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testGetMax() {
-		Assert.assertEquals("max", 3, i2.getMax());
+		Assertions.assertEquals(3, i2.getMax(), "max");
 	}
 
 	/**
@@ -163,7 +163,7 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testGetRange() {
-		Assert.assertEquals("range", 2, i2.getRange());
+		Assertions.assertEquals(2, i2.getRange(), "range");
 	}
 
 	/**
@@ -171,8 +171,8 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIncludesIntRange() {
-		Assert.assertTrue("includes", i2.includes(new IntRange(2, 3)));
-		Assert.assertFalse("includes", i2.includes(new IntRange(0, 3)));
+		Assertions.assertTrue(i2.includes(new IntRange(2, 3)), "includes");
+		Assertions.assertFalse(i2.includes(new IntRange(0, 3)), "includes");
 	}
 
 	/**
@@ -180,8 +180,8 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testIncludesInt() {
-		Assert.assertTrue("includes", i2.includes(1));
-		Assert.assertFalse("includes", i2.includes(0));
+		Assertions.assertTrue(i2.includes(1), "includes");
+		Assertions.assertFalse(i2.includes(0), "includes");
 	}
 
 	/**
@@ -189,8 +189,8 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testContains() {
-		Assert.assertTrue("contains", i2.contains(1));
-		Assert.assertFalse("contains", i2.contains(0));
+		Assertions.assertTrue(i2.contains(1), "contains");
+		Assertions.assertFalse(i2.contains(0), "contains");
 	}
 
 	/**
@@ -199,11 +199,11 @@ public class IntRangeTest {
 	@Test
 	public void testAdd() {
 		i2.add(2);
-		Assert.assertEquals("ii", "(1,3)", i2.toString());
+		Assertions.assertEquals("(1,3)", i2.toString(), "ii");
 		i2.add(0);
-		Assert.assertEquals("ii", "(0,3)", i2.toString());
+		Assertions.assertEquals("(0,3)", i2.toString(), "ii");
 		i2.add(9);
-		Assert.assertEquals("ii", "(0,9)", i2.toString());
+		Assertions.assertEquals("(0,9)", i2.toString(), "ii");
 	}
 	
 	/** midpoint
@@ -211,25 +211,25 @@ public class IntRangeTest {
 	 */
 	@Test
 	public void testMidPoint() {
-		Assert.assertEquals("mid", 0, i0.getMidPoint());
-		Assert.assertEquals("mid", 1, i1.getMidPoint());
-		Assert.assertEquals("mid", 2, i2.getMidPoint());
+		Assertions.assertEquals(0, i0.getMidPoint(), "mid");
+		Assertions.assertEquals(1, i1.getMidPoint(), "mid");
+		Assertions.assertEquals(2, i2.getMidPoint(), "mid");
 	}
 
 	@Test
 	public void testCanJoin() {
 		IntRange range = new IntRange(1,5);
-		Assert.assertTrue(range.canJoin(new IntRange(5,8), 0));
-		Assert.assertTrue(range.canJoin(new IntRange(5,8), 1));
+		Assertions.assertTrue(range.canJoin(new IntRange(5,8), 0));
+		Assertions.assertTrue(range.canJoin(new IntRange(5,8), 1));
 		// gap
-		Assert.assertFalse(range.canJoin(new IntRange(6,8), 0));
+		Assertions.assertFalse(range.canJoin(new IntRange(6,8), 0));
 		// allowed tolerance
-		Assert.assertTrue(range.canJoin(new IntRange(6,8), 1));
+		Assertions.assertTrue(range.canJoin(new IntRange(6,8), 1));
 		// overlap too large
-		Assert.assertFalse(range.canJoin(new IntRange(3,8), 1));
+		Assertions.assertFalse(range.canJoin(new IntRange(3,8), 1));
 		// included
-		Assert.assertFalse(range.canJoin(new IntRange(3,5), 1));
-		Assert.assertFalse(range.canJoin(new IntRange(1,5), 1));
+		Assertions.assertFalse(range.canJoin(new IntRange(3,5), 1));
+		Assertions.assertFalse(range.canJoin(new IntRange(1,5), 1));
 	}
 	
 	/** join ranges
@@ -248,11 +248,11 @@ public class IntRangeTest {
 						new IntRange(151,269),
 				});
 		String rangeListString = "[(269,364), (478,554), (420,478), (364,420), (151,269)]";
-		Assert.assertEquals(rangeListString,  rangeList.toString());
+		Assertions.assertEquals(rangeListString,  rangeList.toString());
 		List<IntRange> totalList = IntRange.joinRanges(rangeList, 0);
-		Assert.assertEquals(1,  totalList.size());
-		Assert.assertEquals("(151,554)",  totalList.get(0).toString());
-		Assert.assertEquals(rangeListString,  rangeList.toString());
+		Assertions.assertEquals(1,  totalList.size());
+		Assertions.assertEquals("(151,554)",  totalList.get(0).toString());
+		Assertions.assertEquals(rangeListString,  rangeList.toString());
 		
 	}
 	
@@ -273,13 +273,13 @@ public class IntRangeTest {
 						new IntRange(222,241),
 				});
 		List<IntRange> totalList = IntRange.joinRanges(intRangeList, 0);
-		Assert.assertEquals(2,  totalList.size());
-		Assert.assertEquals("(222,241)",  totalList.get(0).toString());
-		Assert.assertEquals("(242,288)",  totalList.get(1).toString());
+		Assertions.assertEquals(2,  totalList.size());
+		Assertions.assertEquals("(222,241)",  totalList.get(0).toString());
+		Assertions.assertEquals("(242,288)",  totalList.get(1).toString());
 		// allow a tolerance
 		totalList = IntRange.joinRanges(intRangeList, 1);
-		Assert.assertEquals(1,  totalList.size());
-		Assert.assertEquals("(222,288)",  totalList.get(0).toString());
+		Assertions.assertEquals(1,  totalList.size());
+		Assertions.assertEquals("(222,288)",  totalList.get(0).toString());
 		
 	}
 }

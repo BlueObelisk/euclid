@@ -15,8 +15,8 @@
  */
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.RealRange;
@@ -34,11 +34,11 @@ public class RealRangeListTest {
 	@Test
 	public void testAddInitialRange() {
 		RealRangeList realRangeList = new RealRangeList();
-		Assert.assertEquals("initial size", 0, realRangeList.size());
+		Assertions.assertEquals(0, realRangeList.size(), "initial size");
 		RealRange range = new RealRange(3., 5.);
 		int result = realRangeList.addRange(range);
-		Assert.assertEquals("initial", 0, result);
-		Assert.assertEquals("new size", 1, realRangeList.size());
+		Assertions.assertEquals(0, result, "initial");
+		Assertions.assertEquals(1, realRangeList.size(), "new size");
 	}
 		
 	@Test
@@ -46,12 +46,12 @@ public class RealRangeListTest {
 		RealRangeList realRangeList = new RealRangeList();
 		RealRange range = new RealRange(3., 5.);
 		int result = realRangeList.addRange(range);
-		Assert.assertTrue("range", range.isEqualTo(realRangeList.get(0), 0.01));
+		Assertions.assertTrue(range.isEqualTo(realRangeList.get(0), 0.01), "range");
 		range = new RealRange(7., 10.);
 		result = realRangeList.addRange(range);
-		Assert.assertEquals("highest", 1, result);
-		Assert.assertEquals("new size", 2, realRangeList.size());
-		Assert.assertTrue("range", range.isEqualTo(realRangeList.get(1), 0.01));
+		Assertions.assertEquals(1, result, "highest");
+		Assertions.assertEquals(2, realRangeList.size(), "new size");
+		Assertions.assertTrue(range.isEqualTo(realRangeList.get(1), 0.01), "range");
 	}
 
 	@Test
@@ -59,13 +59,13 @@ public class RealRangeListTest {
 		RealRangeList realRangeList = new RealRangeList();
 		RealRange range = new RealRange(13., 15.);
 		int result = realRangeList.addRange(range);
-		Assert.assertTrue("range", range.isEqualTo(realRangeList.get(0), 0.01));
+		Assertions.assertTrue(range.isEqualTo(realRangeList.get(0), 0.01), "range");
 		range = new RealRange(7., 10.);
 		result = realRangeList.addRange(range);
-		Assert.assertEquals("lowest", 0, result);
-		Assert.assertEquals("new size", 2, realRangeList.size());
-		Assert.assertTrue("range0", range.isEqualTo(realRangeList.get(0), 0.01));
-		Assert.assertTrue("range1", new RealRange(13., 15.).isEqualTo(realRangeList.get(1), 0.01));
+		Assertions.assertEquals(0, result, "lowest");
+		Assertions.assertEquals(2, realRangeList.size(), "new size");
+		Assertions.assertTrue(range.isEqualTo(realRangeList.get(0), 0.01), "range0");
+		Assertions.assertTrue(new RealRange(13., 15.).isEqualTo(realRangeList.get(1), 0.01), "range1");
 	}
 
 	@Test
@@ -73,7 +73,7 @@ public class RealRangeListTest {
 		RealRangeList realRangeList = new RealRangeList();
 		realRangeList.addRange(new RealRange(13., 15.));
 		realRangeList.addRange(new RealRange(7., 10.));
-		Assert.assertEquals("string", "[(7.0,10.0), (13.0,15.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(7.0,10.0), (13.0,15.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -83,13 +83,13 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(8., 10.));
 		realRangeList.addRange(new RealRange(13., 15.));
 		realRangeList.addRange(new RealRange(18., 20.));
-		Assert.assertEquals("string", "[(3.0,5.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(3.0,5.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString(), "string");
 		int result = realRangeList.addRange(new RealRange(6., 7.));
-		Assert.assertEquals("insert", 1, result);
-		Assert.assertEquals("string", "[(3.0,5.0), (6.0,7.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString());
+		Assertions.assertEquals(1, result, "insert");
+		Assertions.assertEquals("[(3.0,5.0), (6.0,7.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString(), "string");
 		result = realRangeList.addRange(new RealRange(11., 12.));
-		Assert.assertEquals("insert", 3, result);
-		Assert.assertEquals("string", "[(3.0,5.0), (6.0,7.0), (8.0,10.0), (11.0,12.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString());
+		Assertions.assertEquals(3, result, "insert");
+		Assertions.assertEquals("[(3.0,5.0), (6.0,7.0), (8.0,10.0), (11.0,12.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -99,7 +99,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(3., 5.));
 		realRangeList.addRange(new RealRange(18., 20.));
 		realRangeList.addRange(new RealRange(8., 10.));
-		Assert.assertEquals("string", "[(3.0,5.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(3.0,5.0), (8.0,10.0), (13.0,15.0), (18.0,20.0)]", realRangeList.toString(), "string");
 	}
 
 
@@ -109,7 +109,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(3., 5.));
 		RealRange range = new RealRange(4., 6.);
 		realRangeList.addRange(range);
-		Assert.assertEquals("string", "[(3.0,6.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(3.0,6.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -118,7 +118,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(4., 6.));
 		RealRange range = new RealRange(3., 5.);
 		realRangeList.addRange(range);
-		Assert.assertEquals("string", "[(3.0,6.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(3.0,6.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -128,7 +128,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(4., 6.));
 		RealRange range = new RealRange(3., 5.);
 		realRangeList.addRange(range);
-		Assert.assertEquals("string", "[(1.0,2.0), (3.0,6.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(1.0,2.0), (3.0,6.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -138,7 +138,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(4., 6.));
 		RealRange range = new RealRange(1., 3.);
 		realRangeList.addRange(range);
-		Assert.assertEquals("string", "[(0.0,3.0), (4.0,6.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(0.0,3.0), (4.0,6.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -152,7 +152,7 @@ public class RealRangeListTest {
 		RealRange range = new RealRange(3.0, 6.5);
 		realRangeList.addRange(range);
 		// [(0.0,2.0), (3.0,7.0), (6.0,7.0), (8.0,9.0)]
-		Assert.assertEquals("string", "[(0.0,2.0), (3.0,7.0), (8.0,9.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(0.0,2.0), (3.0,7.0), (8.0,9.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -167,7 +167,7 @@ public class RealRangeListTest {
 		RealRange range = new RealRange(3.0, 8.5);
 		realRangeList.addRange(range);
 		//[(0.0,2.0), (3.0,9.0), (6.0,7.0), (8.0,9.0), (10.0,11.0)]
-		Assert.assertEquals("string", "[(0.0,2.0), (3.0,9.0), (10.0,11.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(0.0,2.0), (3.0,9.0), (10.0,11.0)]", realRangeList.toString(), "string");
 	}
 
 	@Test
@@ -176,7 +176,7 @@ public class RealRangeListTest {
 		realRangeList.addRange(new RealRange(68.0,101.0));
 		RealRange range = new RealRange(68.0,78.0);
 		realRangeList.addRange(range);
-		Assert.assertEquals("string", "[(68.0,101.0)]", realRangeList.toString());
+		Assertions.assertEquals("[(68.0,101.0)]", realRangeList.toString(), "string");
 	}
 
 }

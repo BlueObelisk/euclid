@@ -22,9 +22,9 @@ import static org.xmlcml.euclid.EC.S_RBRAK;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.Real2;
 import org.xmlcml.euclid.RealMatrix;
@@ -51,7 +51,7 @@ public class Real2Test {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		r0 = new Real2();
 		r11 = new Real2(1.0, 1.0);
@@ -70,9 +70,9 @@ public class Real2Test {
 	
 	public static void assertEquals(String msg, Real2 test, Real2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getXY(), expected.getXY(),
 				epsilon);
 	}
@@ -89,10 +89,10 @@ public class Real2Test {
 	 */
 	public static void assertEquals(String msg, double[] test, Real2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertEquals("must be of length 2", 2, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertEquals(2, test.length, "must be of length 2");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getXY(), epsilon);
 	}
 
@@ -101,7 +101,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testReal2() {
-		Assert.assertEquals("double2", "(0.0,0.0)", r0.toString());
+		Assertions.assertEquals("(0.0,0.0)", r0.toString(), "double2");
 	}
 
 	/**
@@ -109,7 +109,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testReal2RealReal() {
-		Assert.assertEquals("double2", "(1.0,2.0)", r12.toString());
+		Assertions.assertEquals("(1.0,2.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -118,7 +118,7 @@ public class Real2Test {
 	@Test
 	public void testReal2Real2() {
 		Real2 ii = new Real2(r12);
-		Assert.assertEquals("double2", "(1.0,2.0)", ii.toString());
+		Assertions.assertEquals("(1.0,2.0)", ii.toString(), "double2");
 	}
 
 	/**
@@ -127,7 +127,7 @@ public class Real2Test {
 	@Test
 	public void testSwap() {
 		r12.swap();
-		Assert.assertEquals("double2", "(2.0,1.0)", r12.toString());
+		Assertions.assertEquals("(2.0,1.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -136,7 +136,7 @@ public class Real2Test {
 	@Test
 	public void testSortAscending() {
 		r12.sortAscending();
-		Assert.assertEquals("double2", "(1.0,2.0)", r12.toString());
+		Assertions.assertEquals("(1.0,2.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -145,7 +145,7 @@ public class Real2Test {
 	@Test
 	public void testSortDescending() {
 		r12.sortDescending();
-		Assert.assertEquals("double2", "(2.0,1.0)", r12.toString());
+		Assertions.assertEquals("(2.0,1.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -154,7 +154,7 @@ public class Real2Test {
 	@Test
 	public void testClear() {
 		r12.clear();
-		Assert.assertEquals("double2", "(0.0,0.0)", r12.toString());
+		Assertions.assertEquals("(0.0,0.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -163,7 +163,7 @@ public class Real2Test {
 	@Test
 	public void testSetX() {
 		r12.setX(3);
-		Assert.assertEquals("double2", "(3.0,2.0)", r12.toString());
+		Assertions.assertEquals("(3.0,2.0)", r12.toString(), "double2");
 	}
 
 	/**
@@ -172,7 +172,7 @@ public class Real2Test {
 	@Test
 	public void testSetY() {
 		r12.setY(3);
-		Assert.assertEquals("double2", "(1.0,3.0)", r12.toString());
+		Assertions.assertEquals("(1.0,3.0)", r12.toString(), "double2");
 	}
 
 //	/**
@@ -190,7 +190,7 @@ public class Real2Test {
 	@Test
 	public void testPlus() {
 		Real2 ii = r12.plus(r11);
-		Assert.assertEquals("plus", "(2.0,3.0)", ii.toString());
+		Assertions.assertEquals("(2.0,3.0)", ii.toString(), "plus");
 	}
 
 	/**
@@ -199,7 +199,7 @@ public class Real2Test {
 	@Test
 	public void testSubtract() {
 		Real2 ii = r12.subtract(r11);
-		Assert.assertEquals("subtract", "(0.0,1.0)", ii.toString());
+		Assertions.assertEquals("(0.0,1.0)", ii.toString(), "subtract");
 	}
 
 	/**
@@ -208,7 +208,7 @@ public class Real2Test {
 	@Test
 	public void testNegative() {
 		r12.negative();
-		Assert.assertEquals("negative", "(-1.0,-2.0)", r12.toString());
+		Assertions.assertEquals("(-1.0,-2.0)", r12.toString(), "negative");
 	}
 
 	/**
@@ -217,7 +217,7 @@ public class Real2Test {
 	@Test
 	public void testMultiplyBy() {
 		Real2 ii = r12.multiplyBy(3);
-		Assert.assertEquals("multiply", "(3.0,6.0)", ii.toString());
+		Assertions.assertEquals("(3.0,6.0)", ii.toString(), "multiply");
 	}
 
 	/**
@@ -225,7 +225,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testGetX() {
-		Assert.assertEquals("getX", 1.0, r12.getX(), EPS);
+		Assertions.assertEquals(1.0, r12.getX(), EPS, "getX");
 	}
 
 	/**
@@ -233,7 +233,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testGetY() {
-		Assert.assertEquals("getY", 2.0, r12.getY(), EPS);
+		Assertions.assertEquals(2.0, r12.getY(), EPS, "getY");
 	}
 
 	/**
@@ -241,8 +241,8 @@ public class Real2Test {
 	 */
 	@Test
 	public void testElementAt() {
-		Assert.assertEquals("elementAt", 1.0, r12.elementAt(0), EPS);
-		Assert.assertEquals("elementAt", 2.0, r12.elementAt(1), EPS);
+		Assertions.assertEquals(1.0, r12.elementAt(0), EPS, "elementAt");
+		Assertions.assertEquals(2.0, r12.elementAt(1), EPS, "elementAt");
 	}
 
 	/**
@@ -251,7 +251,7 @@ public class Real2Test {
 	@Test
 	public void testGetMidPoint() {
 		Real2 m = r12.getMidPoint(new Real2(3.0, 4.0));
-		Assert.assertEquals("mid point", "(2.0,3.0)", m.toString());
+		Assertions.assertEquals("(2.0,3.0)", m.toString(), "mid point");
 	}
 
 	/**
@@ -260,7 +260,7 @@ public class Real2Test {
 	@Test
 	public void testDotProduct() {
 		double i = r12.dotProduct(new Real2(3.0, 4.0));
-		Assert.assertEquals("dot", 11, i, EPS);
+		Assertions.assertEquals(11, i, EPS, "dot");
 	}
 
 	/**
@@ -268,7 +268,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testToString() {
-		Assert.assertEquals("toString", "(1.0,2.0)", r12.toString());
+		Assertions.assertEquals("(1.0,2.0)", r12.toString(), "toString");
 	}
 
 	/**
@@ -276,7 +276,7 @@ public class Real2Test {
 	 */
 	@Test
 	public void testGetLength() {
-		Assert.assertEquals("length", Math.sqrt(5.), r12.getLength(), EPS);
+		Assertions.assertEquals(Math.sqrt(5.), r12.getLength(), EPS, "length");
 	}
 
 	/**
@@ -284,8 +284,8 @@ public class Real2Test {
 	 */
 	@Test
 	public void testGetDistance() {
-		Assert.assertEquals("distance", Math.sqrt(1.), r12.getDistance(r11),
-				EPS);
+		Assertions.assertEquals(Math.sqrt(1.), r12.getDistance(r11), EPS,
+				"distance");
 	}
 
 	/**
@@ -293,8 +293,8 @@ public class Real2Test {
 	 */
 	@Test
 	public void testGetSquaredDistance() {
-		Assert.assertEquals("squared distance", Math.sqrt(1.), r12
-				.getSquaredDistance(r11), EPS);
+		Assertions.assertEquals(Math.sqrt(1.), r12
+				.getSquaredDistance(r11), EPS, "squared distance");
 	}
 
 	/**
@@ -303,8 +303,8 @@ public class Real2Test {
 	@Test
 	public void testGetUnitVector() {
 		Real2 unit = r12.getUnitVector();
-		Assert.assertEquals("vector", Math.sqrt(1. / 5.), unit.getX(), EPS);
-		Assert.assertEquals("vector", Math.sqrt(4. / 5.), unit.getY(), EPS);
+		Assertions.assertEquals(Math.sqrt(1. / 5.), unit.getX(), EPS, "vector");
+		Assertions.assertEquals(Math.sqrt(4. / 5.), unit.getY(), EPS, "vector");
 	}
 
 	/**
@@ -318,31 +318,31 @@ public class Real2Test {
 		Real2 p3 = new Real2(1. + Math.cos(Math.PI / 3), 2. + Math
 				.sin(Math.PI / 3));
 		Angle a = Real2.getAngle(p1, p2, p3);
-		Assert.assertEquals("angle", 2. * Math.PI / 3, a.getAngle(), EPS);
+		Assertions.assertEquals(2. * Math.PI / 3, a.getAngle(), EPS, "angle");
 		
 		p1 = new Real2(0., 1.);
 		p3 = new Real2(1., 0.);
 		p2 = new Real2(0., 0.);
 		a = Real2.getAngle(p1, p2, p3);
-		Assert.assertEquals("angle", - Math.PI / 2., a.getAngle(), EPS);
+		Assertions.assertEquals(- Math.PI / 2., a.getAngle(), EPS, "angle");
 		
 		p1 = new Real2(0., 1.);
 		p3 = new Real2(1., 1.);
 		p2 = new Real2(0., 0.);
 		a = Real2.getAngle(p1, p2, p3);
-		Assert.assertEquals("angle", - Math.PI / 4., a.getAngle(), EPS);
+		Assertions.assertEquals(- Math.PI / 4., a.getAngle(), EPS, "angle");
 		
 		p1 = new Real2(0., 1.);
 		p3 = new Real2(Math.sqrt(3.)/2., 0.5);
 		p2 = new Real2(0., 0.);
 		a = Real2.getAngle(p1, p2, p3);
-		Assert.assertEquals("angle", - Math.PI / 3., a.getAngle(), EPS);
+		Assertions.assertEquals(- Math.PI / 3., a.getAngle(), EPS, "angle");
 		
 		p1 = new Real2(0., 1.);
 		p3 = new Real2(0.5, Math.sqrt(3.)/2.);
 		p2 = new Real2(0., 0.);
 		a = Real2.getAngle(p1, p2, p3);
-		Assert.assertEquals("angle", - Math.PI / 6., a.getAngle(), EPS);
+		Assertions.assertEquals(- Math.PI / 6., a.getAngle(), EPS, "angle");
 	}
 
 	/**
@@ -352,8 +352,8 @@ public class Real2Test {
 	public void testTransformBy() {
 		Transform2 t2 = new Transform2(new Angle(Math.PI / 2));
 		r12.transformBy(t2);
-		Assert.assertEquals("transform", 2.0, r12.getX(), EPS);
-		Assert.assertEquals("transform", -1.0, r12.getY(), EPS);
+		Assertions.assertEquals(2.0, r12.getX(), EPS, "transform");
+		Assertions.assertEquals(-1.0, r12.getY(), EPS, "transform");
 	}
 
 	/**
@@ -363,8 +363,8 @@ public class Real2Test {
 	public void testGetTransformed() {
 		Transform2 t2 = new Transform2(new Angle(Math.PI / 2));
 		Real2 r2 = r12.getTransformed(t2);
-		Assert.assertEquals("transform", 2.0, r2.getX(), EPS);
-		Assert.assertEquals("transform", -1.0, r2.getY(), EPS);
+		Assertions.assertEquals(2.0, r2.getX(), EPS, "transform");
+		Assertions.assertEquals(-1.0, r2.getY(), EPS, "transform");
 	}
 
 	/**
@@ -383,7 +383,7 @@ public class Real2Test {
 	@Test
 	public void testGetAngle() {
 		double d = r12.getAngle();
-		Assert.assertEquals("angle", Math.atan2(2., 1.), d, EPS);
+		Assertions.assertEquals(Math.atan2(2., 1.), d, EPS, "angle");
 	}
 
 	/**
@@ -392,10 +392,10 @@ public class Real2Test {
 	@Test
 	public void testMakePoint() {
 		Real2 real = r12.makePoint(10., Math.PI / 3);
-		Assert.assertEquals("make point", 1. + 10 * Math.cos(Math.PI / 3), real
-				.getX(), EPS);
-		Assert.assertEquals("make point", 2. + 10 * Math.sin(Math.PI / 3), real
-				.getY(), EPS);
+		Assertions.assertEquals(1. + 10 * Math.cos(Math.PI / 3), real
+				.getX(), EPS, "make point");
+		Assertions.assertEquals(2. + 10 * Math.sin(Math.PI / 3), real
+				.getY(), EPS, "make point");
 	}
 
 	/**
@@ -408,8 +408,8 @@ public class Real2Test {
 		real2List.add(new Real2(-2.0, 1.0));
 		real2List.add(new Real2(4.0, 3.0));
 		Real2 c = Real2.getCentroid(real2List);
-		Assert.assertEquals("centroid", 1., c.getX(), EPS);
-		Assert.assertEquals("centroid", 2., c.getY(), EPS);
+		Assertions.assertEquals(1., c.getX(), EPS, "centroid");
+		Assertions.assertEquals(2., c.getY(), EPS, "centroid");
 	}
 
 	/**
@@ -424,15 +424,15 @@ public class Real2Test {
 		real2List.add(new Real2(4.0, 3.0));
 		Real2 p = new Real2(-1.6, 0.8);
 		int i = Real2.getSerialOfNearestPoint(real2List, p);
-		Assert.assertEquals("nearest", 1, i);
+		Assertions.assertEquals(1, i, "nearest");
 		// equidistant from 0 and 2, will choose the first
 		p = new Real2(2.5, 2.5);
 		i = Real2.getSerialOfNearestPoint(real2List, p);
-		Assert.assertEquals("nearest", 0, i);
+		Assertions.assertEquals(0, i, "nearest");
 		// now choose the nearest
 		p = new Real2(2.5, 2.50001);
 		i = Real2.getSerialOfNearestPoint(real2List, p);
-		Assert.assertEquals("nearest", 2, i);
+		Assertions.assertEquals(2, i, "nearest");
 	}
 
 	/**
@@ -464,7 +464,7 @@ public class Real2Test {
 		Real2 real2 = new Real2(1.2, 2.3);
 		String s = real2.toString();
 		Real2 newReal2 = Real2.createFromString(s);
-		Assert.assertNotNull(newReal2);
+		Assertions.assertNotNull(newReal2);
 		Real2Test.assertEquals("string", real2, newReal2, 0.001);
 	}
 

@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -42,7 +42,7 @@ public class Plane3Test extends GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 	}
@@ -58,9 +58,9 @@ public class Plane3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Plane3 test, Plane3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getArray(), expected.getArray(),
 				epsilon);
 	}
@@ -77,10 +77,10 @@ public class Plane3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, double[] test, Plane3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertEquals("must be of length 4", 4, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(4, test.length, "must be of length 4");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -89,7 +89,7 @@ public class Plane3Test extends GeomTest {
 	 */
 	@Test
 	public void testPlane3() {
-		Assert.assertNotNull("plane", pl0);
+		Assertions.assertNotNull(pl0, "plane");
 		Plane3Test.assertEquals("plane", new double[] { 0., 0., 0., 0. }, pl0,
 				EPS);
 	}
@@ -151,9 +151,9 @@ public class Plane3Test extends GeomTest {
 				1. / s3, 1. / s3 }, pl, EPS);
 		try {
 			pl = new Plane3(p100, p010, p100);
-			Assert.fail("should always throw " + "zero normal");
+			Assertions.fail("should always throw " + "zero normal");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("plane", "zero length normal", e.getMessage());
+			Assertions.assertEquals("zero length normal", e.getMessage(), "plane");
 		}
 	}
 
@@ -166,7 +166,7 @@ public class Plane3Test extends GeomTest {
 		Plane3Test.assertEquals("plane", new double[] { 0., -1., 0., 0. }, pl,
 				EPS);
 		pl = new Plane3(l123456, p321);
-		Assert.assertNotNull("plane", pl);
+		Assertions.assertNotNull(pl, "plane");
 		Plane3Test.assertEquals("plane",
 				new double[] { -0.40824829046386013, 0.816496580927727,
 						-0.4082482904638642, 9.325873406851315E-15 }, pl, EPS);
@@ -189,7 +189,7 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testGetDistance() {
 		Plane3 pl = new Plane3(p100, p010, p001);
-		Assert.assertEquals("distance", 1. / s3, pl.getDistance(), EPS);
+		Assertions.assertEquals(1. / s3, pl.getDistance(), EPS, "distance");
 	}
 
 	/**
@@ -211,7 +211,7 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testIsEqualTo() {
 		Plane3 pl = new Plane3(pl1234);
-		Assert.assertTrue("equals", pl.isEqualTo(pl1234));
+		Assertions.assertTrue(pl.isEqualTo(pl1234), "equals");
 	}
 
 	/**
@@ -232,9 +232,9 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testGetDistanceFromPoint() {
 		double d = pl1111.getDistanceFromPoint(p000);
-		Assert.assertEquals("equals", -1., d, EPS);
+		Assertions.assertEquals(-1., d, EPS, "equals");
 		Plane3 pl = pl1111.subtract();
-		Assert.assertEquals("equals", -1., pl.getDistanceFromPoint(p000), EPS);
+		Assertions.assertEquals(-1., pl.getDistanceFromPoint(p000), EPS, "equals");
 	}
 
 	/**
@@ -243,9 +243,9 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testIsParallelTo() {
 		Plane3 pl = new Plane3(pl1234);
-		Assert.assertTrue("parallel", pl.isParallelTo(pl1234));
+		Assertions.assertTrue(pl.isParallelTo(pl1234), "parallel");
 		pl.subtract();
-		Assert.assertFalse("parallel", pl.isParallelTo(pl1234));
+		Assertions.assertFalse(pl.isParallelTo(pl1234), "parallel");
 	}
 
 	/**
@@ -254,9 +254,9 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testIsAntiparallelTo() {
 		Plane3 pl = new Plane3(pl1234);
-		Assert.assertFalse("antiparallel", pl.isAntiparallelTo(pl1234));
+		Assertions.assertFalse(pl.isAntiparallelTo(pl1234), "antiparallel");
 		pl = pl.subtract();
-		Assert.assertTrue("isAntiparallelTo", pl.isAntiparallelTo(pl1234));
+		Assertions.assertTrue(pl.isAntiparallelTo(pl1234), "isAntiparallelTo");
 	}
 
 	/**
@@ -264,9 +264,9 @@ public class Plane3Test extends GeomTest {
 	 */
 	@Test
 	public void testContainsPoint() {
-		Assert.assertFalse("contains", pl1111.containsPoint(p111));
-		Assert.assertTrue("contains", pl1111.containsPoint(new Point3(1. / s3,
-				1. / s3, 1. / s3)));
+		Assertions.assertFalse(pl1111.containsPoint(p111), "contains");
+		Assertions.assertTrue(pl1111.containsPoint(new Point3(1. / s3,
+				1. / s3, 1. / s3)), "contains");
 	}
 
 	/**
@@ -288,9 +288,9 @@ public class Plane3Test extends GeomTest {
 		Point3Test.assertEquals("equals", new double[] { 1.788675134594813,
 				0.5773502691896262, -0.6339745962155607 }, p, EPS);
 		double d = pl1111.getDistanceFromPoint(p);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 		d = l123456.getDistanceFromPoint(p);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 	}
 
 	/**
@@ -306,10 +306,10 @@ public class Plane3Test extends GeomTest {
 				0.5773502691896258, 6.328614235168632 }, l.getPoint(), EPS);
 		Point3 p = l.getPoint();
 		double d = pl1111.getDistanceFromPoint(p);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 		Point3 p1 = p.plus(l.getVector());
 		d = pl1234.getDistanceFromPoint(p1);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 	}
 
 	/**
@@ -323,9 +323,9 @@ public class Plane3Test extends GeomTest {
 				-9.770477124389135, 11.502527931958012 }, p, EPS);
 		// check
 		double d = pl1111.getDistanceFromPoint(p);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 		d = pl1234.getDistanceFromPoint(p);
-		Assert.assertEquals("intersection", 0.0, d, EPS);
+		Assertions.assertEquals(0.0, d, EPS, "intersection");
 	}
 
 	/**
@@ -334,7 +334,7 @@ public class Plane3Test extends GeomTest {
 	@Test
 	public void testGetAngleMadeWith() {
 		Angle a = pl1111.getAngleMadeWith(pl1234);
-		Assert.assertEquals("angle", 0.38759668665518016, a.getRadian(), EPS);
+		Assertions.assertEquals(0.38759668665518016, a.getRadian(), EPS, "angle");
 	}
 
 }
