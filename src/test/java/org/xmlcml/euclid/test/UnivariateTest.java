@@ -66,6 +66,20 @@ public class UnivariateTest {
 	}
 
 	@Test
+	public void testConstructorCopiesArray() {
+		RealArray data = new RealArray(new double[] { 3, 1, 2 });
+		Univariate univariate = new Univariate(data);
+		// sorting and histograming inside Univariate must not touch the caller's array
+		univariate.getSortedArray();
+		univariate.getMedian();
+		univariate.getHistogramCounts();
+		Assert.assertArrayEquals(new double[] { 3, 1, 2 }, data.getArray(), EPS);
+		// the copy must be independent of the caller's array
+		univariate.getArray()[0] = 99.0;
+		Assert.assertEquals(3.0, data.getArray()[0], EPS);
+	}
+
+	@Test
 	public void testDeviateValues() {
 		RealArray deviates = createUnivariate().getDeviateValues();
 		Assert.assertArrayEquals(new double[] { -3, -1, -1, -1, 0, 0, 2, 4 }, deviates.getArray(), EPS);

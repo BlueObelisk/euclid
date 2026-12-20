@@ -303,6 +303,7 @@ public class RealArray extends ArrayBase implements Iterable<Double> {
      */
     public RealArray(RealArray m) {
         this.shallowCopy(m);
+        array = new double[m.array.length];
         System.arraycopy(m.array, 0, array, 0, nelem);
     }
     /**

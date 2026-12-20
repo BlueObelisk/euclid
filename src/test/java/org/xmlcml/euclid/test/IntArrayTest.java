@@ -200,6 +200,16 @@ public class IntArrayTest {
 		IntArrayTest.assertEquals("r", new int[] { 1, 2, 4, 6 }, r);
 	}
 
+	@Test
+	public void testIntArrayCopyConstructorCopiesData() {
+		IntArray original = new IntArray(new int[] { 1, 2, 4, 6 });
+		IntArray copy = new IntArray(original);
+		copy.setElementAt(0, 99);
+		Assert.assertEquals("original unchanged", 1, original.elementAt(0));
+		original.setElementAt(1, 88);
+		Assert.assertEquals("copy unchanged", 2, copy.elementAt(1));
+	}
+
 	/**
 	 * Test method for 'org.xmlcml.euclid.IntArray.IntArray(String[])'
 	 */

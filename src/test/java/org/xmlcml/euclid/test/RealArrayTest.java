@@ -346,6 +346,16 @@ public class RealArrayTest {
 				EPS);
 	}
 
+	@Test
+	public void testRealArrayCopyConstructorCopiesData() {
+		RealArray original = new RealArray(new double[] { 1.0, 2.0, 4.0, 6.0 });
+		RealArray copy = new RealArray(original);
+		copy.setElementAt(0, 99.0);
+		Assert.assertEquals("original unchanged", 1.0, original.get(0), EPS);
+		original.setElementAt(1, 88.0);
+		Assert.assertEquals("copy unchanged", 2.0, copy.get(1), EPS);
+	}
+
 	/**
 	 * Test method for 'org.xmlcml.euclid.RealArray.RealArray(int, String,
 	 * double)'
