@@ -6,8 +6,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /* Copyright (c) 2012 Kevin L. Stern
  * 
@@ -58,7 +58,7 @@ public class ClosestPointPairAlgorithmTest {
 		List<Point2D> list = new ArrayList<Point2D>();
 		list.add(p1);
 		list.add(p2);
-		Assert.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
+		Assertions.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
 				sort(new ClosestPointPairAlgorithm(list).execute())));
 
 	}
@@ -73,7 +73,7 @@ public class ClosestPointPairAlgorithmTest {
 		list.add(p1);
 		list.add(p2);
 		list.add(p3);
-		Assert.assertTrue(Arrays.equals(new Point2D[] { p1, p3 },
+		Assertions.assertTrue(Arrays.equals(new Point2D[] { p1, p3 },
 				sort(new ClosestPointPairAlgorithm(list).execute())));
 
 	}
@@ -89,7 +89,7 @@ public class ClosestPointPairAlgorithmTest {
 		list.add(new Point2D.Double(.6, .5));
 		list.add(new Point2D.Double(.7, .5));
 		list.add(new Point2D.Double(.8, .5));
-		Assert.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
+		Assertions.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
 				sort(new ClosestPointPairAlgorithm(list).execute())));
 	}
 
@@ -104,7 +104,7 @@ public class ClosestPointPairAlgorithmTest {
 		list.add(new Point2D.Double(.5, .2));
 		list.add(new Point2D.Double(.4, .5));
 		list.add(new Point2D.Double(.6, .5));
-		Assert.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
+		Assertions.assertTrue(Arrays.equals(new Point2D[] { p1, p2 },
 				sort(new ClosestPointPairAlgorithm(list).execute())));
 	}
 }

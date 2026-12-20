@@ -14,15 +14,15 @@
  */
 package org.xmlcml.stml;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class STMLTypeTest {
 
 	@Test
 	public void testDefaultConstructor() {
 		STMLType type = new STMLType();
-		Assert.assertEquals(0, type.getSummary().length());
+		Assertions.assertEquals(0, type.getSummary().length());
 	}
 
 }

@@ -16,16 +16,16 @@
 
 package org.xmlcml.euclid.test;
 
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.xmlcml.euclid.EuclidConstants.EPS;
 import static org.xmlcml.euclid.EuclidConstants.S_EMPTY;
 
 import java.util.Iterator;
 
 import org.hamcrest.CoreMatchers;
-import org.hamcrest.MatcherAssert;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.ArrayBase.Trim;
@@ -63,7 +63,7 @@ public class RealArrayTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		a0 = new RealArray();
 		a1 = new RealArray(new double[] { 1.0, 2.0, 4.0, 6.0 });
@@ -80,9 +80,9 @@ public class RealArrayTest {
 	 */
 	public static void assertEquals(String msg, RealArray test,
 			RealArray expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EuclidConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EuclidConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EuclidConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EuclidConstants.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getArray(), expected.getArray(),
 				epsilon);
 	}
@@ -214,11 +214,11 @@ public class RealArrayTest {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			RealArray expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EuclidConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EuclidConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EuclidConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EuclidConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
 		DoubleTestBase.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -227,8 +227,8 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testRealArray() {
-		Assert.assertEquals("empty", 0, a0.size());
-		Assert.assertEquals("empty", "()", a0.toString());
+		Assertions.assertEquals(0, a0.size(), "empty");
+		Assertions.assertEquals("()", a0.toString(), "empty");
 	}
 
 	/**
@@ -237,7 +237,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayInt() {
 		RealArray r = new RealArray(4);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 0.0, 0.0, 0.0, 0.0 }, r,
 				EPS);
 	}
@@ -249,7 +249,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayIntDoubleDouble() {
 		RealArray r = new RealArray(4, 1.0, 2.0);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 1.0, 3.0, 5.0, 7.0 }, r,
 				EPS);
 	}
@@ -260,7 +260,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayIntDouble() {
 		RealArray r = new RealArray(4, 2.0);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 2.0, 2.0, 2.0, 2.0 }, r,
 				EPS);
 	}
@@ -272,14 +272,14 @@ public class RealArrayTest {
 	public void testRealArrayIntDoubleArray() {
 		double[] d = { 1.0, 2.0, 3.0, 4.0 };
 		RealArray r = new RealArray(3, d);
-		Assert.assertEquals("r", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 1.0, 2.0, 3.0 }, r, EPS);
 		try {
 			r = new RealArray(5, d);
-			Assert.fail("should always throw " + "Array size too small");
+			Assertions.fail("should always throw " + "Array size too small");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("double[]", "Array size too small", e
-					.getMessage());
+			Assertions.assertEquals("Array size too small", e
+					.getMessage(), "double[]");
 		}
 	}
 
@@ -290,7 +290,7 @@ public class RealArrayTest {
 	public void testRealArrayDoubleArray() {
 		double[] d = { 1.0, 2.0, 3.0, 4.0 };
 		RealArray r = new RealArray(d);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 1.0, 2.0, 3.0, 4.0 }, r,
 				EPS);
 	}
@@ -302,7 +302,7 @@ public class RealArrayTest {
 	public void testRealArrayIntArray() {
 		IntArray i = new IntArray(new int[] { 1, 2, 3, 4 });
 		RealArray r = new RealArray(i);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 1.0, 2.0, 3.0, 4.0 }, r,
 				EPS);
 	}
@@ -314,13 +314,13 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayRealArrayIntInt() {
 		RealArray r = new RealArray(a1, 1, 2);
-		Assert.assertEquals("r", 2, r.size());
+		Assertions.assertEquals(2, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 2.0, 4.0 }, r, EPS);
 		try {
 			r = new RealArray(a1, 0, 5);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("real array", "index out of range 0/5", e
-					.getMessage());
+			Assertions.assertEquals("index out of range 0/5", e
+					.getMessage(), "real array");
 		}
 	}
 
@@ -331,7 +331,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayRealArrayIntArray() {
 		RealArray r = new RealArray(a1, new IntArray(new int[] { 3, 1, 2 }));
-		Assert.assertEquals("r", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 6.0, 2.0, 4.0 }, r, EPS);
 	}
 
@@ -341,7 +341,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayRealArray() {
 		RealArray r = new RealArray(a1);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 1.0, 2.0, 4.0, 6.0 }, r,
 				EPS);
 	}
@@ -351,9 +351,9 @@ public class RealArrayTest {
 		RealArray original = new RealArray(new double[] { 1.0, 2.0, 4.0, 6.0 });
 		RealArray copy = new RealArray(original);
 		copy.setElementAt(0, 99.0);
-		Assert.assertEquals("original unchanged", 1.0, original.get(0), EPS);
+		Assertions.assertEquals(1.0, original.get(0), EPS, "original unchanged");
 		original.setElementAt(1, 88.0);
-		Assert.assertEquals("copy unchanged", 2.0, copy.get(1), EPS);
+		Assertions.assertEquals(2.0, copy.get(1), EPS, "copy unchanged");
 	}
 
 	/**
@@ -363,7 +363,7 @@ public class RealArrayTest {
 	@Test
 	public void testRealArrayIntStringDouble() {
 		RealArray r = new RealArray(3, "TRIANGLE", 2.0);
-		Assert.assertEquals("r", 5, r.size());
+		Assertions.assertEquals(5, r.size(), "r");
 		RealArrayTest.assertEquals("r", new double[] { 2. / 3., 4. / 3., 2.,
 				4. / 3., 2. / 3. }, r, EPS);
 	}
@@ -413,10 +413,10 @@ public class RealArrayTest {
 	@Test
 	public void testGetSymmetricalArray() {
 		RealArray realArray = RealArray.getSymmetricalArray(10., 11, 1.0);
-		Assert.assertEquals("range min", 9.0, realArray.getArray()[0], EPS);
-		Assert.assertEquals("range min+1", 9.2, realArray.getArray()[1], EPS);
-		Assert.assertEquals("range max", 11.0, realArray.getArray()[10], EPS);
-		Assert.assertEquals("range mid", 10.0, realArray.getArray()[5], EPS);
+		Assertions.assertEquals(9.0, realArray.getArray()[0], EPS, "range min");
+		Assertions.assertEquals(9.2, realArray.getArray()[1], EPS, "range min+1");
+		Assertions.assertEquals(11.0, realArray.getArray()[10], EPS, "range max");
+		Assertions.assertEquals(10.0, realArray.getArray()[5], EPS, "range mid");
 	}
 	
 	@Test
@@ -425,37 +425,37 @@ public class RealArrayTest {
 				1., 2., 3., 4., 4., 5.
 		});
 		Monotonicity m = realArray.getMonotonicity();
-		Assert.assertEquals("monotonicity", Monotonicity.INCREASING, m);
+		Assertions.assertEquals(Monotonicity.INCREASING, m, "monotonicity");
 		
 		realArray = new RealArray(new double[]{
 				1., 2.,
 		});
 		m = realArray.getMonotonicity();
-		Assert.assertEquals("monotonicity", Monotonicity.INCREASING, m);
+		Assertions.assertEquals(Monotonicity.INCREASING, m, "monotonicity");
 		
 		realArray = new RealArray(new double[]{
 				1., 1.,
 		});
 		m = realArray.getMonotonicity();
-		Assert.assertNull("monotonicity", m);
+		Assertions.assertNull(m, "monotonicity");
 		
 		realArray = new RealArray(new double[]{
 				1.,
 		});
 		m = realArray.getMonotonicity();
-		Assert.assertNull("monotonicity", m);
+		Assertions.assertNull(m, "monotonicity");
 		
 		realArray = new RealArray(new double[]{
 				5., 4., 3., 2., 2., 1.
 		});
 		m = realArray.getMonotonicity();
-		Assert.assertEquals("monotonicity", Monotonicity.DECREASING, m);
+		Assertions.assertEquals(Monotonicity.DECREASING, m, "monotonicity");
 		
 		realArray = new RealArray(new double[]{
 				5., 4., 1., 2., 2., 1.
 		});
 		m = realArray.getMonotonicity();
-		Assert.assertNull("monotonicity", m);
+		Assertions.assertNull(m, "monotonicity");
 	}
 
 	/**
@@ -470,19 +470,19 @@ public class RealArrayTest {
 		RealArray realArray = RealArray.getSymmetricalArray(mean, nsteps,
 				halfrange);
 		RealArray normalDist = realArray.getNormalDistribution(sigma);
-		Assert.assertEquals("range min", 1.486e-06, normalDist.getArray()[0],
-				1E-06);
-		Assert.assertEquals("range mid", 0.398942, normalDist.getArray()[50],
-				1E-06);
-		Assert.assertEquals("range max", 1.486e-06, normalDist.getArray()[100],
-				1E-06);
+		Assertions.assertEquals(1.486e-06, normalDist.getArray()[0], 1E-06,
+				"range min");
+		Assertions.assertEquals(0.398942, normalDist.getArray()[50], 1E-06,
+				"range mid");
+		Assertions.assertEquals(1.486e-06, normalDist.getArray()[100], 1E-06,
+				"range max");
 		RealArray cumulativeSum = normalDist.cumulativeSum();
-		Assert.assertEquals("range min", 1.5e-06, cumulativeSum.getArray()[0],
-				1E-06);
-		Assert.assertEquals("range mid", 5.199469,
-				cumulativeSum.getArray()[50], 1E-06);
-		Assert.assertEquals("range max", 9.999996,
-				cumulativeSum.getArray()[100], 1E-06);
+		Assertions.assertEquals(1.5e-06, cumulativeSum.getArray()[0], 1E-06,
+				"range min");
+		Assertions.assertEquals(5.199469, cumulativeSum.getArray()[50],
+				1E-06, "range mid");
+		Assertions.assertEquals(9.999996, cumulativeSum.getArray()[100],
+				1E-06, "range max");
 
 		for (int i = 0; i < 100; i++) {
 			/* double d = mean - halfrange + halfrange */Math.random();
@@ -501,22 +501,22 @@ public class RealArrayTest {
 		double d = -1.;
 		double probe = 22.;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 11. / 3., d, EPS);
+		Assertions.assertEquals(11. / 3., d, EPS, "search ");
 		probe = 2.;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 0.5, d, EPS);
+		Assertions.assertEquals(0.5, d, EPS, "search ");
 		probe = 1.;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 0.25, d, EPS);
+		Assertions.assertEquals(0.25, d, EPS, "search ");
 		probe = 4.5;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 1.5, d, EPS);
+		Assertions.assertEquals(1.5, d, EPS, "search ");
 		probe = 50;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 10., d, EPS);
+		Assertions.assertEquals(10., d, EPS, "search ");
 		probe = 0;
 		d = x.lineSearch(probe, cumulative);
-		Assert.assertEquals("search ", 0., d, EPS);
+		Assertions.assertEquals(0., d, EPS, "search ");
 	}
 
 	/**
@@ -543,12 +543,12 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testElementAt() {
-		Assert.assertEquals("element at", 4.0, a1.elementAt(2),EPS);
+		Assertions.assertEquals(4.0, a1.elementAt(2), EPS,"element at");
 		try {
-			Assert.assertEquals("element at", 4.0, a1.elementAt(5),EPS);
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.assertEquals(4.0, a1.elementAt(5), EPS,"element at");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			MatcherAssert.assertThat("ArrayIndexOutOfBoundsException", e.getMessage(),
+			assertThat("ArrayIndexOutOfBoundsException", e.getMessage(),
 				CoreMatchers.anyOf(	CoreMatchers.equalTo("5"),
 					CoreMatchers.equalTo("Index 5 out of bounds for length 4")));
 		}
@@ -559,8 +559,8 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testSize() {
-		Assert.assertEquals("size", 0, a0.size());
-		Assert.assertEquals("size", 4, a1.size());
+		Assertions.assertEquals(0, a0.size(), "size");
+		Assertions.assertEquals(4, a1.size(), "size");
 	}
 
 	/**
@@ -599,11 +599,11 @@ public class RealArrayTest {
 	@Test
 	public void testIsEqualTo() {
 		RealArray a = new RealArray("1 2 4 6");
-		Assert.assertTrue("isEqualTo", a1.isEqualTo(a));
+		Assertions.assertTrue(a1.isEqualTo(a), "isEqualTo");
 		a = new RealArray("1 2 4 6.1");
-		Assert.assertFalse("isEqualTo", a1.isEqualTo(a));
+		Assertions.assertFalse(a1.isEqualTo(a), "isEqualTo");
 		a = new RealArray("1 2 4");
-		Assert.assertFalse("isEqualTo", a1.isEqualTo(a));
+		Assertions.assertFalse(a1.isEqualTo(a), "isEqualTo");
 	}
 
 	/**
@@ -612,13 +612,13 @@ public class RealArrayTest {
 	@Test
 	public void testEqualsRealArrayDouble() {
 		RealArray a = new RealArray("1 2 4 6");
-		Assert.assertTrue("isEqualTo", a1.equals(a, EPS));
+		Assertions.assertTrue(a1.equals(a, EPS), "isEqualTo");
 		a = new RealArray("1 2 4 6.1");
-		Assert.assertFalse("isEqualTo", a1.equals(a, EPS));
+		Assertions.assertFalse(a1.equals(a, EPS), "isEqualTo");
 		a = new RealArray("1.00002 1.99999 4.0000007 6.0001");
-		Assert.assertTrue("isEqualTo", a1.equals(a, .001));
+		Assertions.assertTrue(a1.equals(a, .001), "isEqualTo");
 		a = new RealArray("1 2 4");
-		Assert.assertFalse("isEqualTo", a1.equals(a, EPS));
+		Assertions.assertFalse(a1.equals(a, EPS), "isEqualTo");
 	}
 
 	/**
@@ -724,9 +724,9 @@ public class RealArrayTest {
 				a, EPS);
 		try {
 			a = a1.getSubArray(0, 5);
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			MatcherAssert.assertThat("subArray ArrayIndexOutOfBoundsException", S_EMPTY + e,
+			assertThat("subArray ArrayIndexOutOfBoundsException", S_EMPTY + e,
 					CoreMatchers.startsWith("java.lang.ArrayIndexOutOfBoundsException"));
 		}
 	}
@@ -741,11 +741,11 @@ public class RealArrayTest {
 				6. }, a1, EPS);
 		try {
 			a1.setElements(1, new double[] { 10., 20., 30., 40. });
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			Assert.assertEquals("subArray ArrayIndexOutOfBoundsException",
-					"java.lang.ArrayIndexOutOfBoundsException: was 1 in 0-4",
-					"" + e);
+			Assertions.assertEquals("java.lang.ArrayIndexOutOfBoundsException: was 1 in 0-4",
+					"" + e,
+					"subArray ArrayIndexOutOfBoundsException");
 		}
 	}
 
@@ -754,9 +754,9 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testIsClear() {
-		Assert.assertFalse("isClear", a1.isClear());
+		Assertions.assertFalse(a1.isClear(), "isClear");
 		a1.clearArray();
-		Assert.assertTrue("isClear", a1.isClear());
+		Assertions.assertTrue(a1.isClear(), "isClear");
 	}
 
 	/**
@@ -774,7 +774,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testSumAllElements() {
-		Assert.assertEquals("sum", 13., a1.sumAllElements(), EPS);
+		Assertions.assertEquals(13., a1.sumAllElements(), EPS, "sum");
 	}
 
 	/**
@@ -783,8 +783,8 @@ public class RealArrayTest {
 	@Test
 	public void testAbsSumAllElements() {
 		RealArray a = new RealArray("-1 3 -11 14");
-		Assert.assertEquals("sum", 5., a.sumAllElements(), EPS);
-		Assert.assertEquals("absSum", 29., a.absSumAllElements(), EPS);
+		Assertions.assertEquals(5., a.sumAllElements(), EPS, "sum");
+		Assertions.assertEquals(29., a.absSumAllElements(), EPS, "absSum");
 	}
 
 	/**
@@ -792,7 +792,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testInnerProduct() {
-		Assert.assertEquals("inner", 57., a1.innerProduct(), EPS);
+		Assertions.assertEquals(57., a1.innerProduct(), EPS, "inner");
 	}
 
 	/**
@@ -802,14 +802,14 @@ public class RealArrayTest {
 	public void testDotProduct() {
 		RealArray a = new RealArray("1 2 3 4");
 		double d = a1.dotProduct(a);
-		Assert.assertEquals("dot", 41., d, EPS);
+		Assertions.assertEquals(41., d, EPS, "dot");
 		a = new RealArray("1 2 3");
 		try {
 			a1.dotProduct(a);
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("dot",
-					"org.xmlcml.euclid.EuclidRuntimeException", "" + e);
+			Assertions.assertEquals("org.xmlcml.euclid.EuclidRuntimeException",
+					"" + e, "dot");
 		}
 	}
 
@@ -820,7 +820,7 @@ public class RealArrayTest {
 	public void testEuclideanLength() {
 		double d = 0.0;
 		d = a1.euclideanLength();
-		Assert.assertEquals("dot", Math.sqrt(57.), d, EPS);
+		Assertions.assertEquals(Math.sqrt(57.), d, EPS, "dot");
 	}
 
 	/**
@@ -829,7 +829,7 @@ public class RealArrayTest {
 	@Test
 	public void testRms() {
 		double d = a1.rms();
-		Assert.assertEquals("rms", 3.7749172176, d, 1.0E-06);
+		Assertions.assertEquals(3.7749172176, d, 1.0E-06, "rms");
 	}
 
 	/**
@@ -889,7 +889,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testIndexOfLargestElement() {
-		Assert.assertEquals("largest", 3, a1.indexOfLargestElement());
+		Assertions.assertEquals(3, a1.indexOfLargestElement(), "largest");
 	}
 
 	/**
@@ -897,7 +897,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testIndexOfSmallestElement() {
-		Assert.assertEquals("smallest", 0, a1.indexOfSmallestElement());
+		Assertions.assertEquals(0, a1.indexOfSmallestElement(), "smallest");
 	}
 
 	/**
@@ -905,7 +905,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testLargestElement() {
-		Assert.assertEquals("largest", 6., a1.largestElement(),EPS);
+		Assertions.assertEquals(6., a1.largestElement(), EPS,"largest");
 	}
 
 	/**
@@ -913,7 +913,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testGetMax() {
-		Assert.assertEquals("max", 6., a1.getMax(), EPS);
+		Assertions.assertEquals(6., a1.getMax(), EPS, "max");
 	}
 
 	/**
@@ -921,7 +921,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testSmallestElement() {
-		Assert.assertEquals("smallest", 1., a1.smallestElement(),EPS);
+		Assertions.assertEquals(1., a1.smallestElement(), EPS,"smallest");
 	}
 
 	/**
@@ -929,7 +929,7 @@ public class RealArrayTest {
 	 */
 	@Test
 	public void testGetMin() {
-		Assert.assertEquals("max", 1., a1.getMin(), EPS);
+		Assertions.assertEquals(1., a1.getMin(), EPS, "max");
 	}
 
 	/**
@@ -938,8 +938,8 @@ public class RealArrayTest {
 	@Test
 	public void testGetRange() {
 		RealRange range = a1.getRange();
-		Assert.assertEquals("range", 1., range.getMin(), EPS);
-		Assert.assertEquals("range", 6., range.getMax(), EPS);
+		Assertions.assertEquals(1., range.getMin(), EPS, "range");
+		Assertions.assertEquals(6., range.getMax(), EPS, "range");
 	}
 
 	/**
@@ -1110,9 +1110,9 @@ public class RealArrayTest {
 	public void testCreateReorderedArray() {
 		RealArray ra = new RealArray(new double[]{3.0, 1.0, 5.0, 4.0, 7.0, 0.0});
 		IntSet intSet = ra.indexSortAscending();
-		Assert.assertEquals("sort", "(5,1,0,3,2,4)", intSet.toString());
+		Assertions.assertEquals("(5,1,0,3,2,4)", intSet.toString(), "sort");
 		RealArray ra0 = ra.createReorderedArray(intSet);		
-		Assert.assertEquals("sort", "(0.0,1.0,3.0,4.0,5.0,7.0)", ra0.toString());
+		Assertions.assertEquals("(0.0,1.0,3.0,4.0,5.0,7.0)", ra0.toString(), "sort");
 	}
 
 	/**
@@ -1165,7 +1165,7 @@ public class RealArrayTest {
 	public void testCreateScaledArray00() {
 		RealArray ra = new RealArray(new double[]{1., 1., 1.});
 		RealArray ra1 = ra.createScaledArrayToRange(3., 4.);
-		Assert.assertNull(ra1);
+		Assertions.assertNull(ra1);
 	}
 
 	@Test
@@ -1196,16 +1196,16 @@ public class RealArrayTest {
 	public void testIterator() {
 		RealArray realArray = new RealArray(new double[]{0,1,2});
 		Iterator<Double> realIterator = realArray.iterator();
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertTrue("start", realIterator.hasNext());
-		Assert.assertEquals("start", 0, (double) realIterator.next(), 0.001);
-		Assert.assertEquals("start", 1, (double) realIterator.next(), 0.001);
-		Assert.assertTrue("after 1", realIterator.hasNext());
-		Assert.assertEquals("after 1", 2, (double) realIterator.next(), 0.001);
-		Assert.assertFalse("end", realIterator.hasNext());
-		Assert.assertNull("after 2", realIterator.next());
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertTrue(realIterator.hasNext(), "start");
+		Assertions.assertEquals(0, (double) realIterator.next(), 0.001, "start");
+		Assertions.assertEquals(1, (double) realIterator.next(), 0.001, "start");
+		Assertions.assertTrue(realIterator.hasNext(), "after 1");
+		Assertions.assertEquals(2, (double) realIterator.next(), 0.001, "after 1");
+		Assertions.assertFalse(realIterator.hasNext(), "end");
+		Assertions.assertNull(realIterator.next(), "after 2");
 	}
 	
 
@@ -1214,21 +1214,21 @@ public class RealArrayTest {
 		RealArray realArray = new RealArray(new double[]{0,1,2});
 		Iterator<Double> realIterator00 = realArray.iterator();
 		Iterator<Double> realIterator01 = realArray.iterator();
-		Assert.assertTrue("start", realIterator00.hasNext());
-		Assert.assertEquals("start", 0., (double) realIterator00.next(), 0.001);
-		Assert.assertEquals("start", 1., (double) realIterator00.next(), 0.001);
-		Assert.assertEquals("start", 0., (double) realIterator01.next(), 0.001);
-		Assert.assertEquals("end0", 2., (double) realIterator00.next(), 0.001);
-		Assert.assertFalse("end0", realIterator00.hasNext());
-		Assert.assertTrue("middle1", realIterator01.hasNext());
-		Assert.assertNull("endo", realIterator00.next());
-		Assert.assertEquals("start", 1., (double) realIterator01.next(), 0.001);
+		Assertions.assertTrue(realIterator00.hasNext(), "start");
+		Assertions.assertEquals(0., (double) realIterator00.next(), 0.001, "start");
+		Assertions.assertEquals(1., (double) realIterator00.next(), 0.001, "start");
+		Assertions.assertEquals(0., (double) realIterator01.next(), 0.001, "start");
+		Assertions.assertEquals(2., (double) realIterator00.next(), 0.001, "end0");
+		Assertions.assertFalse(realIterator00.hasNext(), "end0");
+		Assertions.assertTrue(realIterator01.hasNext(), "middle1");
+		Assertions.assertNull(realIterator00.next(), "endo");
+		Assertions.assertEquals(1., (double) realIterator01.next(), 0.001, "start");
 	}
 
 	@Test
 	public void testSumProductOfAllElements() {
 		RealArray ra = new RealArray(new double[]{1., 3., 4.});
 		RealArray rb = new RealArray(new double[]{2., 5., 3.});
-		Assert.assertEquals("sum", 29., ra.sumProductOfAllElements(rb), 0.001);
+		Assertions.assertEquals(29., ra.sumProductOfAllElements(rb), 0.001, "sum");
 	}
 }

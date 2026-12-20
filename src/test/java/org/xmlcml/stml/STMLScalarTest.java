@@ -14,15 +14,15 @@
  */
 package org.xmlcml.stml;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class STMLScalarTest {
 
 	@Test
 	public void testDefaultConstructor() {
 		STMLScalar scalar = new STMLScalar();
-		Assert.assertNotNull(scalar);
+		Assertions.assertNotNull(scalar);
 	}
 
 }

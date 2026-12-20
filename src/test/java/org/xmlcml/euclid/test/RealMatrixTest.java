@@ -21,9 +21,9 @@ import java.io.IOException;
 
 import java.io.StringWriter;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
@@ -57,7 +57,7 @@ public class RealMatrixTest{
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		m0 = new RealMatrix();
 		m1 = new RealMatrix(3, 4);
@@ -77,21 +77,21 @@ public class RealMatrixTest{
 	 */
 	public static void assertEquals(String msg, RealMatrix test,
 			RealMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + EC.S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + EC.S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + EC.S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + EC.S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + EC.S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + EC.S_RBRAK, test
-				.getCols(), expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getMatrixAsArray(), expected
 				.getMatrixAsArray(), epsilon);
 	}
@@ -109,13 +109,13 @@ public class RealMatrixTest{
 	 */
 	public static void assertEquals(String msg, int rows, int cols,
 			double[] test, RealMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + EC.S_RBRAK, rows,
-				expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + EC.S_RBRAK, cols,
-				expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(cols, expected.getCols(),
+				"columns should be equal (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -125,7 +125,7 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testRealMatrix() {
-		Assert.assertEquals("empty", "()", m0.toString());
+		Assertions.assertEquals("()", m0.toString(), "empty");
 	}
 
 	/**
@@ -133,10 +133,10 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testRealMatrixIntInt() {
-		Assert.assertEquals("int int", "{3,4}" + "\n(0.0,0.0,0.0,0.0)"
-				+ "\n(0.0,0.0,0.0,0.0)" + "\n(0.0,0.0,0.0,0.0)", m1.toString());
-		Assert.assertEquals("int int rows", 3, m1.getRows());
-		Assert.assertEquals("int int cols", 4, m1.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(0.0,0.0,0.0,0.0)"
+				+ "\n(0.0,0.0,0.0,0.0)" + "\n(0.0,0.0,0.0,0.0)", m1.toString(), "int int");
+		Assertions.assertEquals(3, m1.getRows(), "int int rows");
+		Assertions.assertEquals(4, m1.getCols(), "int int cols");
 	}
 
 	/**
@@ -145,11 +145,11 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testRealMatrixIntIntDoubleArray() {
-		Assert.assertEquals("int int double[]", "{3,4}"
+		Assertions.assertEquals("{3,4}"
 				+ "\n(11.0,12.0,13.0,14.0)" + "\n(21.0,22.0,23.0,24.0)"
-				+ "\n(31.0,32.0,33.0,34.0)", m2.toString());
-		Assert.assertEquals("int int double[] rows", 3, m2.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m2.getCols());
+				+ "\n(31.0,32.0,33.0,34.0)", m2.toString(), "int int double[]");
+		Assertions.assertEquals(3, m2.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m2.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -159,11 +159,11 @@ public class RealMatrixTest{
 	@Test
 	public void testRealMatrixIntIntDouble() {
 		RealMatrix m = new RealMatrix(3, 4, 10.);
-		Assert.assertEquals("int int double[]", "{3,4}"
+		Assertions.assertEquals("{3,4}"
 				+ "\n(10.0,10.0,10.0,10.0)" + "\n(10.0,10.0,10.0,10.0)"
-				+ "\n(10.0,10.0,10.0,10.0)", m.toString());
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+				+ "\n(10.0,10.0,10.0,10.0)", m.toString(), "int int double[]");
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -173,10 +173,10 @@ public class RealMatrixTest{
 	@Test
 	public void testRealMatrixRealMatrixIntIntIntInt() {
 		RealMatrix m = new RealMatrix(m2, 1, 2, 1, 3);
-		Assert.assertEquals("int int double[]", "{2,3}" + "\n(22.0,23.0,24.0)"
-				+ "\n(32.0,33.0,34.0)", m.toString());
-		Assert.assertEquals("int int double[] rows", 2, m.getRows());
-		Assert.assertEquals("int int double[] cols", 3, m.getCols());
+		Assertions.assertEquals("{2,3}" + "\n(22.0,23.0,24.0)"
+				+ "\n(32.0,33.0,34.0)", m.toString(), "int int double[]");
+		Assertions.assertEquals(2, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(3, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -185,11 +185,11 @@ public class RealMatrixTest{
 	@Test
 	public void testRealMatrixRealMatrix() {
 		RealMatrix m = new RealMatrix(m2);
-		Assert.assertEquals("int int double[]", "{3,4}"
+		Assertions.assertEquals("{3,4}"
 				+ "\n(11.0,12.0,13.0,14.0)" + "\n(21.0,22.0,23.0,24.0)"
-				+ "\n(31.0,32.0,33.0,34.0)", m.toString());
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+				+ "\n(31.0,32.0,33.0,34.0)", m.toString(), "int int double[]");
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -200,11 +200,11 @@ public class RealMatrixTest{
 		IntMatrix i2 = new IntMatrix(3, 4, new int[] { 11, 12, 13, 14, 21, 22,
 				23, 24, 31, 32, 33, 34, });
 		RealMatrix m = new RealMatrix(i2);
-		Assert.assertEquals("int int double[]", "{3,4}"
+		Assertions.assertEquals("{3,4}"
 				+ "\n(11.0,12.0,13.0,14.0)" + "\n(21.0,22.0,23.0,24.0)"
-				+ "\n(31.0,32.0,33.0,34.0)", m.toString());
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+				+ "\n(31.0,32.0,33.0,34.0)", m.toString(), "int int double[]");
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -215,10 +215,10 @@ public class RealMatrixTest{
 		RealMatrix mm2 = new RealMatrix(3, 4, new double[] { 11.1, 12.1, 13.1,
 				14.1, 21.1, 22.1, 23.1, 24.1, 31.1, 32.1, 33.1, 34.1, });
 		IntMatrix m = mm2.getIntMatrix();
-		Assert.assertEquals("int int double[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString());
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString(), "int int double[]");
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -231,10 +231,10 @@ public class RealMatrixTest{
 				new double[] { 21.1, 22.1, 23.1, 24.1 },
 				new double[] { 31.1, 32.1, 33.1, 34.1 } });
 		IntMatrix m = mm2.getIntMatrix();
-		Assert.assertEquals("int int double[]", "{3,4}" + "\n(11,12,13,14)"
-				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString());
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+		Assertions.assertEquals("{3,4}" + "\n(11,12,13,14)"
+				+ "\n(21,22,23,24)" + "\n(31,32,33,34)", m.toString(), "int int double[]");
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -260,8 +260,8 @@ public class RealMatrixTest{
 				new double[] { 11.1, 12.1, 13.1, 14.1 },
 				new double[] { 21.1, 22.1, 23.1, 24.1 },
 				new double[] { 31.1, 32.1, 33.1, 34.1 } });
-		Assert.assertEquals("int int double[] rows", 3, m.getRows());
-		Assert.assertEquals("int int double[] cols", 4, m.getCols());
+		Assertions.assertEquals(3, m.getRows(), "int int double[] rows");
+		Assertions.assertEquals(4, m.getCols(), "int int double[] cols");
 	}
 
 	/**
@@ -270,8 +270,8 @@ public class RealMatrixTest{
 	@Test
 	public void testGetMatrix() {
 		double[][] matrix = m1.getMatrix();
-		Assert.assertEquals("getMatrix", 3, matrix.length);
-		Assert.assertEquals("getMatrix", 4, matrix[0].length);
+		Assertions.assertEquals(3, matrix.length, "getMatrix");
+		Assertions.assertEquals(4, matrix[0].length, "getMatrix");
 	}
 
 	/**
@@ -290,7 +290,7 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqualTo", m2.isEqualTo(m2));
+		Assertions.assertTrue(m2.isEqualTo(m2), "isEqualTo");
 	}
 
 	/**
@@ -363,10 +363,10 @@ public class RealMatrixTest{
 				new double[] { 10, 20, 30 }, new double[] { 40, 50, 60 }, });
 		try {
 			m2.multiplyEquals(m);
-			Assert.fail("non-conformable matrices");
+			Assertions.fail("non-conformable matrices");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("multiplyEquals", "unequal matrices (4, 2)", e
-					.getMessage());
+			Assertions.assertEquals("unequal matrices (4, 2)", e
+					.getMessage(), "multiplyEquals");
 		}
 		m.multiplyEquals(m2);
 		RealMatrixTest.assertEquals("matrix as array", 2, 4,
@@ -403,12 +403,12 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testElementAtIntInt() {
-		Assert.assertEquals("elementAt ", 32.0, m2.elementAt(2, 1), EC.EPS);
+		Assertions.assertEquals(32.0, m2.elementAt(2, 1), EC.EPS, "elementAt ");
 		try {
 			m2.elementAt(5, 5);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "Bad value of row: 5/3", e
-					.getMessage());
+			Assertions.assertEquals("Bad value of row: 5/3", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -417,13 +417,13 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testElementAtInt2() {
-		Assert.assertEquals("elementAt ", 32.0, m2.elementAt(new Int2(2, 1)),
-				EC.EPS);
+		Assertions.assertEquals(32.0, m2.elementAt(new Int2(2, 1)), EC.EPS,
+				"elementAt ");
 		try {
 			m2.elementAt(new Int2(5, 5));
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("elementAt", "Bad value of row: 5/3", e
-					.getMessage());
+			Assertions.assertEquals("Bad value of row: 5/3", e
+					.getMessage(), "elementAt");
 		}
 	}
 
@@ -445,7 +445,7 @@ public class RealMatrixTest{
 	@Test
 	public void testLargestElement() {
 		double d = m2.largestElement();
-		Assert.assertEquals("largestElement", 34., d, EC.EPS);
+		Assertions.assertEquals(34., d, EC.EPS, "largestElement");
 	}
 
 	/**
@@ -454,8 +454,8 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfLargestElement() {
 		Int2 ii = m2.indexOfLargestElement();
-		Assert.assertEquals("indexOfLargestElement", 2, ii.getX());
-		Assert.assertEquals("indexOfLargestElement", 3, ii.getY());
+		Assertions.assertEquals(2, ii.getX(), "indexOfLargestElement");
+		Assertions.assertEquals(3, ii.getY(), "indexOfLargestElement");
 	}
 
 	/**
@@ -465,7 +465,7 @@ public class RealMatrixTest{
 	@Test
 	public void testLargestElementInColumn() {
 		double d = m2.largestElementInColumn(1);
-		Assert.assertEquals("largestElement", 32., d, EC.EPS);
+		Assertions.assertEquals(32., d, EC.EPS, "largestElement");
 	}
 
 	/**
@@ -475,7 +475,7 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfLargestElementInColumn() {
 		int i = m2.indexOfLargestElementInColumn(1);
-		Assert.assertEquals("largestElement", 2, i);
+		Assertions.assertEquals(2, i, "largestElement");
 	}
 
 	/**
@@ -484,7 +484,7 @@ public class RealMatrixTest{
 	@Test
 	public void testLargestElementInRow() {
 		double d = m2.largestElementInRow(1);
-		Assert.assertEquals("largestElement", 24., d, EC.EPS);
+		Assertions.assertEquals(24., d, EC.EPS, "largestElement");
 	}
 
 	/**
@@ -494,7 +494,7 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfLargestElementInRow() {
 		int i = m2.indexOfLargestElementInRow(1);
-		Assert.assertEquals("largestElement", 3, i);
+		Assertions.assertEquals(3, i, "largestElement");
 	}
 
 	/**
@@ -503,7 +503,7 @@ public class RealMatrixTest{
 	@Test
 	public void testSmallestElement() {
 		double d = m2.smallestElement();
-		Assert.assertEquals("smallestElement", 11., d, EC.EPS);
+		Assertions.assertEquals(11., d, EC.EPS, "smallestElement");
 	}
 
 	/**
@@ -512,8 +512,8 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfSmallestElement() {
 		Int2 ii = m2.indexOfSmallestElement();
-		Assert.assertEquals("indexOfSmallestElement", 0, ii.getX());
-		Assert.assertEquals("indexOfSmallestElement", 0, ii.getY());
+		Assertions.assertEquals(0, ii.getX(), "indexOfSmallestElement");
+		Assertions.assertEquals(0, ii.getY(), "indexOfSmallestElement");
 	}
 
 	/**
@@ -523,7 +523,7 @@ public class RealMatrixTest{
 	@Test
 	public void testSmallestElementInColumn() {
 		double d = m2.smallestElementInColumn(1);
-		Assert.assertEquals("smallestElement", 12., d, EC.EPS);
+		Assertions.assertEquals(12., d, EC.EPS, "smallestElement");
 	}
 
 	/**
@@ -533,7 +533,7 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfSmallestElementInColumn() {
 		int i = m2.indexOfSmallestElementInColumn(1);
-		Assert.assertEquals("largestElement", 0, i);
+		Assertions.assertEquals(0, i, "largestElement");
 	}
 
 	/**
@@ -542,7 +542,7 @@ public class RealMatrixTest{
 	@Test
 	public void testSmallestElementInRow() {
 		double d = m2.smallestElementInRow(1);
-		Assert.assertEquals("smallestElement", 21., d, EC.EPS);
+		Assertions.assertEquals(21., d, EC.EPS, "smallestElement");
 	}
 
 	/**
@@ -552,7 +552,7 @@ public class RealMatrixTest{
 	@Test
 	public void testIndexOfSmallestElementInRow() {
 		int i = m2.indexOfSmallestElementInRow(1);
-		Assert.assertEquals("largestElement", 0, i);
+		Assertions.assertEquals(0, i, "largestElement");
 	}
 
 	/**
@@ -560,13 +560,13 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testIsOrthogonal() {
-		Assert.assertFalse("orthogonal", m2.isOrthogonal());
+		Assertions.assertFalse(m2.isOrthogonal(), "orthogonal");
 		RealMatrix m = new RealMatrix(2, 2, new double[] { 1., 0., 0., 1. });
-		Assert.assertTrue("orthogonal", m.isOrthogonal());
+		Assertions.assertTrue(m.isOrthogonal(), "orthogonal");
 		m = new RealMatrix(2, 2, new double[] { Math.cos(Math.PI / 3.),
 				Math.sin(Math.PI / 3.), -Math.sin(Math.PI / 3.),
 				Math.cos(Math.PI / 3.) });
-		Assert.assertTrue("orthogonal", m.isOrthogonal());
+		Assertions.assertTrue(m.isOrthogonal(), "orthogonal");
 	}
 
 	/**
@@ -575,7 +575,7 @@ public class RealMatrixTest{
 	@Test
 	public void testEuclideanRowLength() {
 		double d = m2.euclideanRowLength(1);
-		Assert.assertEquals("euclidean row length", 45.05552130427524, d, EC.EPS);
+		Assertions.assertEquals(45.05552130427524, d, EC.EPS, "euclidean row length");
 	}
 
 	/**
@@ -595,7 +595,7 @@ public class RealMatrixTest{
 	@Test
 	public void testEuclideanColumnLength() {
 		double d = m2.euclideanColumnLength(1);
-		Assert.assertEquals("euclidean row length", 40.64480286580315, d, EC.EPS);
+		Assertions.assertEquals(40.64480286580315, d, EC.EPS, "euclidean row length");
 	}
 
 	/**
@@ -694,9 +694,9 @@ public class RealMatrixTest{
 	 */
 	@Test
 	public void testIsSquare() {
-		Assert.assertFalse("isSquare", m2.isSquare());
-		Assert.assertTrue("isSquare", new RealMatrix(2, 2, new double[] { 11.,
-				12., 21., 22. }).isSquare());
+		Assertions.assertFalse(m2.isSquare(), "isSquare");
+		Assertions.assertTrue(new RealMatrix(2, 2, new double[] { 11.,
+				12., 21., 22. }).isSquare(), "isSquare");
 	}
 
 	/**
@@ -777,21 +777,21 @@ public class RealMatrixTest{
 		m2.replaceColumnData(1, m);
 		RealMatrix expect = new RealMatrix(3, 4, new double[] { 11.0, 72.0,
 				73.0, 14.0, 21.0, 82.0, 83.0, 24.0, 31.0, 92.0, 93.0, 34.0, });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -806,21 +806,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(3, 7, new double[] { 11.0, 0.0, 0.0,
 				0.0, 12.0, 13.0, 14.0, 21.0, 0.0, 0.0, 0.0, 22.0, 23.0, 24.0,
 				31.0, 0.0, 0.0, 0.0, 32.0, 33.0, 34.0, });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -836,21 +836,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(3, 5, new double[] { 11.0, 12.0,
 				91.0, 13.0, 14.0, 21.0, 22.0, 92.0, 23.0, 24.0, 31.0, 32.0,
 				93.0, 33.0, 34.0, });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -868,21 +868,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(3, 6, new double[] { 11.0, 12.0,
 				72.0, 73.0, 13.0, 14.0, 21.0, 22.0, 82.0, 83.0, 23.0, 24.0,
 				31.0, 32.0, 92.0, 93.0, 33.0, 34.0, });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -937,21 +937,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(3, 4, new double[] { 11.0, 12.0,
 				13.0, 14.0, 71.0, 72.0, 73.0, 74.0, 81.0, 82.0, 83.0, 84.0, });
 		// rows 2 and 3 are not filled
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -968,21 +968,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(5, 4, new double[] { 11.0, 12.0,
 				13.0, 14.0, 21.0, 22.0, 23.0, 24.0, 71.0, 72.0, 73.0, 74.0,
 				81.0, 82.0, 83.0, 84.0, 31.0, 32.0, 33.0, 34.0, });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -1025,21 +1025,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(3, 6, new double[] { 11.0, 12.0,
 				13.0, 14.0, 17.0, 18.0, 21.0, 22.0, 23.0, 24.0, 27.0, 28.0,
 				31.0, 32.0, 33.0, 34.0, 37.0, 38.0 });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -1070,21 +1070,21 @@ public class RealMatrixTest{
 		RealMatrix expect = new RealMatrix(5, 4, new double[] { 11.0, 12.0,
 				13.0, 14.0, 21.0, 22.0, 23.0, 24.0, 31.0, 32.0, 33.0, 34.0,
 				41.0, 42.0, 43.0, 44.0, 51.0, 52.0, 53.0, 54.0 });
-		Assert.assertNotNull("test should not be null (" + "matrix as array" + EC.S_RBRAK, m2);
-		Assert.assertNotNull("expected should not be null (" + "matrix as array" + EC.S_RBRAK,
-				expect);
-		Assert.assertNotNull("expected should have columns (" + "matrix as array" + EC.S_RBRAK,
-				expect.getCols());
-		Assert.assertNotNull("expected should have rows (" + "matrix as array" + EC.S_RBRAK,
-				expect.getRows());
-		Assert.assertNotNull("test should have columns (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getRows(), expect.getRows());
-		Assert.assertEquals("columns should be equal (" + "matrix as array" + EC.S_RBRAK, m2
-				.getCols(), expect.getCols());
+		Assertions.assertNotNull(m2, "test should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect,
+				"expected should not be null (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getCols(),
+				"expected should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(expect.getRows(),
+				"expected should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getCols(), "test should have columns (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertNotNull(m2
+				.getRows(), "test should have rows (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getRows(), expect.getRows(), "rows should be equal (" + "matrix as array" + EC.S_RBRAK);
+		Assertions.assertEquals(m2
+				.getCols(), expect.getCols(), "columns should be equal (" + "matrix as array" + EC.S_RBRAK);
 		DoubleTestBase.assertEquals("matrix as array", m2.getMatrixAsArray(), expect
 				.getMatrixAsArray(), EC.EPS);
 	}
@@ -1173,7 +1173,7 @@ public class RealMatrixTest{
 		String s = Int.testEquals((new int[] { 0, 0, 0, 1, 1, 1, 1, 1,
 						1, 0, 0, 0 }), im.getMatrixAsArray());
 		if (s != null) {
-			Assert.fail("sub matrix" + "; " + s);
+			Assertions.fail("sub matrix" + "; " + s);
 		}
 	}
 
@@ -1189,11 +1189,11 @@ public class RealMatrixTest{
 		} catch (IOException e) {
 			throw new EuclidRuntimeException("should never throw " + e);
 		}
-		Assert
+		Assertions
 				.assertEquals(
-						"writeXML",
 						"<matrix rows='3' columns='4'>11.0 12.0 13.0 14.0 21.0 22.0 23.0 24.0 31.0 32.0 33.0 34.0</matrix>",
-						w.toString());
+						w.toString(),
+						"writeXML");
 	}
 
 	@Test

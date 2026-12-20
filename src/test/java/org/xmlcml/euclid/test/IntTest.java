@@ -16,8 +16,8 @@
 
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Int;
 
 /**
@@ -37,7 +37,7 @@ public class IntTest {
 		Int.zeroArray(5, ii);
 		String s = Int.testEquals((new int[] { 0, 0, 0, 0, 0 }), ii);
 		if (s != null) {
-			Assert.fail("int[] " + "; " + s);
+			Assertions.fail("int[] " + "; " + s);
 		}
 	}
 
@@ -50,7 +50,7 @@ public class IntTest {
 		Int.initArray(5, ii, 3);
 		String s = Int.testEquals((new int[] { 3, 3, 3, 3, 3 }), ii);
 		if (s != null) {
-			Assert.fail("int[] " + "; " + s);
+			Assertions.fail("int[] " + "; " + s);
 		}
 	}
 

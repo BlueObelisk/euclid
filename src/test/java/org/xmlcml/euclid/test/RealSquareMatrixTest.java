@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
@@ -48,7 +48,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 		m0 = new RealSquareMatrix();
@@ -69,21 +69,21 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 */
 	public static void assertEquals(String msg, RealSquareMatrix test,
 			RealSquareMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + EC.S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + EC.S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + EC.S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + EC.S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + EC.S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + EC.S_RBRAK, test
-				.getCols(), expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getMatrixAsArray(), expected
 				.getMatrixAsArray(), epsilon);
 	}
@@ -100,11 +100,11 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 */
 	public static void assertEquals(String msg, int rows, double[] test,
 			RealSquareMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + EC.S_RBRAK, rows,
-				expected.getRows());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -114,10 +114,10 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 */
 	@Test
 	public void testIsOrthogonal() {
-		Assert.assertFalse("isOrthogonal", m2.isOrthogonal());
+		Assertions.assertFalse(m2.isOrthogonal(), "isOrthogonal");
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 0, 1, 0,
 				-1, 0, 0, 0, 0, 1, });
-		Assert.assertTrue("isOrthogonal", m.isOrthogonal());
+		Assertions.assertTrue(m.isOrthogonal(), "isOrthogonal");
 	}
 
 	/**
@@ -125,8 +125,8 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 */
 	@Test
 	public void testRealSquareMatrix() {
-		Assert.assertEquals("real square matrix", 0, m0.getRows());
-		Assert.assertEquals("real square matrix", 0, m0.getCols());
+		Assertions.assertEquals(0, m0.getRows(), "real square matrix");
+		Assertions.assertEquals(0, m0.getCols(), "real square matrix");
 	}
 
 	/**
@@ -135,8 +135,8 @@ public class RealSquareMatrixTest extends MatrixTest {
 	 */
 	@Test
 	public void testRealSquareMatrixInt() {
-		Assert.assertEquals("real square matrix", 3, m1.getRows());
-		Assert.assertEquals("real square matrix", 3, m1.getCols());
+		Assertions.assertEquals(3, m1.getRows(), "real square matrix");
+		Assertions.assertEquals(3, m1.getCols(), "real square matrix");
 	}
 
 	/**
@@ -233,7 +233,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 	@Test
 	public void testIsEqualToRealSquareMatrix() {
 		RealSquareMatrix rsm = new RealSquareMatrix(m2);
-		Assert.assertTrue("isEqualTo", m2.isEqualTo(rsm));
+		Assertions.assertTrue(m2.isEqualTo(rsm), "isEqualTo");
 	}
 
 	/**
@@ -296,7 +296,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 1., 1.,
 				2., 3., 4., 3., 4., 7. });
 		double d = m.determinant();
-		Assert.assertEquals("determinant", 2., d, EPS);
+		Assertions.assertEquals(2., d, EPS, "determinant");
 	}
 
 	/**
@@ -307,7 +307,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 1., 1.,
 				2., 3., 4., 3., 4., 7. });
 		double d = m.trace();
-		Assert.assertEquals("trace", 11., d, EPS);
+		Assertions.assertEquals(11., d, EPS, "trace");
 	}
 
 	/**
@@ -317,10 +317,10 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsUnit() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 0., 0.,
 				0., 1., 0., 0., 0., 1. });
-		Assert.assertTrue("unit", m.isUnit());
+		Assertions.assertTrue(m.isUnit(), "unit");
 		m = new RealSquareMatrix(3, new double[] { 1., 1., 1., 2., 3., 4., 3.,
 				4., 7. });
-		Assert.assertFalse("unit", m.isUnit());
+		Assertions.assertFalse(m.isUnit(), "unit");
 	}
 
 	/**
@@ -330,10 +330,10 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsSymmetric() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 0., 3.,
 				0., 1., 0., 3., 0., 1. });
-		Assert.assertTrue("unit", m.isSymmetric());
+		Assertions.assertTrue(m.isSymmetric(), "unit");
 		m = new RealSquareMatrix(3, new double[] { 1., 1., 1., 2., 3., 4., 3.,
 				4., 7. });
-		Assert.assertFalse("unit", m.isSymmetric());
+		Assertions.assertFalse(m.isSymmetric(), "unit");
 	}
 
 	/**
@@ -343,9 +343,9 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testOrthonormalize() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 1., 1.,
 				2., 3., 4., 3., 4., 7. });
-		Assert.assertFalse("orthonormal", m.isOrthonormal());
+		Assertions.assertFalse(m.isOrthonormal(), "orthonormal");
 		m.orthonormalize();
-		Assert.assertTrue("orthonormal", m.isOrthonormal());
+		Assertions.assertTrue(m.isOrthonormal(), "orthonormal");
 		RealSquareMatrix mm = new RealSquareMatrix(3, new double[] {
 				0.5773502691896258, 0.5773502691896258, 0.5773502691896258,
 				-0.7071067811865477, 0.0, 0.7071067811865476,
@@ -360,13 +360,13 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsUpperTriangular() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 0., 2., 3.,
 				0., 0., 2., 0., 0., 0. });
-		Assert.assertTrue("upper triangular", m.isUpperTriangular());
+		Assertions.assertTrue(m.isUpperTriangular(), "upper triangular");
 		m = new RealSquareMatrix(3, new double[] { 1., 2., 3., 0., 1., 2., 0.,
 				0., 1. });
-		Assert.assertTrue("upper triangular", m.isUpperTriangular());
+		Assertions.assertTrue(m.isUpperTriangular(), "upper triangular");
 		m = new RealSquareMatrix(3, new double[] { 1., 1., 1., 2., 3., 4., 3.,
 				4., 7. });
-		Assert.assertFalse("upper triangular false", m.isUpperTriangular());
+		Assertions.assertFalse(m.isUpperTriangular(), "upper triangular false");
 	}
 
 	/**
@@ -376,13 +376,13 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsLowerTriangular() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 0., 0., 0.,
 				2., 0., 0., 3., 2., 0. });
-		Assert.assertTrue("lower triangular", m.isLowerTriangular());
+		Assertions.assertTrue(m.isLowerTriangular(), "lower triangular");
 		m = new RealSquareMatrix(3, new double[] { 1., 0., 0., 2., 1., 0., 3.,
 				2., 1. });
-		Assert.assertTrue("lower triangular", m.isLowerTriangular());
+		Assertions.assertTrue(m.isLowerTriangular(), "lower triangular");
 		m = new RealSquareMatrix(3, new double[] { 1., 1., 1., 2., 3., 4., 3.,
 				4., 7. });
-		Assert.assertFalse("lower triangular false", m.isLowerTriangular());
+		Assertions.assertFalse(m.isLowerTriangular(), "lower triangular false");
 	}
 
 	/**
@@ -392,10 +392,10 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsImproperRotation() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 0., 0.,
 				0., 1., 0., 0., 0., -1. });
-		Assert.assertTrue("isImproper", m.isImproperRotation());
+		Assertions.assertTrue(m.isImproperRotation(), "isImproper");
 		m = new RealSquareMatrix(3, new double[] { 1., 0., 0., 0., -1., 0., 0.,
 				0., -1. });
-		Assert.assertFalse("isImproper", m.isImproperRotation());
+		Assertions.assertFalse(m.isImproperRotation(), "isImproper");
 	}
 
 	/**
@@ -405,13 +405,13 @@ public class RealSquareMatrixTest extends MatrixTest {
 	public void testIsUnitary() {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 1., 0., 0.,
 				0., 1., 0., 0., 0., -1. });
-		Assert.assertTrue("isUnitary", m.isUnitary());
+		Assertions.assertTrue(m.isUnitary(), "isUnitary");
 		m = new RealSquareMatrix(3, new double[] { 1., 0., 0., 0., -1., 0., 0.,
 				0., -1. });
-		Assert.assertTrue("isUnitary", m.isUnitary());
+		Assertions.assertTrue(m.isUnitary(), "isUnitary");
 		m = new RealSquareMatrix(3, new double[] { 1., 0., 1., 0., -1., 0., 0.,
 				0., -1. });
-		Assert.assertFalse("isUnitary", m.isUnitary());
+		Assertions.assertFalse(m.isUnitary(), "isUnitary");
 	}
 
 	/**
@@ -473,7 +473,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 		RealSquareMatrix m = new RealSquareMatrix(3, new double[] { 6., 7., 8.,
 				7., 5., 4., 8., 4., 9. });
 		m.orthogonalise();
-		Assert.assertTrue("orthogonalise", m.isOrthogonal());
+		Assertions.assertTrue(m.isOrthogonal(), "orthogonalise");
 		RealSquareMatrix mm = new RealSquareMatrix(3, new double[] { 6.0, 7.0,
 				8.0, 7.7316819236624434, -0.35776420212319654,
 				-5.485717765889034, 3.8939506336049337, -10.383868356279821,
@@ -542,7 +542,7 @@ public class RealSquareMatrixTest extends MatrixTest {
 		RealSquareMatrix rsm = m.calculateInverse();
 		EuclidTestUtils.testEquals("inverse", expected.getMatrix(), rsm.getMatrix(), 0.0000001);
 		RealSquareMatrix one = m.multiply(rsm);
-		Assert.assertNotNull(one);
+		Assertions.assertNotNull(one);
 	}
 	
 	

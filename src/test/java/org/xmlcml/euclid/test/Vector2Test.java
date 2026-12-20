@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.Real2;
@@ -43,7 +43,7 @@ public class Vector2Test {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		v0 = new Vector2(new Real2(3., 4.));
 		v1 = new Vector2(1., 2.);
@@ -60,9 +60,9 @@ public class Vector2Test {
 	 */
 	public static void assertEquals(String msg, Vector2 test, Vector2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getXY(), expected.getXY(),
 				epsilon);
 	}
@@ -72,8 +72,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void testVector2Real2() {
-		Assert.assertEquals("vector2 real2", 3., v0.getX(),EPS);
-		Assert.assertEquals("vector2 real2", 4., v0.getY(),EPS);
+		Assertions.assertEquals(3., v0.getX(), EPS,"vector2 real2");
+		Assertions.assertEquals(4., v0.getY(), EPS,"vector2 real2");
 	}
 
 	/**
@@ -81,8 +81,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void testVector2DoubleDouble() {
-		Assert.assertEquals("vector2 real2", 1., v1.getX(),EPS);
-		Assert.assertEquals("vector2 real2", 2., v1.getY(),EPS);
+		Assertions.assertEquals(1., v1.getX(), EPS,"vector2 real2");
+		Assertions.assertEquals(2., v1.getY(), EPS,"vector2 real2");
 	}
 
 	/**
@@ -93,9 +93,9 @@ public class Vector2Test {
 		Vector2 v1 = new Vector2(Math.sqrt(3.) / 2., 1. / 2.);
 		Vector2 v2 = new Vector2(1. / 2., Math.sqrt(3.) / 2.);
 		Angle a = v1.getAngleMadeWith(v2);
-		Assert.assertEquals("angle", -Math.PI / 6., a.getRadian(), EPS);
+		Assertions.assertEquals(-Math.PI / 6., a.getRadian(), EPS, "angle");
 		a = v2.getAngleMadeWith(v1);
-		Assert.assertEquals("angle", Math.PI / 6., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 6., a.getRadian(), EPS, "angle");
 	}
 
 }

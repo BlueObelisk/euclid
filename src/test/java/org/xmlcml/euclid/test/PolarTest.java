@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.Complex;
 import org.xmlcml.euclid.Polar;
@@ -45,7 +45,7 @@ public class PolarTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		p0 = new Polar();
 		p1 = new Polar(1, 2);
@@ -57,8 +57,8 @@ public class PolarTest {
 	 */
 	@Test
 	public void testPolar() {
-		Assert.assertEquals("polar", 0.0, p0.getTheta().getRadian(), EPS);
-		Assert.assertEquals("polar", 0.0, p0.getR(), EPS);
+		Assertions.assertEquals(0.0, p0.getTheta().getRadian(), EPS, "polar");
+		Assertions.assertEquals(0.0, p0.getR(), EPS, "polar");
 	}
 
 	/**
@@ -66,11 +66,11 @@ public class PolarTest {
 	 */
 	@Test
 	public void testPolarDoubleDouble() {
-		Assert.assertEquals("polar", Math.atan(2. / 1.), p1.getTheta()
-				.getRadian(), EPS);
-		Assert.assertEquals("polar", Math.sqrt(5.), p1.getR(), EPS);
-		Assert.assertEquals("polar", 1., p1.getX(), EPS);
-		Assert.assertEquals("polar", 2., p1.getY(), EPS);
+		Assertions.assertEquals(Math.atan(2. / 1.), p1.getTheta()
+				.getRadian(), EPS, "polar");
+		Assertions.assertEquals(Math.sqrt(5.), p1.getR(), EPS, "polar");
+		Assertions.assertEquals(1., p1.getX(), EPS, "polar");
+		Assertions.assertEquals(2., p1.getY(), EPS, "polar");
 	}
 
 	/**
@@ -78,9 +78,9 @@ public class PolarTest {
 	 */
 	@Test
 	public void testPolarDoubleAngle() {
-		Assert.assertEquals("polar", Math.PI / 3., p2.getTheta().getRadian(),
-				EPS);
-		Assert.assertEquals("polar", 10., p2.getR(), EPS);
+		Assertions.assertEquals(Math.PI / 3., p2.getTheta().getRadian(), EPS,
+				"polar");
+		Assertions.assertEquals(10., p2.getR(), EPS, "polar");
 	}
 
 	/**
@@ -89,9 +89,9 @@ public class PolarTest {
 	@Test
 	public void testPolarComplex() {
 		Polar c = new Polar(new Complex(1., 2.));
-		Assert.assertEquals("polar", Math.atan(2. / 1.), c.getTheta()
-				.getRadian(), EPS);
-		Assert.assertEquals("polar", Math.sqrt(5.), c.getR(), EPS);
+		Assertions.assertEquals(Math.atan(2. / 1.), c.getTheta()
+				.getRadian(), EPS, "polar");
+		Assertions.assertEquals(Math.sqrt(5.), c.getR(), EPS, "polar");
 	}
 
 	/**
@@ -100,9 +100,9 @@ public class PolarTest {
 	@Test
 	public void testPolarPolar() {
 		Polar p = new Polar(p1);
-		Assert.assertEquals("polar", Math.atan(2. / 1.), p.getTheta()
-				.getRadian(), EPS);
-		Assert.assertEquals("polar", Math.sqrt(5.), p.getR(), EPS);
+		Assertions.assertEquals(Math.atan(2. / 1.), p.getTheta()
+				.getRadian(), EPS, "polar");
+		Assertions.assertEquals(Math.sqrt(5.), p.getR(), EPS, "polar");
 	}
 
 	/**
@@ -110,7 +110,7 @@ public class PolarTest {
 	 */
 	@Test
 	public void testGetR() {
-		Assert.assertEquals("polar", Math.sqrt(5.), p1.getR(), EPS);
+		Assertions.assertEquals(Math.sqrt(5.), p1.getR(), EPS, "polar");
 	}
 
 	/**
@@ -118,8 +118,8 @@ public class PolarTest {
 	 */
 	@Test
 	public void testGetTheta() {
-		Assert.assertEquals("polar", Math.atan(2. / 1.), p1.getTheta()
-				.getRadian(), EPS);
+		Assertions.assertEquals(Math.atan(2. / 1.), p1.getTheta()
+				.getRadian(), EPS, "polar");
 	}
 
 	/**
@@ -128,14 +128,14 @@ public class PolarTest {
 	@Test
 	public void testPlus() {
 		Polar pa = new Polar(10., 20.);
-		Assert.assertEquals("polar", 10., pa.getX(), EPS);
-		Assert.assertEquals("polar", 20., pa.getY(), EPS);
+		Assertions.assertEquals(10., pa.getX(), EPS, "polar");
+		Assertions.assertEquals(20., pa.getY(), EPS, "polar");
 		Polar pb = new Polar(30., 40.);
-		Assert.assertEquals("polar", 30., pb.getX(), EPS);
-		Assert.assertEquals("polar", 40., pb.getY(), EPS);
+		Assertions.assertEquals(30., pb.getX(), EPS, "polar");
+		Assertions.assertEquals(40., pb.getY(), EPS, "polar");
 		Polar pc = pa.plus(pb);
-		Assert.assertEquals("polar", 40., pc.getX(), EPS);
-		Assert.assertEquals("polar", 60., pc.getY(), 2.0 * EPS);
+		Assertions.assertEquals(40., pc.getX(), EPS, "polar");
+		Assertions.assertEquals(60., pc.getY(), 2.0 * EPS, "polar");
 	}
 
 	/**
@@ -146,8 +146,8 @@ public class PolarTest {
 		Polar pa = new Polar(10., 20.);
 		Polar pb = new Polar(30., 50.);
 		Polar pc = pa.subtract(pb);
-		Assert.assertEquals("polar", -20., pc.getX(), EPS);
-		Assert.assertEquals("polar", -30., pc.getY(), EPS);
+		Assertions.assertEquals(-20., pc.getX(), EPS, "polar");
+		Assertions.assertEquals(-30., pc.getY(), EPS, "polar");
 	}
 
 	/**
@@ -157,8 +157,8 @@ public class PolarTest {
 	public void testSubtract() {
 		Polar pa = new Polar(10., 20.);
 		pa.subtract();
-		Assert.assertEquals("polar", -10., pa.getX(), EPS);
-		Assert.assertEquals("polar", -20., pa.getY(), EPS);
+		Assertions.assertEquals(-10., pa.getX(), EPS, "polar");
+		Assertions.assertEquals(-20., pa.getY(), EPS, "polar");
 	}
 
 	/**
@@ -169,9 +169,9 @@ public class PolarTest {
 		Polar pa = new Polar(10., new Angle(Math.PI / 4.));
 		Polar pb = new Polar(20., new Angle(Math.PI / 3.));
 		Polar pc = pa.multiplyBy(pb);
-		Assert.assertEquals("polar", 200., pc.getR(), 1.0E-08);
-		Assert.assertEquals("polar", Math.PI / 4. + Math.PI / 3., pc.getTheta()
-				.getRadian(), 1.0E-08);
+		Assertions.assertEquals(200., pc.getR(), 1.0E-08, "polar");
+		Assertions.assertEquals(Math.PI / 4. + Math.PI / 3., pc.getTheta()
+				.getRadian(), 1.0E-08, "polar");
 	}
 
 	/**
@@ -181,8 +181,8 @@ public class PolarTest {
 	public void testMultiplyByDouble() {
 		Polar pa = new Polar(10., 20.);
 		Polar pb = pa.multiplyBy(3.);
-		Assert.assertEquals("polar", 30., pb.getX(), 1.0E-08);
-		Assert.assertEquals("polar", 60., pb.getY(), 1.0E-08);
+		Assertions.assertEquals(30., pb.getX(), 1.0E-08, "polar");
+		Assertions.assertEquals(60., pb.getY(), 1.0E-08, "polar");
 	}
 
 	/**
@@ -193,9 +193,9 @@ public class PolarTest {
 		Polar pa = new Polar(10., new Angle(Math.PI / 4.));
 		Polar pb = new Polar(20., new Angle(Math.PI / 3.));
 		Polar pc = pa.divideBy(pb);
-		Assert.assertEquals("polar", 0.5, pc.getR(), 1.0E-08);
-		Assert.assertEquals("polar", Math.PI / 4. - Math.PI / 3., pc.getTheta()
-				.getRadian(), 1.0E-08);
+		Assertions.assertEquals(0.5, pc.getR(), 1.0E-08, "polar");
+		Assertions.assertEquals(Math.PI / 4. - Math.PI / 3., pc.getTheta()
+				.getRadian(), 1.0E-08, "polar");
 	}
 
 	/**
@@ -203,8 +203,8 @@ public class PolarTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqualTo", p1.isEqualTo(p1));
-		Assert.assertFalse("isEqualTo", p1.isEqualTo(p2));
+		Assertions.assertTrue(p1.isEqualTo(p1), "isEqualTo");
+		Assertions.assertFalse(p1.isEqualTo(p2), "isEqualTo");
 	}
 
 	/**
@@ -213,8 +213,8 @@ public class PolarTest {
 	@Test
 	public void testGetX() {
 		Polar pb = new Polar(20., new Angle(Math.PI / 3.));
-		Assert.assertEquals("polar", 20 * Math.cos(Math.PI / 3.), pb.getX(),
-				1.0E-08);
+		Assertions.assertEquals(20 * Math.cos(Math.PI / 3.), pb.getX(), 1.0E-08,
+				"polar");
 	}
 
 	/**
@@ -223,8 +223,8 @@ public class PolarTest {
 	@Test
 	public void testGetY() {
 		Polar pb = new Polar(20., new Angle(Math.PI / 3.));
-		Assert.assertEquals("polar", 20 * Math.sin(Math.PI / 3.), pb.getY(),
-				1.0E-08);
+		Assertions.assertEquals(20 * Math.sin(Math.PI / 3.), pb.getY(), 1.0E-08,
+				"polar");
 	}
 
 	/**
@@ -234,10 +234,10 @@ public class PolarTest {
 	public void testGetXY() {
 		Polar pb = new Polar(20., new Angle(Math.PI / 3.));
 		Real2 r = pb.getXY();
-		Assert.assertEquals("polar", 20 * Math.cos(Math.PI / 3.), r.getX(),
-				1.0E-08);
-		Assert.assertEquals("polar", 20 * Math.sin(Math.PI / 3.), r.getY(),
-				1.0E-08);
+		Assertions.assertEquals(20 * Math.cos(Math.PI / 3.), r.getX(), 1.0E-08,
+				"polar");
+		Assertions.assertEquals(20 * Math.sin(Math.PI / 3.), r.getY(), 1.0E-08,
+				"polar");
 	}
 
 }

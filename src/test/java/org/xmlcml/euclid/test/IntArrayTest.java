@@ -16,6 +16,7 @@
 
 package org.xmlcml.euclid.test;
 
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.xmlcml.euclid.EuclidConstants.S_EMPTY;
 
 import static org.xmlcml.euclid.EuclidConstants.S_RBRAK;
@@ -23,10 +24,9 @@ import static org.xmlcml.euclid.EuclidConstants.S_RBRAK;
 import java.util.Iterator;
 
 import org.hamcrest.CoreMatchers;
-import org.hamcrest.MatcherAssert;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.ArrayBase.Trim;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Int;
@@ -51,7 +51,7 @@ public class IntArrayTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		a0 = new IntArray();
 		a1 = new IntArray(new int[] { 1, 2, 4, 6 });
@@ -66,12 +66,12 @@ public class IntArrayTest {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, IntArray test, IntArray expected) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + S_RBRAK);
 		String s = Int.testEquals(test.getArray(), expected.getArray());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -84,14 +84,14 @@ public class IntArrayTest {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, int[] test, IntArray expected) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
 		String s = Int.testEquals(test, expected.getArray());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -100,8 +100,8 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testIntArray() {
-		Assert.assertEquals("empty", 0, a0.size());
-		Assert.assertEquals("empty", "()", a0.toString());
+		Assertions.assertEquals(0, a0.size(), "empty");
+		Assertions.assertEquals("()", a0.toString(), "empty");
 	}
 
 	/**
@@ -110,7 +110,7 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayInt() {
 		IntArray r = new IntArray(4);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 0, 0, 0, 0 }, r);
 	}
 
@@ -120,7 +120,7 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayIntDoubleDouble() {
 		IntArray r = new IntArray(4, 1, 2);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 1, 3, 5, 7 }, r);
 	}
 
@@ -130,7 +130,7 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayIntDouble() {
 		IntArray r = new IntArray(4, 2);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 2, 2, 2, 2 }, r);
 	}
 
@@ -141,15 +141,15 @@ public class IntArrayTest {
 	public void testIntArrayIntDoubleArray() {
 		int[] d = { 1, 2, 3, 4 };
 		IntArray r = new IntArray(3, d);
-		Assert.assertEquals("r", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 1, 2, 3 }, r);
 		try {
 			r = new IntArray(5, d);
-			Assert.fail("should always throw " + "Array size too small");
+			Assertions.fail("should always throw " + "Array size too small");
 		} catch (EuclidRuntimeException e) {
-			Assert
-					.assertEquals("int[]", "Array would overflow", e
-							.getMessage());
+			Assertions
+					.assertEquals("Array would overflow", e
+							.getMessage(), "int[]");
 		}
 	}
 
@@ -160,7 +160,7 @@ public class IntArrayTest {
 	public void testIntArrayDoubleArray() {
 		int[] d = { 1, 2, 3, 4 };
 		IntArray r = new IntArray(d);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 1, 2, 3, 4 }, r);
 	}
 
@@ -170,13 +170,13 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayIntArrayIntInt() {
 		IntArray r = new IntArray(a1, 1, 2);
-		Assert.assertEquals("r", 2, r.size());
+		Assertions.assertEquals(2, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 2, 4 }, r);
 		try {
 			r = new IntArray(a1, 0, 5);
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("int array", "index out of range: 0/5", e
-					.getMessage());
+			Assertions.assertEquals("index out of range: 0/5", e
+					.getMessage(), "int array");
 		}
 	}
 
@@ -186,7 +186,7 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayIntArrayIntArray() {
 		IntArray r = new IntArray(a1, new IntArray(new int[] { 3, 1, 2 }));
-		Assert.assertEquals("r", 3, r.size());
+		Assertions.assertEquals(3, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 6, 2, 4 }, r);
 	}
 
@@ -196,7 +196,7 @@ public class IntArrayTest {
 	@Test
 	public void testIntArrayIntArray() {
 		IntArray r = new IntArray(a1);
-		Assert.assertEquals("r", 4, r.size());
+		Assertions.assertEquals(4, r.size(), "r");
 		IntArrayTest.assertEquals("r", new int[] { 1, 2, 4, 6 }, r);
 	}
 
@@ -205,9 +205,9 @@ public class IntArrayTest {
 		IntArray original = new IntArray(new int[] { 1, 2, 4, 6 });
 		IntArray copy = new IntArray(original);
 		copy.setElementAt(0, 99);
-		Assert.assertEquals("original unchanged", 1, original.elementAt(0));
+		Assertions.assertEquals(1, original.elementAt(0), "original unchanged");
 		original.setElementAt(1, 88);
-		Assert.assertEquals("copy unchanged", 2, copy.elementAt(1));
+		Assertions.assertEquals(2, copy.elementAt(1), "copy unchanged");
 	}
 
 	/**
@@ -233,12 +233,12 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testElementAt() {
-		Assert.assertEquals("element at", 4, a1.elementAt(2));
+		Assertions.assertEquals(4, a1.elementAt(2), "element at");
 		try {
-			Assert.assertEquals("element at", 4, a1.elementAt(5));
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.assertEquals(4, a1.elementAt(5), "element at");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			MatcherAssert.assertThat("ArrayIndexOutOfBoundsException", e.getMessage(),
+			assertThat("ArrayIndexOutOfBoundsException", e.getMessage(),
 				CoreMatchers.anyOf(	CoreMatchers.equalTo("5"),
 					CoreMatchers.equalTo("Index 5 out of bounds for length 4")));
 		}
@@ -249,8 +249,8 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testSize() {
-		Assert.assertEquals("size", 0, a0.size());
-		Assert.assertEquals("size", 4, a1.size());
+		Assertions.assertEquals(0, a0.size(), "size");
+		Assertions.assertEquals(4, a1.size(), "size");
 	}
 
 	/**
@@ -260,11 +260,11 @@ public class IntArrayTest {
 	public void testGetArray() {
 		String s = Int.testEquals((new int[] {}), a0.getArray());
 		if (s != null) {
-			Assert.fail("array" + "; " + s);
+			Assertions.fail("array" + "; " + s);
 		}
 		s = Int.testEquals((new int[] { 1, 2, 4, 6 }), a1.getArray());
 		if (s != null) {
-			Assert.fail("array" + "; " + s);
+			Assertions.fail("array" + "; " + s);
 		}
 	}
 
@@ -285,7 +285,7 @@ public class IntArrayTest {
 		int[] d = a1.getReverseArray();
 		String s = Int.testEquals((new int[] { 6, 4, 2, 1 }), d);
 		if (s != null) {
-			Assert.fail("clear" + "; " + s);
+			Assertions.fail("clear" + "; " + s);
 		}
 	}
 
@@ -295,9 +295,9 @@ public class IntArrayTest {
 	@Test
 	public void testIsEqualTo() {
 		IntArray a = new IntArray("1 2 4 6");
-		Assert.assertTrue("isEqualTo", a1.isEqualTo(a));
+		Assertions.assertTrue(a1.isEqualTo(a), "isEqualTo");
 		a = new IntArray("1 2 4");
-		Assert.assertFalse("isEqualTo", a1.isEqualTo(a));
+		Assertions.assertFalse(a1.isEqualTo(a), "isEqualTo");
 	}
 
 	/**
@@ -306,11 +306,11 @@ public class IntArrayTest {
 	@Test
 	public void testEqualsIntArrayDouble() {
 		IntArray a = new IntArray("1 2 4 6");
-		Assert.assertTrue("isEqualTo", a1.equals(a));
+		Assertions.assertTrue(a1.equals(a), "isEqualTo");
 		a = new IntArray("1 2 4 7");
-		Assert.assertFalse("isEqualTo", a1.equals(a));
+		Assertions.assertFalse(a1.equals(a), "isEqualTo");
 		a = new IntArray("1 2 4");
-		Assert.assertFalse("isEqualTo", a1.equals(a));
+		Assertions.assertFalse(a1.equals(a), "isEqualTo");
 	}
 
 	/**
@@ -383,9 +383,9 @@ public class IntArrayTest {
 		IntArrayTest.assertEquals("subArray", new int[] { 1, 2, 4, 6 }, a);
 		try {
 			a = a1.getSubArray(0, 5);
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			MatcherAssert.assertThat("subArray ArrayIndexOutOfBoundsException", S_EMPTY + e,
+			assertThat("subArray ArrayIndexOutOfBoundsException", S_EMPTY + e,
 				CoreMatchers.startsWith("java.lang.ArrayIndexOutOfBoundsException"));
 		}
 	}
@@ -399,10 +399,10 @@ public class IntArrayTest {
 		IntArrayTest.assertEquals("setElement", new int[] { 1, 10, 20, 6 }, a1);
 		try {
 			a1.setElements(1, new int[] { 10, 20, 30, 40 });
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (ArrayIndexOutOfBoundsException e) {
-			Assert.assertEquals("subArray ArrayIndexOutOfBoundsException",
-					"java.lang.ArrayIndexOutOfBoundsException", S_EMPTY + e);
+			Assertions.assertEquals("java.lang.ArrayIndexOutOfBoundsException",
+					S_EMPTY + e, "subArray ArrayIndexOutOfBoundsException");
 		}
 	}
 
@@ -411,9 +411,9 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testIsClear() {
-		Assert.assertFalse("isClear", a1.isClear());
+		Assertions.assertFalse(a1.isClear(), "isClear");
 		a1.clearArray();
-		Assert.assertTrue("isClear", a1.isClear());
+		Assertions.assertTrue(a1.isClear(), "isClear");
 	}
 
 	/**
@@ -431,7 +431,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testSumAllElements() {
-		Assert.assertEquals("sum", 13, a1.sumAllElements());
+		Assertions.assertEquals(13, a1.sumAllElements(), "sum");
 	}
 
 	/**
@@ -440,8 +440,8 @@ public class IntArrayTest {
 	@Test
 	public void testAbsSumAllElements() {
 		IntArray a = new IntArray("-1 3 -11 14");
-		Assert.assertEquals("sum", 5, a.sumAllElements());
-		Assert.assertEquals("absSum", 29, a.absSumAllElements());
+		Assertions.assertEquals(5, a.sumAllElements(), "sum");
+		Assertions.assertEquals(29, a.absSumAllElements(), "absSum");
 	}
 
 	/**
@@ -449,7 +449,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testInnerProduct() {
-		Assert.assertEquals("inner", 57, a1.innerProduct());
+		Assertions.assertEquals(57, a1.innerProduct(), "inner");
 	}
 
 	/**
@@ -459,14 +459,14 @@ public class IntArrayTest {
 	public void testDotProduct() {
 		IntArray a = new IntArray("1 2 3 4");
 		int d = a1.dotProduct(a);
-		Assert.assertEquals("dot", 41, d);
+		Assertions.assertEquals(41, d, "dot");
 		a = new IntArray("1 2 3");
 		try {
 			a1.dotProduct(a);
-			Assert.fail("should always throw " + "ArrayIndexOutOfBoundsException");
+			Assertions.fail("should always throw " + "ArrayIndexOutOfBoundsException");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("dot",
-					"org.xmlcml.euclid.EuclidRuntimeException", S_EMPTY + e);
+			Assertions.assertEquals("org.xmlcml.euclid.EuclidRuntimeException",
+					S_EMPTY + e, "dot");
 		}
 	}
 
@@ -498,7 +498,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testIndexOfLargestElement() {
-		Assert.assertEquals("largest", 3, a1.indexOfLargestElement());
+		Assertions.assertEquals(3, a1.indexOfLargestElement(), "largest");
 	}
 
 	/**
@@ -506,7 +506,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testIndexOfSmallestElement() {
-		Assert.assertEquals("smallest", 0, a1.indexOfSmallestElement());
+		Assertions.assertEquals(0, a1.indexOfSmallestElement(), "smallest");
 	}
 
 	/**
@@ -514,7 +514,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testLargestElement() {
-		Assert.assertEquals("largest", 6, a1.largestElement());
+		Assertions.assertEquals(6, a1.largestElement(), "largest");
 	}
 
 	/**
@@ -522,7 +522,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testGetMax() {
-		Assert.assertEquals("max", 6, a1.getMax());
+		Assertions.assertEquals(6, a1.getMax(), "max");
 	}
 
 	/**
@@ -530,7 +530,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testSmallestElement() {
-		Assert.assertEquals("smallest", 1, a1.smallestElement());
+		Assertions.assertEquals(1, a1.smallestElement(), "smallest");
 	}
 
 	/**
@@ -538,7 +538,7 @@ public class IntArrayTest {
 	 */
 	@Test
 	public void testGetMin() {
-		Assert.assertEquals("max", 1, a1.getMin());
+		Assertions.assertEquals(1, a1.getMin(), "max");
 	}
 
 	/**
@@ -547,8 +547,8 @@ public class IntArrayTest {
 	@Test
 	public void testGetRange() {
 		IntRange range = a1.getRange();
-		Assert.assertEquals("range", 1, range.getMin());
-		Assert.assertEquals("range", 6, range.getMax());
+		Assertions.assertEquals(1, range.getMin(), "range");
+		Assertions.assertEquals(6, range.getMax(), "range");
 	}
 
 	/**
@@ -734,16 +734,16 @@ public class IntArrayTest {
 	public void testIterator() {
 		IntArray intArray = new IntArray(new int[]{0,1,2});
 		Iterator<Integer> intIterator = intArray.iterator();
-		Assert.assertTrue("start", intIterator.hasNext());
-		Assert.assertTrue("start", intIterator.hasNext());
-		Assert.assertTrue("start", intIterator.hasNext());
-		Assert.assertTrue("start", intIterator.hasNext());
-		Assert.assertEquals("start", 0, (int) intIterator.next());
-		Assert.assertEquals("start", 1, (int) intIterator.next());
-		Assert.assertTrue("after 1", intIterator.hasNext());
-		Assert.assertEquals("after 1", 2, (int) intIterator.next());
-		Assert.assertFalse("end", intIterator.hasNext());
-		Assert.assertNull("after 2", intIterator.next());
+		Assertions.assertTrue(intIterator.hasNext(), "start");
+		Assertions.assertTrue(intIterator.hasNext(), "start");
+		Assertions.assertTrue(intIterator.hasNext(), "start");
+		Assertions.assertTrue(intIterator.hasNext(), "start");
+		Assertions.assertEquals(0, (int) intIterator.next(), "start");
+		Assertions.assertEquals(1, (int) intIterator.next(), "start");
+		Assertions.assertTrue(intIterator.hasNext(), "after 1");
+		Assertions.assertEquals(2, (int) intIterator.next(), "after 1");
+		Assertions.assertFalse(intIterator.hasNext(), "end");
+		Assertions.assertNull(intIterator.next(), "after 2");
 	}
 	
 
@@ -752,14 +752,14 @@ public class IntArrayTest {
 		IntArray intArray = new IntArray(new int[]{0,1,2});
 		Iterator<Integer> intIterator00 = intArray.iterator();
 		Iterator<Integer> intIterator01 = intArray.iterator();
-		Assert.assertTrue("start", intIterator00.hasNext());
-		Assert.assertEquals("start", 0, (int) intIterator00.next());
-		Assert.assertEquals("start", 1, (int) intIterator00.next());
-		Assert.assertEquals("start", 0, (int) intIterator01.next());
-		Assert.assertEquals("end0", 2, (int) intIterator00.next());
-		Assert.assertFalse("end0", intIterator00.hasNext());
-		Assert.assertTrue("middle1", intIterator01.hasNext());
-		Assert.assertNull("endo", intIterator00.next());
-		Assert.assertEquals("start", 1, (int) intIterator01.next());
+		Assertions.assertTrue(intIterator00.hasNext(), "start");
+		Assertions.assertEquals(0, (int) intIterator00.next(), "start");
+		Assertions.assertEquals(1, (int) intIterator00.next(), "start");
+		Assertions.assertEquals(0, (int) intIterator01.next(), "start");
+		Assertions.assertEquals(2, (int) intIterator00.next(), "end0");
+		Assertions.assertFalse(intIterator00.hasNext(), "end0");
+		Assertions.assertTrue(intIterator01.hasNext(), "middle1");
+		Assertions.assertNull(intIterator00.next(), "endo");
+		Assertions.assertEquals(1, (int) intIterator01.next(), "start");
 	}
 }

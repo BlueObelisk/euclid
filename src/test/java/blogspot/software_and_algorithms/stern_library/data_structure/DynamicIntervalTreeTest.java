@@ -6,10 +6,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 /* Copyright (c) 2012 Kevin L. Stern
  * 
@@ -53,7 +53,7 @@ public class DynamicIntervalTreeTest {
 		Set<Interval<Double>> result = new HashSet<Interval<Double>>();
 		for (Double queryPoint : queryPoints) {
 			result.addAll(tree.fetchContainingIntervals(queryPoint));
-			Assert.assertEquals(fetchContainingIntervals(master, queryPoint),
+			Assertions.assertEquals(fetchContainingIntervals(master, queryPoint),
 					result);
 			result.clear();
 		}
@@ -66,7 +66,7 @@ public class DynamicIntervalTreeTest {
 		Set<Interval<Double>> result = new HashSet<Interval<Double>>();
 		for (Interval<Double> next : queryIntervals) {
 			result.addAll(tree.fetchOverlappingIntervals(next));
-			Assert.assertEquals(fetchOverlappingIntervals(master, next), result);
+			Assertions.assertEquals(fetchOverlappingIntervals(master, next), result);
 			result.clear();
 		}
 	}
@@ -105,7 +105,7 @@ public class DynamicIntervalTreeTest {
 		return result;
 	}
 
-	@BeforeClass
+	@BeforeAll
 	public static void globalSetup() {
 		masterClosed = new ArrayList<Interval<Double>>();
 		masterHalfOpenLow = new ArrayList<Interval<Double>>();
@@ -151,7 +151,7 @@ public class DynamicIntervalTreeTest {
 		masterOpenTree = makeTree(masterOpen);
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void globalTeardown() {
 		masterClosed = null;
 		masterHalfOpenLow = null;
@@ -178,11 +178,11 @@ public class DynamicIntervalTreeTest {
 	@Test
 	public void testClear() {
 		DynamicIntervalTree<Double, Interval<Double>> tree = makeTree(masterClosed);
-		Assert.assertEquals(masterClosed.size(), tree.getSize());
+		Assertions.assertEquals(masterClosed.size(), tree.getSize());
 		tree.clear();
-		Assert.assertTrue(tree.fetchContainingIntervals(
+		Assertions.assertTrue(tree.fetchContainingIntervals(
 				masterClosed.get(0).getLow()).isEmpty());
-		Assert.assertEquals(0, tree.getSize());
+		Assertions.assertEquals(0, tree.getSize());
 	}
 
 	@Test
@@ -195,8 +195,8 @@ public class DynamicIntervalTreeTest {
 		DynamicIntervalTree<Double, Interval<Double>> tree = makeTree(master);
 		Collection<Interval<Double>> result = tree
 				.fetchContainingIntervals(0.25);
-		Assert.assertEquals(1, result.size());
-		Assert.assertEquals(master.get(1), result.iterator().next());
+		Assertions.assertEquals(1, result.size());
+		Assertions.assertEquals(master.get(1), result.iterator().next());
 	}
 
 	@Test
@@ -220,20 +220,20 @@ public class DynamicIntervalTreeTest {
 		DynamicIntervalTree<Double, Interval<Double>> tree = new DynamicIntervalTree<Double, Interval<Double>>();
 		try {
 			tree.fetchContainingIntervals((Double) null);
-			Assert.fail();
+			Assertions.fail();
 		} catch (NullPointerException e) {
 
 		}
 		try {
 			tree.fetchOverlappingIntervals((Interval<Double>) null);
-			Assert.fail();
+			Assertions.fail();
 		} catch (NullPointerException e) {
 
 		}
-		Assert.assertFalse(tree.delete(null));
+		Assertions.assertFalse(tree.delete(null));
 		try {
 			tree.insert(null);
-			Assert.fail();
+			Assertions.fail();
 		} catch (NullPointerException e) {
 
 		}

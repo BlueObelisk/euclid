@@ -17,9 +17,9 @@
 package org.xmlcml.euclid.test;
 
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Int;
@@ -48,7 +48,7 @@ public class IntSquareMatrixTest extends MatrixTest {
      *
      * @throws Exception
      */
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
         m0 = new IntSquareMatrix();
@@ -62,10 +62,10 @@ public class IntSquareMatrixTest extends MatrixTest {
      */
     @Test
     public void testIsOrthogonal() {
-        Assert.assertFalse("isOrthogonal", m2.isOrthogonal());
+        Assertions.assertFalse(m2.isOrthogonal(), "isOrthogonal");
         IntSquareMatrix m = new IntSquareMatrix(3,
                     new int[] { 0, 1, 0, -1, 0, 0, 0, 0, 1, });
-        Assert.assertTrue("isOrthogonal", m.isOrthogonal());
+        Assertions.assertTrue(m.isOrthogonal(), "isOrthogonal");
     }
 
     /**
@@ -73,8 +73,8 @@ public class IntSquareMatrixTest extends MatrixTest {
      */
     @Test
     public void testIntSquareMatrix() {
-        Assert.assertEquals("real square matrix", 0, m0.getRows());
-        Assert.assertEquals("real square matrix", 0, m0.getCols());
+        Assertions.assertEquals(0, m0.getRows(), "real square matrix");
+        Assertions.assertEquals(0, m0.getCols(), "real square matrix");
     }
 
     /**
@@ -82,8 +82,8 @@ public class IntSquareMatrixTest extends MatrixTest {
      */
     @Test
     public void testIntSquareMatrixInt() {
-        Assert.assertEquals("real square matrix", 3, m1.getRows());
-        Assert.assertEquals("real square matrix", 3, m1.getCols());
+        Assertions.assertEquals(3, m1.getRows(), "real square matrix");
+        Assertions.assertEquals(3, m1.getCols(), "real square matrix");
     }
 
     /**
@@ -188,7 +188,7 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Test
     public void testIsEqualToIntSquareMatrix() {
         IntSquareMatrix rsm = new IntSquareMatrix(m2);
-        Assert.assertTrue("isEqualTo", m2.isEqualTo(rsm));
+        Assertions.assertTrue(m2.isEqualTo(rsm), "isEqualTo");
     }
 
     /**
@@ -234,9 +234,9 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Test
     public void testIsUnit() {
         IntSquareMatrix m = new IntSquareMatrix(3, new int[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 });
-        Assert.assertTrue("unit", m.isUnit());
+        Assertions.assertTrue(m.isUnit(), "unit");
         m = new IntSquareMatrix(3, new int[] { 1, 1, 1, 2, 3, 4, 3, 4, 7 });
-        Assert.assertFalse("unit", m.isUnit());
+        Assertions.assertFalse(m.isUnit(), "unit");
     }
 
     /**
@@ -245,9 +245,9 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Test
     public void testIsSymmetric() {
         IntSquareMatrix m = new IntSquareMatrix(3, new int[] { 1, 0, 3, 0, 1, 0, 3, 0, 1 });
-        Assert.assertTrue("unit", m.isSymmetric());
+        Assertions.assertTrue(m.isSymmetric(), "unit");
         m = new IntSquareMatrix(3, new int[] { 1, 1, 1, 2, 3, 4, 3, 4, 7 });
-        Assert.assertFalse("unit", m.isSymmetric());
+        Assertions.assertFalse(m.isSymmetric(), "unit");
     }
 
     /**
@@ -256,11 +256,11 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Test
     public void testIsUpperTriangular() {
         IntSquareMatrix m = new IntSquareMatrix(3, new int[] { 0, 2, 3, 0, 0, 2, 0, 0, 0 });
-        Assert.assertTrue("upper triangular", m.isUpperTriangular());
+        Assertions.assertTrue(m.isUpperTriangular(), "upper triangular");
         m = new IntSquareMatrix(3, new int[] { 1, 2, 3, 0, 1, 2, 0, 0, 1 });
-        Assert.assertTrue("upper triangular", m.isUpperTriangular());
+        Assertions.assertTrue(m.isUpperTriangular(), "upper triangular");
         m = new IntSquareMatrix(3, new int[] { 1, 1, 1, 2, 3, 4, 3, 4, 7 });
-        Assert.assertFalse("upper triangular false", m.isUpperTriangular());
+        Assertions.assertFalse(m.isUpperTriangular(), "upper triangular false");
     }
 
     /**
@@ -269,11 +269,11 @@ public class IntSquareMatrixTest extends MatrixTest {
     @Test
     public void testIsLowerTriangular() {
         IntSquareMatrix m = new IntSquareMatrix(3, new int[] { 0, 0, 0, 2, 0, 0, 3, 2, 0 });
-        Assert.assertTrue("lower triangular", m.isLowerTriangular());
+        Assertions.assertTrue(m.isLowerTriangular(), "lower triangular");
         m = new IntSquareMatrix(3, new int[] { 1, 0, 0, 2, 1, 0, 3, 2, 1 });
-        Assert.assertTrue("lower triangular", m.isLowerTriangular());
+        Assertions.assertTrue(m.isLowerTriangular(), "lower triangular");
         m = new IntSquareMatrix(3, new int[] { 1, 1, 1, 2, 3, 4, 3, 4, 7 });
-        Assert.assertFalse("lower triangular false", m.isLowerTriangular());
+        Assertions.assertFalse(m.isLowerTriangular(), "lower triangular false");
     }
 
     /**
@@ -307,7 +307,7 @@ public class IntSquareMatrixTest extends MatrixTest {
         IntArray ra = m.lowerTriangle();
         String s = Int.testEquals((new int[] { 6, 2, 5, 3, 2, 9 }), ra.getArray());
 		if (s != null) {
-			Assert.fail("lower triangle" + "; " + s);
+			Assertions.fail("lower triangle" + "; " + s);
 		}
     }
 

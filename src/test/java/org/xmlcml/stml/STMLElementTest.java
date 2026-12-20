@@ -14,15 +14,15 @@
  */
 package org.xmlcml.stml;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class STMLElementTest {
 
 	@Test
 	public void testDefaultConstructor() {
 		STMLElement element = new STMLElement();
-		Assert.assertNotNull(element);
+		Assertions.assertNotNull(element);
 	}
 
 }

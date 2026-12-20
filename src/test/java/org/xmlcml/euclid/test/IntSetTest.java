@@ -20,9 +20,9 @@ import static org.xmlcml.euclid.EC.S_EMPTY;
 
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Int;
@@ -50,7 +50,7 @@ public class IntSetTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		i0 = new IntSet();
 		i1 = new IntSet(new int[] { 3, 4, 1, 2 });
@@ -67,12 +67,12 @@ public class IntSetTest {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, IntSet test, IntSet expected) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		String s = Int.testEquals(test.getElements(), expected.getElements());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -85,14 +85,14 @@ public class IntSetTest {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, int[] test, IntSet expected) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getElements().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getElements().length, "must be of equal length ");
 		String s = Int.testEquals(test, expected.getElements());
 		if (s != null) {
-			Assert.fail(msg + "; " + s);
+			Assertions.fail(msg + "; " + s);
 		}
 	}
 
@@ -101,9 +101,9 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testIntSet() {
-		Assert.assertEquals("empty", "()", i0.toString());
-		Assert.assertFalse("int, int ", i0.contains(0));
-		Assert.assertFalse("int, int ", i0.contains(1));
+		Assertions.assertEquals("()", i0.toString(), "empty");
+		Assertions.assertFalse(i0.contains(0), "int, int ");
+		Assertions.assertFalse(i0.contains(1), "int, int ");
 	}
 
 	/**
@@ -111,13 +111,13 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testIntSetInt() {
-		Assert.assertEquals("int[]", "(3,4,1,2)", i1.toString());
-		Assert.assertFalse("int, int ", i1.contains(0));
-		Assert.assertTrue("int, int ", i1.contains(1));
-		Assert.assertTrue("int, int ", i1.contains(2));
-		Assert.assertTrue("int, int ", i1.contains(3));
-		Assert.assertTrue("int, int ", i1.contains(4));
-		Assert.assertFalse("int, int ", i1.contains(5));
+		Assertions.assertEquals("(3,4,1,2)", i1.toString(), "int[]");
+		Assertions.assertFalse(i1.contains(0), "int, int ");
+		Assertions.assertTrue(i1.contains(1), "int, int ");
+		Assertions.assertTrue(i1.contains(2), "int, int ");
+		Assertions.assertTrue(i1.contains(3), "int, int ");
+		Assertions.assertTrue(i1.contains(4), "int, int ");
+		Assertions.assertFalse(i1.contains(5), "int, int ");
 	}
 
 	/**
@@ -125,14 +125,14 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testIntSetIntInt() {
-		Assert.assertEquals("int", "(2,3,4,5)", i3.toString());
-		Assert.assertFalse("int, int ", i3.contains(0));
-		Assert.assertFalse("int, int ", i3.contains(1));
-		Assert.assertTrue("int, int ", i3.contains(2));
-		Assert.assertTrue("int, int ", i3.contains(3));
-		Assert.assertTrue("int, int ", i3.contains(4));
-		Assert.assertTrue("int, int ", i3.contains(5));
-		Assert.assertFalse("int, int ", i3.contains(6));
+		Assertions.assertEquals("(2,3,4,5)", i3.toString(), "int");
+		Assertions.assertFalse(i3.contains(0), "int, int ");
+		Assertions.assertFalse(i3.contains(1), "int, int ");
+		Assertions.assertTrue(i3.contains(2), "int, int ");
+		Assertions.assertTrue(i3.contains(3), "int, int ");
+		Assertions.assertTrue(i3.contains(4), "int, int ");
+		Assertions.assertTrue(i3.contains(5), "int, int ");
+		Assertions.assertFalse(i3.contains(6), "int, int ");
 	}
 
 	/**
@@ -141,13 +141,13 @@ public class IntSetTest {
 	@Test
 	public void testIntSetIntSet() {
 		IntSet ii = new IntSet(i1);
-		Assert.assertEquals("copy", "(3,4,1,2)", ii.toString());
-		Assert.assertFalse("int, int ", ii.contains(0));
-		Assert.assertTrue("int, int ", ii.contains(1));
-		Assert.assertTrue("int, int ", ii.contains(2));
-		Assert.assertTrue("int, int ", ii.contains(3));
-		Assert.assertTrue("int, int ", ii.contains(4));
-		Assert.assertFalse("int, int ", ii.contains(5));
+		Assertions.assertEquals("(3,4,1,2)", ii.toString(), "copy");
+		Assertions.assertFalse(ii.contains(0), "int, int ");
+		Assertions.assertTrue(ii.contains(1), "int, int ");
+		Assertions.assertTrue(ii.contains(2), "int, int ");
+		Assertions.assertTrue(ii.contains(3), "int, int ");
+		Assertions.assertTrue(ii.contains(4), "int, int ");
+		Assertions.assertFalse(ii.contains(5), "int, int ");
 	}
 
 	/**
@@ -174,8 +174,8 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("isEqualsTo", i1.isEqualTo(i1));
-		Assert.assertFalse("isEqualsTo", i1.isEqualTo(i2));
+		Assertions.assertTrue(i1.isEqualTo(i1), "isEqualsTo");
+		Assertions.assertFalse(i1.isEqualTo(i2), "isEqualsTo");
 	}
 
 	/**
@@ -185,12 +185,12 @@ public class IntSetTest {
 	public void testGetElements() {
 		String s = Int.testEquals((new int[] {}), i0.getElements());
 		if (s != null) {
-			Assert.fail("getElements" + "; " + s);
+			Assertions.fail("getElements" + "; " + s);
 		}
 		s = Int.testEquals((new int[] { 3, 4, 1, 2 }), i1
 						.getElements());
 		if (s != null) {
-			Assert.fail("getElements" + "; " + s);
+			Assertions.fail("getElements" + "; " + s);
 		}
 	}
 
@@ -206,16 +206,16 @@ public class IntSetTest {
 		String s = Int.testEquals((new int[] { 3, 4, 1, 2, 6, 7 }), i1
 						.getElements());
 		if (s != null) {
-			Assert.fail("getElements" + "; " + s);
+			Assertions.fail("getElements" + "; " + s);
 		}
 		try {
 			i1.addElement(8);
 		} catch (EuclidRuntimeException e) {
-			Assert
+			Assertions
 					.assertEquals(
-							"addElement",
 							"org.xmlcml.euclid.EuclidRuntimeException: value (8)outside range (-2147483648...7)",
-							S_EMPTY + e);
+							S_EMPTY + e,
+							"addElement");
 		}
 	}
 
@@ -234,11 +234,11 @@ public class IntSetTest {
 		try {
 			i1.addElement(-4);
 		} catch (EuclidRuntimeException e) {
-			Assert
+			Assertions
 					.assertEquals(
-							"addElement",
 							"org.xmlcml.euclid.EuclidRuntimeException: value (-4)outside range (-3...2147483647)",
-							S_EMPTY + e);
+							S_EMPTY + e,
+							"addElement");
 		}
 	}
 
@@ -247,7 +247,7 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testSize() {
-		Assert.assertEquals("size", 4, i1.size());
+		Assertions.assertEquals(4, i1.size(), "size");
 	}
 
 	/**
@@ -260,11 +260,11 @@ public class IntSetTest {
 		try {
 			i1.addElement(4);
 		} catch (EuclidRuntimeException e) {
-			Assert
+			Assertions
 					.assertEquals(
-							"addElement",
 							"org.xmlcml.euclid.EuclidRuntimeException: value already in set: 4",
-							S_EMPTY + e);
+							S_EMPTY + e,
+							"addElement");
 		}
 		IntSetTest.assertEquals("addElement", new int[] { 3, 4, 1, 2, 6 }, i1);
 	}
@@ -274,8 +274,8 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testContains() {
-		Assert.assertTrue("contains", i1.contains(4));
-		Assert.assertFalse("contains", i1.contains(5));
+		Assertions.assertTrue(i1.contains(4), "contains");
+		Assertions.assertFalse(i1.contains(5), "contains");
 	}
 
 	/**
@@ -283,7 +283,7 @@ public class IntSetTest {
 	 */
 	@Test
 	public void testElementAt() {
-		Assert.assertEquals("elementAt", 4, i1.elementAt(1));
+		Assertions.assertEquals(4, i1.elementAt(1), "elementAt");
 	}
 
 	/**
@@ -294,12 +294,12 @@ public class IntSetTest {
 		String s = Int.testEquals((new int[] { 3, 4, 1, 2 }), i1
 						.getIntArray().getArray());
 		if (s != null) {
-			Assert.fail("getIntArray" + "; " + s);
+			Assertions.fail("getIntArray" + "; " + s);
 		}
 		s = Int.testEquals((new int[] {}), i0.getIntArray()
 						.getArray());
 		if (s != null) {
-			Assert.fail("getIntArray" + "; " + s);
+			Assertions.fail("getIntArray" + "; " + s);
 		}
 	}
 
@@ -328,11 +328,11 @@ public class IntSetTest {
 		try {
 			i2.addSet(newIs);
 		} catch (EuclidRuntimeException e) {
-			Assert
+			Assertions
 					.assertEquals(
-							"addSet",
 							"org.xmlcml.euclid.EuclidRuntimeException: duplicate element 3",
-							S_EMPTY + e);
+							S_EMPTY + e,
+							"addSet");
 		}
 		IntSetTest.assertEquals("addSet", new int[] { 0, 1, 2, 3 }, i2);
 	}
@@ -394,7 +394,7 @@ public class IntSetTest {
 		is1 = new IntSet(new int[] { 4, 0, 5, 3, 2 });
 		try {
 			is3 = is2.getSubscriptedIntSet(is1);
-			Assert.fail("Should throw exception");
+			Assertions.fail("Should throw exception");
 		} catch (EuclidRuntimeException e) {
 			;// expected
 		}
@@ -410,17 +410,17 @@ public class IntSetTest {
 		String s = Int.testEquals((new int[] { 3, 2, 1 }), perm3
 								.get(0));
 		if (s != null) {
-			Assert.fail("permutation" + "; " + s);
+			Assertions.fail("permutation" + "; " + s);
 		}
 		s = Int.testEquals((new int[] { 2, 3, 1 }), perm3
 								.get(1));
 		if (s != null) {
-			Assert.fail("permutation" + "; " + s);
+			Assertions.fail("permutation" + "; " + s);
 		}
 		s = Int.testEquals((new int[] { 1, 2, 3 }), perm3
 								.get(5));
 		if (s != null) {
-			Assert.fail("permutation" + "; " + s);
+			Assertions.fail("permutation" + "; " + s);
 		}
 	}
 

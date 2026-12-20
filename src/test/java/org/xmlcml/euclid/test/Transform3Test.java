@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.Point3;
@@ -44,7 +44,7 @@ public class Transform3Test extends GeomTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		super.setUp();
 	}
@@ -60,9 +60,9 @@ public class Transform3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, Transform3 test,
 			Transform3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getMatrixAsArray(), expected
 				.getMatrixAsArray(), epsilon);
 	}
@@ -79,11 +79,11 @@ public class Transform3Test extends GeomTest {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Transform3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertEquals("test should have 16 elements (" + msg + EC.S_RBRAK,
-				16, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(16,
+				test.length, "test should have 16 elements (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -93,7 +93,7 @@ public class Transform3Test extends GeomTest {
 	 */
 	@Test
 	public void testTransform3() {
-		Assert.assertNotNull("transform3", tr0);
+		Assertions.assertNotNull(tr0, "transform3");
 	}
 
 	/**
@@ -102,7 +102,7 @@ public class Transform3Test extends GeomTest {
 	@Test
 	public void testTransform3Int() {
 		Transform3 t = new Transform3(Type.ANY);
-		Assert.assertNotNull("transform3", t);
+		Assertions.assertNotNull(t, "transform3");
 		Transform3Test.assertEquals("transform3", new double[] { 1.0, 0.0, 0.0,
 				0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
 				1.0, }, t, EPS);
@@ -305,13 +305,13 @@ public class Transform3Test extends GeomTest {
 		// not sure if this is right
 		Vector3Test.assertEquals("vector angle", new Vector3(1. / s3, 1. / s3,
 				1. / s3), v, EPS);
-		Assert.assertEquals("vector angle", Math.PI / 3., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 3., a.getRadian(), EPS, "vector angle");
 		t = new Transform3("y, -x, z");
 		t.getAxisAndAngle(v, a);
 		// not sure if this is right
 		Vector3Test.assertEquals("vector angle", new double[] { 0., 0., -1. },
 				v, EPS);
-		Assert.assertEquals("vector angle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "vector angle");
 	}
 
 	/**

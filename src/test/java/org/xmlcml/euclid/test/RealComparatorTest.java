@@ -19,8 +19,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.RealComparator;
 
 public class RealComparatorTest {
@@ -34,20 +34,20 @@ public class RealComparatorTest {
 	@Test
 	public void comparatorTest() {
 		RealComparator comparator = new RealComparator(ZERO);
-		Assert.assertEquals(0, comparator.compare(ONE, ONE));
-		Assert.assertEquals(1, comparator.compare(ONE, ZERO));
-		Assert.assertFalse(comparator.compare(THREE, SQR3*SQR3) == 0);
-		Assert.assertEquals(-1, comparator.compare(ONE, TWO));
+		Assertions.assertEquals(0, comparator.compare(ONE, ONE));
+		Assertions.assertEquals(1, comparator.compare(ONE, ZERO));
+		Assertions.assertFalse(comparator.compare(THREE, SQR3*SQR3) == 0);
+		Assertions.assertEquals(-1, comparator.compare(ONE, TWO));
 	}
 	
 	@Test
 	public void comparatorTest1() {
 		RealComparator comparator = new RealComparator(0.01);
-		Assert.assertEquals(0, comparator.compare(ONE, 1.001));
-		Assert.assertEquals(0, comparator.compare(ONE, 0.999));
-		Assert.assertEquals(0, comparator.compare(THREE, SQR3*SQR3));
-		Assert.assertEquals(1, comparator.compare(ONE, 0.98));
-		Assert.assertEquals(-1, comparator.compare(ONE, 1.02));
+		Assertions.assertEquals(0, comparator.compare(ONE, 1.001));
+		Assertions.assertEquals(0, comparator.compare(ONE, 0.999));
+		Assertions.assertEquals(0, comparator.compare(THREE, SQR3*SQR3));
+		Assertions.assertEquals(1, comparator.compare(ONE, 0.98));
+		Assertions.assertEquals(-1, comparator.compare(ONE, 1.02));
 	}
 	
 	/** HashSet only works with exactness
@@ -58,7 +58,7 @@ public class RealComparatorTest {
 		Set<Double> set = new HashSet<Double>();
 		set.add(1.0);
 		set.add(1.0);
-		Assert.assertEquals(1, set.size());
+		Assertions.assertEquals(1, set.size());
 	}
 	
 	/** HashSet only works with exactness
@@ -69,7 +69,7 @@ public class RealComparatorTest {
 		Set<Double> set = new HashSet<Double>();
 		set.add(1.0);
 		set.add((Math.sqrt(3.0)*Math.sqrt(3.0))/3.0);
-		Assert.assertEquals(2, set.size());
+		Assertions.assertEquals(2, set.size());
 	}
 	
 	/** TreeSet works
@@ -82,7 +82,7 @@ public class RealComparatorTest {
 		set.add(ONE);
 		set.add(ONE);
 		set.add(THREE);
-		Assert.assertEquals(2, set.size());
+		Assertions.assertEquals(2, set.size());
 	}
 	
 	/** TreeSet works
@@ -95,7 +95,7 @@ public class RealComparatorTest {
 		set.add(ONE);
 		set.add(ONE-0.001);
 		set.add(THREE);
-		Assert.assertEquals(3, set.size());
+		Assertions.assertEquals(3, set.size());
 	}
 	
 	/** TreeSet works
@@ -108,7 +108,7 @@ public class RealComparatorTest {
 		set.add(ONE);
 		set.add(ONE - 0.001);
 		set.add(THREE);
-		Assert.assertEquals(2, set.size());
+		Assertions.assertEquals(2, set.size());
 	}
 	
 	/** TreeSet works
@@ -121,7 +121,7 @@ public class RealComparatorTest {
 		set.add(ONE - 0.001);
 		set.add(ONE);
 		set.add(THREE);
-		Assert.assertEquals(2, set.size());
+		Assertions.assertEquals(2, set.size());
 	}
 	
 	/** TreeSet works
@@ -134,9 +134,9 @@ public class RealComparatorTest {
 		set.add(ONE - 0.001);
 		set.add(ONE);
 		set.add(THREE);
-		Assert.assertEquals(2, set.size());
-		Assert.assertTrue(set.contains(1.0));
-		Assert.assertTrue(set.contains(0.995));
+		Assertions.assertEquals(2, set.size());
+		Assertions.assertTrue(set.contains(1.0));
+		Assertions.assertTrue(set.contains(0.995));
 	}
 	
 }

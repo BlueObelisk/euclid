@@ -15,9 +15,9 @@
  */
 package org.xmlcml.euclid.test;
 
-import junit.framework.Assert;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Bivariate;
 import org.xmlcml.euclid.Real2Array;
 import org.xmlcml.euclid.RealArray;
@@ -32,10 +32,10 @@ public class BivariateTest {
 				);
 		Bivariate bivariate = new Bivariate(r2a);
 		Double slope = bivariate.getSlope();
-		Assert.assertEquals("slope", 61.272, slope, 0.001);
+		assertEquals(61.272, slope, 0.001, "slope");
 		Double intercept = bivariate.getIntercept();
-		Assert.assertEquals("intercept", -39.062, intercept, 0.001);
+		assertEquals(-39.062, intercept, 0.001, "intercept");
 		Double r = bivariate.getCorrelationCoefficient();
-		Assert.assertEquals("r", 0.9945, r, 0.001);
+		assertEquals(0.9945, r, 0.001, "r");
 	}
 }

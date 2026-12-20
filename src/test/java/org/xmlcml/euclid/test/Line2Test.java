@@ -16,9 +16,9 @@
 
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.Angle.Units;
 import org.xmlcml.euclid.Line2;
@@ -57,7 +57,7 @@ public class Line2Test {
 	/**
 	 * @throws Exception
 	 * */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		l0002 = new Line2(p00, p02);
 		l0200 = new Line2(p02, p00);
@@ -71,39 +71,39 @@ public class Line2Test {
 	
 	@Test
 	public void testParallelAndAntiparallel() {
-		Assert.assertTrue("Line and itself", l0002.isParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("Line and itself", l0002.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("Line and reversed version", l0002.isAntiParallelTo(l0200, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("Line and reversed version", l0002.isParallelTo(l0200, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 parallel lines", l0002.isParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 parallel lines", l0002.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 almost parallel lines", l000100.isParallelTo(l001100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 almost parallel lines", l000100.isAntiParallelTo(l001100, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 antiparallel lines", l0200.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 antiparallel lines", l0200.isParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 almost antiparallel lines", l000100.isAntiParallelTo(l110000, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 almost antiparallel lines", l000100.isParallelTo(l110000, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 right-angle lines", l0002.isParallelTo(l0020, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 right-angle lines", l0002.isAntiParallelTo(l0020, new Angle(1, Units.DEGREES)));
+		Assertions.assertTrue(l0002.isParallelTo(l0002, new Angle(1, Units.DEGREES)), "Line and itself");
+		Assertions.assertFalse(l0002.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)), "Line and itself");
+		Assertions.assertTrue(l0002.isAntiParallelTo(l0200, new Angle(1, Units.DEGREES)), "Line and reversed version");
+		Assertions.assertFalse(l0002.isParallelTo(l0200, new Angle(1, Units.DEGREES)), "Line and reversed version");
+		Assertions.assertTrue(l0002.isParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 parallel lines");
+		Assertions.assertFalse(l0002.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 parallel lines");
+		Assertions.assertTrue(l000100.isParallelTo(l001100, new Angle(1, Units.DEGREES)), "2 almost parallel lines");
+		Assertions.assertFalse(l000100.isAntiParallelTo(l001100, new Angle(1, Units.DEGREES)), "2 almost parallel lines");
+		Assertions.assertTrue(l0200.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 antiparallel lines");
+		Assertions.assertFalse(l0200.isParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 antiparallel lines");
+		Assertions.assertTrue(l000100.isAntiParallelTo(l110000, new Angle(1, Units.DEGREES)), "2 almost antiparallel lines");
+		Assertions.assertFalse(l000100.isParallelTo(l110000, new Angle(1, Units.DEGREES)), "2 almost antiparallel lines");
+		Assertions.assertFalse(l0002.isParallelTo(l0020, new Angle(1, Units.DEGREES)), "2 right-angle lines");
+		Assertions.assertFalse(l0002.isAntiParallelTo(l0020, new Angle(1, Units.DEGREES)), "2 right-angle lines");
 		
-		Assert.assertTrue("Line and reversed version", l0200.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("Line and reversed version", l0200.isParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 parallel lines", l000100.isParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 parallel lines", l000100.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 almost parallel lines", l001100.isParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 almost parallel lines", l001100.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 antiparallel lines", l000100.isAntiParallelTo(l0200, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 antiparallel lines", l000100.isParallelTo(l0200, new Angle(1, Units.DEGREES)));
-		Assert.assertTrue("2 almost antiparallel lines", l110000.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 almost antiparallel lines", l110000.isParallelTo(l000100, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 right-angle lines", l0020.isParallelTo(l0002, new Angle(1, Units.DEGREES)));
-		Assert.assertFalse("2 right-angle lines", l0020.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)));
+		Assertions.assertTrue(l0200.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)), "Line and reversed version");
+		Assertions.assertFalse(l0200.isParallelTo(l0002, new Angle(1, Units.DEGREES)), "Line and reversed version");
+		Assertions.assertTrue(l000100.isParallelTo(l0002, new Angle(1, Units.DEGREES)), "2 parallel lines");
+		Assertions.assertFalse(l000100.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)), "2 parallel lines");
+		Assertions.assertTrue(l001100.isParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 almost parallel lines");
+		Assertions.assertFalse(l001100.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 almost parallel lines");
+		Assertions.assertTrue(l000100.isAntiParallelTo(l0200, new Angle(1, Units.DEGREES)), "2 antiparallel lines");
+		Assertions.assertFalse(l000100.isParallelTo(l0200, new Angle(1, Units.DEGREES)), "2 antiparallel lines");
+		Assertions.assertTrue(l110000.isAntiParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 almost antiparallel lines");
+		Assertions.assertFalse(l110000.isParallelTo(l000100, new Angle(1, Units.DEGREES)), "2 almost antiparallel lines");
+		Assertions.assertFalse(l0020.isParallelTo(l0002, new Angle(1, Units.DEGREES)), "2 right-angle lines");
+		Assertions.assertFalse(l0020.isAntiParallelTo(l0002, new Angle(1, Units.DEGREES)), "2 right-angle lines");
 	}
 
 	/** dewisott */
 	@Test
 	public final void testLine2Real2Real2() {
-		Assert.assertNotNull("l0002", l0002);
+		Assertions.assertNotNull(l0002, "l0002");
 		Vector2 v = l0002.getVector();
 		Real2Test.assertEquals("vector", new Vector2(0., 2.), v, Real.EPS);
 		Real2 p = l0002.getFrom();
@@ -111,7 +111,7 @@ public class Line2Test {
 		p = l0002.getTo();
 		Real2Test.assertEquals("to", new Real2(0., 2.), p, Real.EPS);
 
-		Assert.assertNotNull("l1221", l1221);
+		Assertions.assertNotNull(l1221, "l1221");
 		v = l1221.getVector();
 		Real2Test.assertEquals("vector", new Vector2(1., -1.), v, Real.EPS);
 		p = l1221.getFrom();
@@ -123,7 +123,7 @@ public class Line2Test {
 	/** dewisott */
 	@Test
 	public final void testLine2Real2Vector2() {
-		Assert.assertNotNull("l1112", l1112);
+		Assertions.assertNotNull(l1112, "l1112");
 		Vector2 v = l1112.getVector();
 		Real2Test.assertEquals("vector", new Vector2(1., 2.), v, Real.EPS);
 		Real2 p = l1112.getFrom();
@@ -136,45 +136,45 @@ public class Line2Test {
 	@Test
 	public final void testGetSlope() {
 		double slope = l0002.getSlope();
-		Assert.assertEquals("slope", Double.POSITIVE_INFINITY, slope, Real.EPS);
+		Assertions.assertEquals(Double.POSITIVE_INFINITY, slope, Real.EPS, "slope");
 		slope = l0200.getSlope();
-		Assert.assertEquals("slope", Double.NEGATIVE_INFINITY, slope, Real.EPS);
+		Assertions.assertEquals(Double.NEGATIVE_INFINITY, slope, Real.EPS, "slope");
 		slope = l0020.getSlope();
-		Assert.assertEquals("slope", 0.0, slope, Real.EPS);
+		Assertions.assertEquals(0.0, slope, Real.EPS, "slope");
 		slope = l1221.getSlope();
-		Assert.assertEquals("slope", -1.0, slope, Real.EPS);
+		Assertions.assertEquals(-1.0, slope, Real.EPS, "slope");
 		slope = l1112.getSlope();
-		Assert.assertEquals("slope", 2.0, slope, Real.EPS);
+		Assertions.assertEquals(2.0, slope, Real.EPS, "slope");
 	}
 
 	/** dewisott */
 	@Test
 	public final void testGetYIntercept() {
 		double yint = l1221.getYIntercept();
-		Assert.assertEquals("yint", 3.0, yint, Real.EPS);
+		Assertions.assertEquals(3.0, yint, Real.EPS, "yint");
 		yint = l1112.getYIntercept();
-		Assert.assertEquals("yint", -1.0, yint, Real.EPS);
+		Assertions.assertEquals(-1.0, yint, Real.EPS, "yint");
 		Line2 ll = new Line2(new Real2(1., 1.), new Vector2(0., 1.));
 		yint = ll.getYIntercept();
-		Assert.assertEquals("yint", Double.NaN, yint, Real.EPS);
+		Assertions.assertEquals(Double.NaN, yint, Real.EPS, "yint");
 		ll = new Line2(new Real2(1., 1.), new Vector2(1., 0.));
 		yint = ll.getYIntercept();
-		Assert.assertEquals("yint", 1.0, yint, Real.EPS);
+		Assertions.assertEquals(1.0, yint, Real.EPS, "yint");
 	}
 
 	/** dewisott */
 	@Test
 	public final void testGetXIntercept() {
 		double xint = l1221.getXIntercept();
-		Assert.assertEquals("xint", 3.0, xint, Real.EPS);
+		Assertions.assertEquals(3.0, xint, Real.EPS, "xint");
 		xint = l1112.getXIntercept();
-		Assert.assertEquals("xint", 0.5, xint, Real.EPS);
+		Assertions.assertEquals(0.5, xint, Real.EPS, "xint");
 		Line2 ll = new Line2(new Real2(1., 1.), new Vector2(0., 1.));
 		xint = ll.getXIntercept();
-		Assert.assertEquals("xint", 1.0, xint, Real.EPS);
+		Assertions.assertEquals(1.0, xint, Real.EPS, "xint");
 		ll = new Line2(new Real2(1., 1.), new Vector2(1., 0.));
 		xint = ll.getXIntercept();
-		Assert.assertEquals("xint", Double.NaN, xint, Real.EPS);
+		Assertions.assertEquals(Double.NaN, xint, Real.EPS, "xint");
 	}
 
 	/** dewisott */
@@ -201,7 +201,7 @@ public class Line2Test {
 	@Test
 	public final void testGetDistanceFromPoint() {
 		double d = l1112.getDistanceFromPoint(new Real2(0., 0.));
-		Assert.assertEquals("distance", 1. / sqrt5, d, Real.EPS);
+		Assertions.assertEquals(1. / sqrt5, d, Real.EPS, "distance");
 	}
 
 	/** dewisott */
@@ -216,20 +216,20 @@ public class Line2Test {
 	public final void testGetLambda() {
 		Real2 p = new Real2(0.4, -0.2);
 		double lambda = l1112.getLambda(p);
-		Assert.assertEquals("lambda", -0.6, lambda, Real.EPS);
+		Assertions.assertEquals(-0.6, lambda, Real.EPS, "lambda");
 
 		p = new Real2(0.0, -1.0);
 		lambda = l1112.getLambda(p);
-		Assert.assertEquals("lambda", -1.0, lambda, Real.EPS);
+		Assertions.assertEquals(-1.0, lambda, Real.EPS, "lambda");
 
 		lambda = l1112.getLambda(l1112.getTo());
-		Assert.assertEquals("lambda", 1.0, lambda, Real.EPS);
+		Assertions.assertEquals(1.0, lambda, Real.EPS, "lambda");
 	}
 
 	/** dewisott */
 	@Test
 	public final void testGetLength() {
-		Assert.assertEquals("length", sqrt2, l1221.getLength(), Real.EPS);
+		Assertions.assertEquals(sqrt2, l1221.getLength(), Real.EPS, "length");
 	}
 
 	/** dewisott */
@@ -257,9 +257,9 @@ public class Line2Test {
 	public void testGetSerial() {
 		double eps = 0.01;
 		Line2 line = new Line2(new Real2(1., 1.), new Real2(2., 2.));
-		Assert.assertEquals("from", 0, line.getSerial(new Real2(1.001, 1.001), eps));
-		Assert.assertEquals("to", 1, line.getSerial(new Real2(2.001, 2.001), eps));
-		Assert.assertEquals("none", -1, line.getSerial(new Real2(3.001, 3.001), eps));
+		Assertions.assertEquals(0, line.getSerial(new Real2(1.001, 1.001), eps), "from");
+		Assertions.assertEquals(1, line.getSerial(new Real2(2.001, 2.001), eps), "to");
+		Assertions.assertEquals(-1, line.getSerial(new Real2(3.001, 3.001), eps), "none");
 	}
 
 	@Test
@@ -267,9 +267,9 @@ public class Line2Test {
 		double eps = 0.01;
 		Line2 line = new Line2(new Real2(1., 1.), new Vector2(1., 1.));
 		Real2Test.assertEquals("check to", new Real2(2.001, 2.002), line.getXY(1), eps);
-		Assert.assertEquals("from", 0, line.getSerial(new Real2(1.001, 1.001), eps));
-		Assert.assertEquals("to", 1, line.getSerial(new Real2(2.001, 2.001), eps));
-		Assert.assertEquals("to", -1, line.getSerial(new Real2(3.001, 3.001), eps));
+		Assertions.assertEquals(0, line.getSerial(new Real2(1.001, 1.001), eps), "from");
+		Assertions.assertEquals(1, line.getSerial(new Real2(2.001, 2.001), eps), "to");
+		Assertions.assertEquals(-1, line.getSerial(new Real2(3.001, 3.001), eps), "to");
 	}
 
 	@Test
@@ -289,21 +289,21 @@ public class Line2Test {
 		Line2 line0 = new Line2(new Real2(172.14,512.58), new Real2(172.14,504.3)); //v((0.0,-8.28))
 		Line2 line1 = new Line2(new Real2(172.5,504.06), new Real2 (172.62,512.58)); //v((0.12,8.52))	
 		Double d0 = line0.getUnsignedDistanceFromPoint(new Real2(0., 0.));
-		Assert.assertEquals(172.14,  d0, 0.01);
+		Assertions.assertEquals(172.14,  d0, 0.01);
 		Double d1 = line1.getUnsignedDistanceFromPoint(new Real2(0., 0.));
-		Assert.assertEquals(165.38,  d1, 0.01);
-		Assert.assertTrue(line0.isAntiParallelTo(line1, epsAngle));
-		Assert.assertFalse(line0.isParallelTo(line1, epsAngle));
-		Assert.assertTrue(line0.isParallelOrAntiParallelTo(line1, epsAngle));
+		Assertions.assertEquals(165.38,  d1, 0.01);
+		Assertions.assertTrue(line0.isAntiParallelTo(line1, epsAngle));
+		Assertions.assertFalse(line0.isParallelTo(line1, epsAngle));
+		Assertions.assertTrue(line0.isParallelOrAntiParallelTo(line1, epsAngle));
 		Double dist01 = line0.calculateUnsignedDistanceBetweenLines(line1, epsAngle);
 		Double dist10 = line1.calculateUnsignedDistanceBetweenLines(line0, epsAngle);
 		// note how distances are not equal - the lines diverge slightly
-		Assert.assertEquals(0.48, dist01, 0.001);
-		Assert.assertEquals(0.36, dist10, 0.001);
+		Assertions.assertEquals(0.48, dist01, 0.001);
+		Assertions.assertEquals(0.36, dist10, 0.001);
 		// smaller tolerance means lines are not parallel
-		Assert.assertFalse(line0.isAntiParallelTo(line1, epsAngle.multiplyBy(0.1)));
-		Assert.assertFalse(line0.isParallelTo(line1, epsAngle.multiplyBy(0.1)));
-		Assert.assertFalse(line0.isParallelOrAntiParallelTo(line1, epsAngle.multiplyBy(0.1)));
+		Assertions.assertFalse(line0.isAntiParallelTo(line1, epsAngle.multiplyBy(0.1)));
+		Assertions.assertFalse(line0.isParallelTo(line1, epsAngle.multiplyBy(0.1)));
+		Assertions.assertFalse(line0.isParallelOrAntiParallelTo(line1, epsAngle.multiplyBy(0.1)));
 
 	}
 	
@@ -312,12 +312,12 @@ public class Line2Test {
 		Angle angleEps = new Angle(0.01, Units.RADIANS);
 		Line2 line10 = new Line2(new Real2(0., 0.), new Real2(1.0, 0.0));
 		Line2 line01 = new Line2(new Real2(0., 0.), new Real2(0.0, 0.1));
-		Assert.assertTrue("perp", line01.isPerpendicularTo(line10, angleEps));
+		Assertions.assertTrue(line01.isPerpendicularTo(line10, angleEps), "perp");
 		Line2 line10d = new Line2(new Real2(0., 0.), new Real2(1.0, 0.001));
 		Line2 line01d = new Line2(new Real2(0., 0.), new Real2(0.001, 1.0));
-		Assert.assertTrue("perp", line01d.isPerpendicularTo(line10d, angleEps));
+		Assertions.assertTrue(line01d.isPerpendicularTo(line10d, angleEps), "perp");
 		// lower the tolerance
-		Assert.assertFalse("perp", line01d.isPerpendicularTo(line10d, angleEps.multiplyBy(0.01)));
+		Assertions.assertFalse(line01d.isPerpendicularTo(line10d, angleEps.multiplyBy(0.01)), "perp");
 	}
 
 	@Test
@@ -325,16 +325,16 @@ public class Line2Test {
 		Angle angleEps = new Angle(0.01, Units.RADIANS);
 		Line2 line10 = new Line2(new Real2(0., 0.), new Real2(1.0, 0.0));
 		Line2 line01 = new Line2(new Real2(0., 0.), new Real2(0.0, 0.1));
-		Assert.assertTrue("hor", line10.isHorizontal(angleEps));
-		Assert.assertTrue("vert", line01.isVertical(angleEps));
-		Assert.assertFalse("hor", line01.isHorizontal(angleEps));
-		Assert.assertFalse("vert", line10.isVertical(angleEps));
+		Assertions.assertTrue(line10.isHorizontal(angleEps), "hor");
+		Assertions.assertTrue(line01.isVertical(angleEps), "vert");
+		Assertions.assertFalse(line01.isHorizontal(angleEps), "hor");
+		Assertions.assertFalse(line10.isVertical(angleEps), "vert");
 		Line2 line10d = new Line2(new Real2(0., 0.), new Real2(1.0, 0.001));
 		Line2 line01d = new Line2(new Real2(0., 0.), new Real2(0.001, 1.0));
-		Assert.assertTrue("hor", line10d.isHorizontal(angleEps));
-		Assert.assertTrue("vert", line01d.isVertical(angleEps));
+		Assertions.assertTrue(line10d.isHorizontal(angleEps), "hor");
+		Assertions.assertTrue(line01d.isVertical(angleEps), "vert");
 		// lower the tolerance
-		Assert.assertFalse("hor", line10d.isHorizontal(angleEps.multiplyBy(0.01)));
-		Assert.assertFalse("vert", line01d.isVertical(angleEps.multiplyBy(0.01)));
+		Assertions.assertFalse(line10d.isHorizontal(angleEps.multiplyBy(0.01)), "hor");
+		Assertions.assertFalse(line01d.isVertical(angleEps.multiplyBy(0.01)), "vert");
 	}
 }

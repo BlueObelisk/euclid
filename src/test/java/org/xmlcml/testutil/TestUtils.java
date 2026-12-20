@@ -15,6 +15,9 @@
  */
 package org.xmlcml.testutil;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -24,8 +27,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import junit.framework.AssertionFailedError;
-import junit.framework.ComparisonFailure;
 import nu.xom.Attribute;
 import nu.xom.Builder;
 import nu.xom.Comment;
@@ -34,10 +35,10 @@ import nu.xom.Elements;
 import nu.xom.Node;
 import nu.xom.ProcessingInstruction;
 import nu.xom.Text;
-import nu.xom.tests.XOMTestCase;
 
 import org.joda.time.DateTime;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
+import org.opentest4j.AssertionFailedError;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.EC;
@@ -85,8 +86,7 @@ public final class TestUtils implements STMLConstants {
 	public static final String OUTPUT_DIR_NAME = "target/test-outputs";
 
 	/**
-	 * tests 2 XML objects for equality using canonical XML. uses
-	 * XOMTestCase.assertEquals. This treats different prefixes as different and
+	 * tests 2 XML objects for equality using canonical XML. This treats different prefixes as different and
 	 * compares floats literally.
 	 * 
 	 * @param message
@@ -98,9 +98,8 @@ public final class TestUtils implements STMLConstants {
 	public static void assertEqualsCanonically(String message, Node refNode,
 			Node testNode) {
 		try {
-			XOMTestCase.assertEquals(message, refNode, testNode);
-		} catch (ComparisonFailure e) {
-			reportXMLDiff(message, e.getMessage(), refNode, testNode);
+			Assertions.assertEquals(XMLUtil.getCanonicalString(refNode),
+					XMLUtil.getCanonicalString(testNode), message);
 		} catch (AssertionFailedError e) {
 			reportXMLDiff(message, e.getMessage(), refNode, testNode);
 		}
@@ -140,19 +139,19 @@ public final class TestUtils implements STMLConstants {
 	private static void assertEqualsIncludingFloat(String message,
 			Node refNode, Node testNode, double eps) {
 		try {
-			Assert.assertEquals(message + ": classes", testNode.getClass(),
-					refNode.getClass());
+			Assertions.assertEquals(testNode.getClass(), refNode.getClass(),
+					message + ": classes");
 			if (refNode instanceof Text) {
 				testStringDoubleEquality(message + " on node: "
 						+ path(testNode), refNode.getValue().trim(), testNode
 						.getValue().trim(), eps);
 			} else if (refNode instanceof Comment) {
-				Assert.assertEquals(message + " comment", refNode.getValue(),
-						testNode.getValue());
+				Assertions.assertEquals(refNode.getValue(), testNode.getValue(),
+						message + " comment");
 			} else if (refNode instanceof ProcessingInstruction) {
-				Assert.assertEquals(message + " pi",
-						(ProcessingInstruction) refNode,
-						(ProcessingInstruction) testNode);
+				Assertions.assertEquals((ProcessingInstruction) refNode,
+						(ProcessingInstruction) testNode,
+						message + " pi");
 			} else if (refNode instanceof Element) {
 				int refNodeChildCount = refNode.getChildCount();
 				int testNodeChildCount = testNode.getChildCount();
@@ -161,7 +160,7 @@ public final class TestUtils implements STMLConstants {
 //				Assert.assertEquals("number of children of " + path,
 //						refNodeChildCount, testNodeChildCount);
 				if (refNodeChildCount != testNodeChildCount) {
-					Assert.fail("number of children of " + path + " "+
+					fail("number of children of " + path + " "+
 						refNodeChildCount + " != " + testNodeChildCount);
 				}
 				for (int i = 0; i < refNodeChildCount; i++) {
@@ -170,13 +169,13 @@ public final class TestUtils implements STMLConstants {
 				}
 				Element refElem = (Element) refNode;
 				Element testElem = (Element) testNode;
-				Assert.assertEquals(message + " name", refElem.getLocalName(),
-						testElem.getLocalName());
-				Assert.assertEquals(message + " namespace", refElem
-						.getNamespaceURI(), testElem.getNamespaceURI());
-				Assert.assertEquals(message + " attributes on "
-						+ refElem.getClass(), refElem.getAttributeCount(),
-						testElem.getAttributeCount());
+				Assertions.assertEquals(refElem.getLocalName(), testElem.getLocalName(),
+						message + " name");
+				Assertions.assertEquals(refElem
+						.getNamespaceURI(), testElem.getNamespaceURI(), message + " namespace");
+				Assertions.assertEquals(refElem.getAttributeCount(), testElem.getAttributeCount(),
+						message + " attributes on "
+						+ refElem.getClass());
 				for (int i = 0; i < refElem.getAttributeCount(); i++) {
 					Attribute refAtt = refElem.getAttribute(i);
 					String attName = refAtt.getLocalName();
@@ -186,7 +185,7 @@ public final class TestUtils implements STMLConstants {
 					if (testAtt == null) {
 						// XMLUtil.debug((Element)refNode, "XXXXXXXXXXX");
 						// XMLUtil.debug((Element)testNode, "TEST");
-						Assert.fail(message + " attribute on ref not on test: "
+						fail(message + " attribute on ref not on test: "
 								+ attName);
 					}
 
@@ -195,7 +194,7 @@ public final class TestUtils implements STMLConstants {
 							.getValue(), testAtt.getValue(), eps);
 				}
 			} else {
-				Assert.fail(message + "cannot deal with XMLNode: "
+				fail(message + "cannot deal with XMLNode: "
 						+ refNode.getClass());
 			}
 		} catch (RuntimeException e) {
@@ -283,10 +282,10 @@ public final class TestUtils implements STMLConstants {
 				}
 			}
 			if (fail) {
-				Assert.fail("Cannot equate: "+refValue+" != "+testValue);
+				fail("Cannot equate: "+refValue+" != "+testValue);
 			}
 		} else {
-			Assert.assertEquals(message, refValue, testValue);
+			Assertions.assertEquals(refValue, testValue, message);
 		}
 	}
 
@@ -299,13 +298,11 @@ public final class TestUtils implements STMLConstants {
 			try {
 				testVal = Double.valueOf(testValue).doubleValue();
 				refVal = Double.valueOf(refValue).doubleValue();
-				Assert.assertEquals(message + " doubles ", refVal, testVal,
-								eps);
+				Assertions.assertEquals(refVal, testVal, eps,
+								message + " doubles ");
 			} catch (NumberFormatException e) {
-				Assert.assertEquals(message + " String ", refValue, testValue);
+				Assertions.assertEquals(refValue, testValue, message + " String ");
 			}
-		} catch (ComparisonFailure e) {
-			ee = e;
 		} catch (AssertionError e) {
 			ee = e;
 		}
@@ -331,7 +328,7 @@ public final class TestUtils implements STMLConstants {
 			refVal = JodaDate.parseDate(refValue);
 //			Assert.assertEquals(message + " date ", refVal, testVal);
 		} catch (Exception e) {
-			Assert.fail("unequal strings "+testValue+" != "+refValue);
+			fail("unequal strings "+testValue+" != "+refValue);
 		}
 
 	}
@@ -345,10 +342,8 @@ public final class TestUtils implements STMLConstants {
 				RealArray refArray = new RealArray(refValue);
 				assertEquals(message, testArray, refArray, eps);
 			} catch (NumberFormatException e) {
-				Assert.assertEquals(message + " String ", refValue, testValue);
+				Assertions.assertEquals(refValue, testValue, message + " String ");
 			}
-		} catch (ComparisonFailure e) {
-			ee = e;
 		} catch (AssertionError e) {
 			ee = e;
 		}
@@ -364,7 +359,7 @@ public final class TestUtils implements STMLConstants {
 	}
 
 	public static void alwaysFail(String message) {
-		Assert.fail("should always throw " + message);
+		fail("should always throw " + message);
 	}
 
 // ====================== STML and Euclid ===================
@@ -416,7 +411,7 @@ public final class TestUtils implements STMLConstants {
 			double eps) {
 		String s = testEquals(a, b, eps);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			fail(message + "; " + s);
 		}
 	}
 
@@ -432,10 +427,10 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test, Plane3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("must be of length 4", 4, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(4, test.length, "must be of length 4");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -451,10 +446,10 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test, Point3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("must be of length 3", 3, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(3, test.length, "must be of length 3");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -470,11 +465,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Point3Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
 		TestUtils.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -490,10 +485,10 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test, Real2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("must be of length 2", 2, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(2, test.length, "must be of length 2");
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getXY(), epsilon);
 	}
 
@@ -509,11 +504,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Real2Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getXY().getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getXY().getArray().length, "must be of equal length ");
 		TestUtils.assertEquals(msg, test, expected.getXY().getArray(), epsilon);
 	}
 
@@ -529,11 +524,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			RealArray expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
 	}
 
 	/**
@@ -548,11 +543,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Transform2 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("test should have 16 elements (" + msg + STMLConstants.S_RBRAK,
-				9, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(9,
+				test.length, "test should have 16 elements (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getMatrixAsArray(), epsilon);
 	}
 
@@ -568,11 +563,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Transform3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("test should have 16 elements (" + msg + STMLConstants.S_RBRAK,
-				16, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(16,
+				test.length, "test should have 16 elements (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getMatrixAsArray(), epsilon);
 	}
 
@@ -588,10 +583,10 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Vector3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertEquals("must be of length 3", 3, test.length);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(3, test.length, "must be of length 3");
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getArray(), epsilon);
 	}
 
@@ -607,11 +602,11 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, int rows, double[] test,
 			RealSquareMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, rows,
-				expected.getRows());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getMatrixAsArray(), epsilon);
 	}
 
@@ -628,13 +623,13 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, int rows, int cols,
 			double[] test, RealMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, rows,
-				expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + STMLConstants.S_RBRAK, cols,
-				expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(cols, expected.getCols(),
+				"columns should be equal (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test, expected.getMatrixAsArray(), epsilon);
 	}
 
@@ -650,14 +645,14 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, int rows, int cols, int[] test,
 			IntMatrix expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, rows,
-				expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + STMLConstants.S_RBRAK, cols,
-				expected.getCols());
-		Assert.assertEquals(msg, test, expected.getMatrixAsArray());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(rows, expected.getRows(),
+				"rows should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(cols, expected.getCols(),
+				"columns should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test, expected.getMatrixAsArray(), msg);
 	}
 
 	/**
@@ -674,7 +669,7 @@ public final class TestUtils implements STMLConstants {
 	public static void assertEquals(String message, int[] a, int[] b) {
 		String s = testEquals(a, b);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			fail(message + "; " + s);
 		}
 	}
 
@@ -687,12 +682,12 @@ public final class TestUtils implements STMLConstants {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, int[] test, IntArray expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getArray().length);
-		Assert.assertEquals(msg, test, expected.getArray());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getArray().length, "must be of equal length ");
+		Assertions.assertEquals(test, expected.getArray(), msg);
 	}
 
 	/**
@@ -704,12 +699,12 @@ public final class TestUtils implements STMLConstants {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, int[] test, IntSet expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals("must be of equal length ", test.length, expected
-				.getElements().length);
-		Assert.assertEquals(msg, test, expected.getElements());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.length, expected
+				.getElements().length, "must be of equal length ");
+		Assertions.assertEquals(test, expected.getElements(), msg);
 	}
 
 	/**
@@ -721,10 +716,10 @@ public final class TestUtils implements STMLConstants {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, IntArray test, IntArray expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals(msg, test.getArray(), expected.getArray());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.getArray(), expected.getArray(), msg);
 	}
 
 	/**
@@ -738,22 +733,22 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, IntMatrix test,
 			IntMatrix expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + STMLConstants.S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + STMLConstants.S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + STMLConstants.S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + STMLConstants.S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getCols(), expected.getCols());
-		Assert.assertEquals(msg, test.getMatrixAsArray(), expected.getMatrixAsArray());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.getMatrixAsArray(), expected.getMatrixAsArray(), msg);
 	}
 
 	/**
@@ -765,10 +760,10 @@ public final class TestUtils implements STMLConstants {
 	 * @param expected
 	 */
 	public static void assertEquals(String msg, IntSet test, IntSet expected) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertEquals(msg, test.getElements(), expected.getElements());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test.getElements(), expected.getElements(), msg);
 	}
 
 	/**
@@ -782,9 +777,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Line3 test, Line3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getPoint(), expected.getPoint(), epsilon);
 		TestUtils.assertEquals(msg, test.getVector(), expected.getVector(), epsilon);
 	}
@@ -800,9 +795,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Plane3 test, Plane3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getArray(), expected.getArray(), epsilon);
 	}
 
@@ -817,9 +812,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Point3 test, Point3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("ref should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getArray(), expected.getArray(), epsilon);
 	}
 
@@ -835,12 +830,12 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Point3 testPoint,
 			Vector3 testVector, Line3 expected, double epsilon) {
-		Assert.assertNotNull("testPoint should not be null (" + msg + STMLConstants.S_RBRAK,
-				testPoint);
-		Assert.assertNotNull("testVector should not be null (" + msg + STMLConstants.S_RBRAK,
-				testVector);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(testPoint,
+				"testPoint should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(testVector,
+				"testVector should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, testPoint, expected.getPoint(), epsilon);
 		TestUtils.assertEquals(msg, testVector, expected.getVector(), epsilon);
 	}
@@ -856,9 +851,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Point3Vector test,
 			Point3Vector expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getArray(), expected.getArray(), epsilon);
 	}
 
@@ -873,9 +868,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Real2 test, Real2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getXY(), expected.getXY(), epsilon);
 	}
 
@@ -890,9 +885,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Real2Vector expected,
 			Real2Vector test, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, expected.getXY().getArray(), test.getXY().getArray(),
 				epsilon);
 	}
@@ -923,9 +918,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, RealArray test,
 			RealArray expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getArray(), expected.getArray(), epsilon);
 	}
 
@@ -941,21 +936,21 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, RealMatrix test,
 			RealMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + STMLConstants.S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + STMLConstants.S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + STMLConstants.S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + STMLConstants.S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getCols(), expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getMatrixAsArray(), expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -971,8 +966,8 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, RealRange ref, RealRange r,
 			double epsilon) {
-		Assert.assertEquals(msg + " min", r.getMin(), ref.getMin(), epsilon);
-		Assert.assertEquals(msg + " max", r.getMax(), ref.getMax(), epsilon);
+		Assertions.assertEquals(r.getMin(), ref.getMin(), epsilon, msg + " min");
+		Assertions.assertEquals(r.getMax(), ref.getMax(), epsilon, msg + " max");
 	}
 
 	/**
@@ -987,21 +982,21 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, RealSquareMatrix test,
 			RealSquareMatrix expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
-		Assert.assertNotNull("expected should have columns (" + msg + STMLConstants.S_RBRAK,
-				expected.getCols());
-		Assert.assertNotNull("expected should have rows (" + msg + STMLConstants.S_RBRAK,
-				expected.getRows());
-		Assert.assertNotNull("test should have columns (" + msg + STMLConstants.S_RBRAK, test
-				.getCols());
-		Assert.assertNotNull("test should have rows (" + msg + STMLConstants.S_RBRAK, test
-				.getRows());
-		Assert.assertEquals("rows should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getRows(), expected.getRows());
-		Assert.assertEquals("columns should be equal (" + msg + STMLConstants.S_RBRAK, test
-				.getCols(), expected.getCols());
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getCols(),
+				"expected should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected.getRows(),
+				"expected should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getCols(), "test should have columns (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(test
+				.getRows(), "test should have rows (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getRows(), expected.getRows(), "rows should be equal (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertEquals(test
+				.getCols(), expected.getCols(), "columns should be equal (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getMatrixAsArray(), expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -1021,7 +1016,7 @@ public final class TestUtils implements STMLConstants {
 		String[] aa = a.split(EC.S_SPACE);
 		String s = testEquals(aa, b);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			fail(message + "; " + s);
 		}
 	}
 
@@ -1040,7 +1035,7 @@ public final class TestUtils implements STMLConstants {
 	public static void assertEquals(String message, String[] a, String[] b) {
 		String s = testEquals(a, b);
 		if (s != null) {
-			Assert.fail(message + "; " + s + 
+			fail(message + "; " + s + 
 					"("+Util.concatenate(a, "~")+" != "+Util.concatenate(b, "~"));
 		}
 	}
@@ -1056,9 +1051,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Transform2 test,
 			Transform2 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getMatrixAsArray(), expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -1074,9 +1069,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Transform3 test,
 			Transform3 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getMatrixAsArray(), expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -1092,9 +1087,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Vector2 test, Vector2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getXY(), expected.getXY(), epsilon);
 	}
 
@@ -1109,9 +1104,9 @@ public final class TestUtils implements STMLConstants {
 	 */
 	public static void assertEquals(String msg, Vector3 test, Vector3 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + STMLConstants.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + STMLConstants.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + STMLConstants.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + STMLConstants.S_RBRAK);
 		TestUtils.assertEquals(msg, test.getArray(), expected.getArray(), epsilon);
 	}
 
@@ -1178,9 +1173,8 @@ public final class TestUtils implements STMLConstants {
 		}
 		Error ee = null;
 		try {
-			XOMTestCase.assertEquals(message, refNode, testNode);
-		} catch (ComparisonFailure e) {
-			ee = e;
+			Assertions.assertEquals(XMLUtil.getCanonicalString(refNode),
+					XMLUtil.getCanonicalString(testNode), message);
 		} catch (AssertionFailedError e) {
 			ee = e;
 		}
@@ -1236,7 +1230,7 @@ public final class TestUtils implements STMLConstants {
 			double eps) {
 		String s = testEquals(a, b, eps);
 		if (s == null) {
-			Assert.fail(message + "; arrays are equal");
+			fail(message + "; arrays are equal");
 		}
 	}
 
@@ -1254,7 +1248,7 @@ public final class TestUtils implements STMLConstants {
 	public static void assertNotEquals(String message, int[] a, int[] b) {
 		String s = testEquals(a, b);
 		if (s == null) {
-			Assert.fail(message + "; arrays are equal");
+			fail(message + "; arrays are equal");
 		}
 	}
 
@@ -1272,7 +1266,7 @@ public final class TestUtils implements STMLConstants {
 	public static void assertNotEquals(String message, String[] a, String[] b) {
 		String s = testEquals(a, b);
 		if (s == null) {
-			Assert.fail(message + "; arrays are equal");
+			fail(message + "; arrays are equal");
 		}
 	}
 
@@ -1288,12 +1282,11 @@ public final class TestUtils implements STMLConstants {
 	public static void assertNotEqualsCanonically(String message, Node node1,
 			Node node2) {
 		try {
-			Assert.assertEquals(message, node1, node2);
+			Assertions.assertEquals(node1, node2, message);
 			String s1 = XMLUtil.getCanonicalString(node1);
 			String s2 = XMLUtil.getCanonicalString(node2);
-			Assert.fail(message + "nodes should be different " + s1 + " != "
+			fail(message + "nodes should be different " + s1 + " != "
 					+ s2);
-		} catch (ComparisonFailure e) {
 		} catch (AssertionFailedError e) {
 		}
 	}
@@ -1318,7 +1311,7 @@ public final class TestUtils implements STMLConstants {
 			}
 		}
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			fail(message + "; " + s);
 		}
 	}
 
@@ -1336,10 +1329,10 @@ public final class TestUtils implements STMLConstants {
 			element.writeHTML(sw);
 			sw.close();
 		} catch (IOException e) {
-			Assert.fail("should not throw " + e);
+			fail("should not throw " + e);
 		}
 		String s = sw.toString();
-		Assert.assertEquals("HTML output ", expected, s);
+		Assertions.assertEquals(expected, s, "HTML output ");
 	}
 
 	/**
@@ -1362,7 +1355,7 @@ public final class TestUtils implements STMLConstants {
 	}
 
 	public static void neverFail(Exception e) {
-		Assert.fail("should never throw " + e);
+		fail("should never throw " + e);
 	}
 
 	public static void neverThrow(Exception e) {
@@ -1428,7 +1421,7 @@ public final class TestUtils implements STMLConstants {
 
 	static protected void reportXMLDiff(String message, String errorMessage,
 			Node refNode, Node testNode) {
-		Assert.fail(message + " ~ " + errorMessage);
+		fail(message + " ~ " + errorMessage);
 	}
 
 	static protected void reportXMLDiffInFull(String message,
@@ -1445,7 +1438,7 @@ public final class TestUtils implements STMLConstants {
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
-		Assert.fail(message + " ~ " + errorMessage);
+		fail(message + " ~ " + errorMessage);
 	}
 
 	/**

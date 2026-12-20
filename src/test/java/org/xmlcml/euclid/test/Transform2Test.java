@@ -18,9 +18,9 @@ package org.xmlcml.euclid.test;
 
 import static org.xmlcml.euclid.EC.EPS;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Angle;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.EuclidRuntimeException;
@@ -47,7 +47,7 @@ public class Transform2Test {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		t0 = new Transform2();
 		t1 = new Transform2(
@@ -67,9 +67,9 @@ public class Transform2Test {
 	 */
 	public static void assertEquals(String msg, Transform2 test,
 			Transform2 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getMatrixAsArray(), expected
 				.getMatrixAsArray(), epsilon);
 	}
@@ -86,11 +86,11 @@ public class Transform2Test {
 	 */
 	public static void assertEquals(String msg, double[] test,
 			Transform2 expected, double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + EC.S_RBRAK, test);
-		Assert.assertEquals("test should have 16 elements (" + msg + EC.S_RBRAK,
-				9, test.length);
-		Assert.assertNotNull("ref should not be null (" + msg + EC.S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + EC.S_RBRAK);
+		Assertions.assertEquals(9,
+				test.length, "test should have 16 elements (" + msg + EC.S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"ref should not be null (" + msg + EC.S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test, expected.getMatrixAsArray(),
 				epsilon);
 	}
@@ -100,10 +100,10 @@ public class Transform2Test {
 	 */
 	@Test
 	public void testTransform2() {
-		Assert.assertNotNull("transform2", t0);
+		Assertions.assertNotNull(t0, "transform2");
 		Transform2Test.assertEquals("transform2", new double[] { 1., 0., 0.,
 				0., 1., 0., 0., 0., 1. }, t0, EPS);
-		Assert.assertTrue("transform2", t0.getTransformationType() == Type.ANY);
+		Assertions.assertTrue(t0.getTransformationType() == Type.ANY, "transform2");
 	}
 
 	/**
@@ -114,10 +114,10 @@ public class Transform2Test {
 		Vector2 v = new Vector2(1., 2.);
 		Transform2 t = new Transform2(v);
 		Real2 vv = t.getTranslation();
-		Assert.assertEquals("vector", 1., vv.getX(), EPS);
-		Assert.assertEquals("vector", 2., vv.getY(), EPS);
-		Assert.assertEquals("transform2", Type.ROT_TRANS.s, t
-				.getTransformationType().s);
+		Assertions.assertEquals(1., vv.getX(), EPS, "vector");
+		Assertions.assertEquals(2., vv.getY(), EPS, "vector");
+		Assertions.assertEquals(Type.ROT_TRANS.s, t
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -127,13 +127,13 @@ public class Transform2Test {
 	public void testTransform2Angle() {
 		Transform2 ta = new Transform2(new Angle(Math.PI / 3.));
 		Angle aa = ta.getAngleOfRotation();
-		Assert.assertEquals("transform angle", Math.PI / 3., aa.getRadian(),
-				EPS);
+		Assertions.assertEquals(Math.PI / 3., aa.getRadian(), EPS,
+				"transform angle");
 		ta = new Transform2(new Angle(1.));
 		aa = ta.getAngleOfRotation();
-		Assert.assertEquals("transform angle", 1., aa.getRadian(), EPS);
-		Assert.assertEquals("transform2", Type.ROT_ORIG.s, ta
-				.getTransformationType().s);
+		Assertions.assertEquals(1., aa.getRadian(), EPS, "transform angle");
+		Assertions.assertEquals(Type.ROT_ORIG.s, ta
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -146,13 +146,13 @@ public class Transform2Test {
 		Transform2 tb = new Transform2(ta, new Real2(3., 4.));
 		// haven't checked this is right
 		Real2 tr = tb.getTranslation();
-		Assert.assertEquals("vector", -1.9641016151377553, tr.getX(), EPS);
-		Assert.assertEquals("vector", 4.598076211353316, tr.getY(), EPS);
+		Assertions.assertEquals(-1.9641016151377553, tr.getX(), EPS, "vector");
+		Assertions.assertEquals(4.598076211353316, tr.getY(), EPS, "vector");
 		Angle aa = ta.getAngleOfRotation();
-		Assert.assertEquals("transform angle", Math.PI / 3., aa.getRadian(),
-				EPS);
-		Assert.assertEquals("transform2", Type.ROT_TRANS.s, tb
-				.getTransformationType().s);
+		Assertions.assertEquals(Math.PI / 3., aa.getRadian(), EPS,
+				"transform angle");
+		Assertions.assertEquals(Type.ROT_TRANS.s, tb
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -166,8 +166,8 @@ public class Transform2Test {
 				new double[] { 0.9838699100999074, 0.17888543819998318, 0.0,
 						-0.17888543819998318, 0.9838699100999074, 0.0, 0.0,
 						0.0, 1.0, }, ta, EPS);
-		Assert.assertEquals("transform2", Type.ROT_ORIG.s, ta
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.ROT_ORIG.s, ta
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -179,8 +179,8 @@ public class Transform2Test {
 		ta = new Transform2(new Real2(1., 2.), new Real2(3., 4.));
 		Transform2Test.assertEquals("transform2", new double[] { 1.0, 2.0, 0.0,
 				3.0, 4.0, 0.0, 0.0, 0.0, 1.0, }, ta, EPS);
-		Assert.assertEquals("transform2", Type.ROT_ORIG.s, ta
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.ROT_ORIG.s, ta
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -192,8 +192,8 @@ public class Transform2Test {
 				0., 0., 1. });
 		Transform2Test.assertEquals("transform2", new double[] { 1., 0., 1.,
 				0., -1., 2., 0., 0., 1. }, ta, EPS);
-		Assert.assertEquals("transform2", Type.ROT_ORIG.s, ta
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.ROT_ORIG.s, ta
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -202,7 +202,7 @@ public class Transform2Test {
 	@Test
 	public void testTransform2Transform2() {
 		Transform2 t = new Transform2(t1);
-		Assert.assertTrue("transform", t.isEqualTo(t1));
+		Assertions.assertTrue(t.isEqualTo(t1), "transform");
 	}
 
 	/**
@@ -216,8 +216,8 @@ public class Transform2Test {
 		Transform2 t = new Transform2(rsm);
 		DoubleTestBase.assertEquals("rsm", new double[] { 1., 0., 2., 0., 1.,
 				3., 0., 0., 1. }, t.getMatrixAsArray(), EPS);
-		Assert.assertEquals("transform2", Type.NULL.s, t
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.NULL.s, t
+				.getTransformationType().s, "transform2");
 	}
 
 	/**
@@ -231,16 +231,16 @@ public class Transform2Test {
 		Transform2 t = new Transform2(rsm, new Vector2(2., 3.));
 		Transform2Test.assertEquals("rsm", new double[] { 1., 0., 2., 0., 1.,
 				3., 0., 0., 1. }, t, EPS);
-		Assert.assertEquals("transform2", Type.NULL.s, t
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.NULL.s, t
+				.getTransformationType().s, "transform2");
 		rsm = new RealSquareMatrix(3, new double[] { 1., 0., 2., 0., 1., 3.,
 				0., 0., 1. });
 		try {
 			t = new Transform2(rsm, new Vector2(2., 3.));
-			Assert.fail("should always throw " + "must have 2*2 rotation matrix");
+			Assertions.fail("should always throw " + "must have 2*2 rotation matrix");
 		} catch (EuclidRuntimeException e) {
-			Assert.assertEquals("matrix vector",
-					"must have 2*2 rotation matrix", e.getMessage());
+			Assertions.assertEquals("must have 2*2 rotation matrix",
+					e.getMessage(), "matrix vector");
 		}
 	}
 
@@ -250,7 +250,7 @@ public class Transform2Test {
 	@Test
 	public void testIsEqualToTransform2() {
 		Transform2 t = new Transform2(t1);
-		Assert.assertTrue("isEqualsTo", t.isEqualTo(t1));
+		Assertions.assertTrue(t.isEqualTo(t1), "isEqualsTo");
 	}
 
 	/**
@@ -261,8 +261,8 @@ public class Transform2Test {
 		Transform2 t = t1.concatenate(t2);
 		Transform2Test.assertEquals("concatenate", new double[] { 0.0, -1.0,
 				0.5, -1.0, 0.0, -0.7, 0.0, 0.0, 1.0, }, t, EPS);
-		Assert.assertEquals("concatenate", Type.ROT_ORIG.s, t
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.ROT_ORIG.s, t
+				.getTransformationType().s, "concatenate");
 	}
 
 	/**
@@ -272,8 +272,8 @@ public class Transform2Test {
 	public void testSetTransformationType() {
 		Transform2 t = t1.concatenate(t2);
 		t.setTransformationType(Type.ROT_TRANS);
-		Assert.assertEquals("setType", Type.ROT_TRANS.s, t
-				.getTransformationType().s);
+		Assertions.assertEquals(Type.ROT_TRANS.s, t
+				.getTransformationType().s, "setType");
 	}
 
 	/**
@@ -284,17 +284,17 @@ public class Transform2Test {
 		// not sure this works
 		Transform2 t = new Transform2(new double[] { 0., 1., 0., -1., 0., 0.,
 				0., 0., 1. });
-		Assert
-				.assertEquals("getType", Type.NULL.s,
-						t.getTransformationType().s);
+		Assertions
+				.assertEquals(Type.NULL.s, t.getTransformationType().s,
+						"getType");
 		t = new Transform2(new double[] { 1., 0., 0., 0., 1., 0., 0., 0., 1. });
-		Assert
-				.assertEquals("getType", Type.NULL.s,
-						t.getTransformationType().s);
+		Assertions
+				.assertEquals(Type.NULL.s, t.getTransformationType().s,
+						"getType");
 		t = new Transform2(new double[] { 1., 0., 2., 0., 1., 3., 0., 0., 1. });
-		Assert
-				.assertEquals("getType", Type.NULL.s,
-						t.getTransformationType().s);
+		Assertions
+				.assertEquals(Type.NULL.s, t.getTransformationType().s,
+						"getType");
 	}
 
 	/**
@@ -305,7 +305,7 @@ public class Transform2Test {
 		Transform2 t = new Transform2(new double[] { 0., 1., 0., -1., 0., 0.,
 				0., 0., 1. });
 		Angle a = t.getAngleOfRotation();
-		Assert.assertEquals("getAngle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "getAngle");
 	}
 
 	/**
@@ -324,8 +324,8 @@ public class Transform2Test {
 	@Test
 	public void testGetTranslation() {
 		Real2 v = t2.getTranslation();
-		Assert.assertEquals("translation", 0.7, v.getX(), EPS);
-		Assert.assertEquals("translation", 0.5, v.getY(), EPS);
+		Assertions.assertEquals(0.7, v.getX(), EPS, "translation");
+		Assertions.assertEquals(0.5, v.getY(), EPS, "translation");
 	}
 
 	/**
@@ -362,7 +362,7 @@ public class Transform2Test {
 		Transform2 t = new Transform2(new double[] { 0., 1., 0., -1., 0.3, 0.,
 				0., 0., 1. });
 		Angle a = t.getAngleOfRotation();
-		Assert.assertEquals("getAngle", Math.PI / 2., a.getRadian(), EPS);
+		Assertions.assertEquals(Math.PI / 2., a.getRadian(), EPS, "getAngle");
 	}
 	
 	/**
@@ -373,7 +373,7 @@ public class Transform2Test {
 		Transform2 t = new Transform2(new double[] { 1., 0.3, 0., 0., 1, 0.,
 				0., 0., 1. });
 		Angle a = t.getAngleOfRotation();
-		Assert.assertEquals("getAngle", 0., a.getRadian(), EPS);
+		Assertions.assertEquals(0., a.getRadian(), EPS, "getAngle");
 	}
 	/**
 	 * rotation may be confused with skew
@@ -383,7 +383,7 @@ public class Transform2Test {
 		Transform2 t = new Transform2(new double[] { 10., 3., 0., 0., 10., 0.,
 				0., 0., 1. });
 		Angle a = t.getAngleOfRotation();
-		Assert.assertEquals("getAngle", 0., a.getRadian(), EPS);
+		Assertions.assertEquals(0., a.getRadian(), EPS, "getAngle");
 	}
 	
 }

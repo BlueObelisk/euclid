@@ -16,14 +16,15 @@
 
 package org.xmlcml.euclid.test;
 
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.xmlcml.euclid.EC.EPS;
 import static org.xmlcml.euclid.EC.S_EMPTY;
 import static org.xmlcml.euclid.EC.S_RBRAK;
 import static org.xmlcml.euclid.test.EuclidTestBase.getAssertFormat;
-import junit.framework.Assert;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Int;
@@ -46,7 +47,7 @@ public class MatrixTest {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 	}
 
@@ -66,18 +67,18 @@ public class MatrixTest {
 	public static void assertEquals(String message, RealMatrix a, RealMatrix b,
 			double eps) {
 		if (a == null || b == null) {
-			Assert.fail(getAssertFormat(message, "double[]", "null"));
+			fail(getAssertFormat(message, "double[]", "null"));
 		}
 		int aRows = a.getRows();
 		int bRows = b.getRows();
 		int aCols = a.getCols();
 		int bCols = b.getCols();
 		if (aRows != bRows) {
-			Assert.fail(getAssertFormat(message + "; unequal rows in matrices",
+			fail(getAssertFormat(message + "; unequal rows in matrices",
 					S_EMPTY + aRows, S_EMPTY + bRows));
 		}
 		if (aCols != bCols) {
-			Assert.fail(getAssertFormat(message + "; unequal cols in matrices",
+			fail(getAssertFormat(message + "; unequal cols in matrices",
 					S_EMPTY + aCols, S_EMPTY + bCols));
 		}
 		double[][] aMat = a.getMatrix();
@@ -85,7 +86,7 @@ public class MatrixTest {
 		for (int i = 0; i < aRows; i++) {
 			for (int j = 0; j < aCols; j++) {
 				if (!Real.isEqual(aMat[i][j], bMat[i][j], eps)) {
-					Assert.fail(getAssertFormat(message + "; unequal element ("
+					fail(getAssertFormat(message + "; unequal element ("
 							+ i + ", " + j + S_RBRAK, S_EMPTY + aMat[i][j],
 							S_EMPTY + bMat[i][j]));
 				}
@@ -106,23 +107,23 @@ public class MatrixTest {
 	 */
 	public static void assertEquals(String message, IntMatrix a, IntMatrix b) {
 		if (a == null || b == null) {
-			Assert.fail(getAssertFormat(message, "IntMatrix", "null"));
+			fail(getAssertFormat(message, "IntMatrix", "null"));
 		}
 		int aRows = a.getRows();
 		int bRows = b.getRows();
 		int aCols = a.getCols();
 		int bCols = b.getCols();
 		if (aRows != bRows) {
-			Assert.fail(getAssertFormat(message + "; unequal rows in matrices",
+			fail(getAssertFormat(message + "; unequal rows in matrices",
 					S_EMPTY + aRows, S_EMPTY + bRows));
 		}
 		if (aCols != bCols) {
-			Assert.fail(getAssertFormat(message + "; unequal cols in matrices",
+			fail(getAssertFormat(message + "; unequal cols in matrices",
 					S_EMPTY + aCols, S_EMPTY + bCols));
 		}
 		String s = Int.testEquals(a.getMatrix(), b.getMatrix());
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			fail(message + "; " + s);
 		}
 	}
 
@@ -134,7 +135,7 @@ public class MatrixTest {
 		RealMatrix b = new RealMatrix(2, 3, new double[] { 11.0, 12.0, 13.0,
 				21.0, 28.0, 23.0 });
 		MatrixTest.assertEquals("MatrixTest", a, a, EPS);
-		Assert.assertNotNull(b);
+		Assertions.assertNotNull(b);
 	}
 
 	/** test */
@@ -142,8 +143,8 @@ public class MatrixTest {
 	public void testIntMatrix() {
 		IntMatrix a = new IntMatrix(2, 3, new int[] { 11, 12, 13, 21, 22, 23 });
 		IntMatrix b = new IntMatrix(2, 3, new int[] { 11, 12, 13, 21, 28, 23 });
-		Assert.assertNotNull(b);
-		Assert.assertEquals("MatrixTest", a, a);
+		Assertions.assertNotNull(b);
+		Assertions.assertEquals(a, a, "MatrixTest");
 	}
 
 }

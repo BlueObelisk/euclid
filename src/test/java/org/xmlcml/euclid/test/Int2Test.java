@@ -16,9 +16,9 @@
 
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xmlcml.euclid.Int2;
 
 /**
@@ -40,7 +40,7 @@ public class Int2Test {
 	 * 
 	 * @throws Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		i0 = new Int2();
 		i11 = new Int2(1, 1);
@@ -52,7 +52,7 @@ public class Int2Test {
 	 */
 	@Test
 	public void testInt2() {
-		Assert.assertEquals("int2", "(0,0)", i0.toString());
+		Assertions.assertEquals("(0,0)", i0.toString(), "int2");
 	}
 
 	/**
@@ -60,7 +60,7 @@ public class Int2Test {
 	 */
 	@Test
 	public void testInt2IntInt() {
-		Assert.assertEquals("int2", "(1,2)", i12.toString());
+		Assertions.assertEquals("(1,2)", i12.toString(), "int2");
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class Int2Test {
 	@Test
 	public void testInt2Int2() {
 		Int2 ii = new Int2(i12);
-		Assert.assertEquals("int2", "(1,2)", ii.toString());
+		Assertions.assertEquals("(1,2)", ii.toString(), "int2");
 	}
 
 	/**
@@ -78,7 +78,7 @@ public class Int2Test {
 	@Test
 	public void testSwap() {
 		i12.swap();
-		Assert.assertEquals("int2", "(2,1)", i12.toString());
+		Assertions.assertEquals("(2,1)", i12.toString(), "int2");
 	}
 
 	/**
@@ -87,7 +87,7 @@ public class Int2Test {
 	@Test
 	public void testSortAscending() {
 		i12.sortAscending();
-		Assert.assertEquals("int2", "(1,2)", i12.toString());
+		Assertions.assertEquals("(1,2)", i12.toString(), "int2");
 	}
 
 	/**
@@ -96,7 +96,7 @@ public class Int2Test {
 	@Test
 	public void testSortDescending() {
 		i12.sortDescending();
-		Assert.assertEquals("int2", "(2,1)", i12.toString());
+		Assertions.assertEquals("(2,1)", i12.toString(), "int2");
 	}
 
 	/**
@@ -105,7 +105,7 @@ public class Int2Test {
 	@Test
 	public void testClear() {
 		i12.clear();
-		Assert.assertEquals("int2", "(0,0)", i12.toString());
+		Assertions.assertEquals("(0,0)", i12.toString(), "int2");
 	}
 
 	/**
@@ -114,7 +114,7 @@ public class Int2Test {
 	@Test
 	public void testSetX() {
 		i12.setX(3);
-		Assert.assertEquals("int2", "(3,2)", i12.toString());
+		Assertions.assertEquals("(3,2)", i12.toString(), "int2");
 	}
 
 	/**
@@ -123,7 +123,7 @@ public class Int2Test {
 	@Test
 	public void testSetY() {
 		i12.setY(3);
-		Assert.assertEquals("int2", "(1,3)", i12.toString());
+		Assertions.assertEquals("(1,3)", i12.toString(), "int2");
 	}
 
 	/**
@@ -131,8 +131,8 @@ public class Int2Test {
 	 */
 	@Test
 	public void testIsEqualTo() {
-		Assert.assertTrue("equals", i12.isEqualTo(i12));
-		Assert.assertFalse("equals", i11.isEqualTo(i12));
+		Assertions.assertTrue(i12.isEqualTo(i12), "equals");
+		Assertions.assertFalse(i11.isEqualTo(i12), "equals");
 	}
 
 	/**
@@ -141,7 +141,7 @@ public class Int2Test {
 	@Test
 	public void testPlus() {
 		Int2 ii = i12.plus(i11);
-		Assert.assertEquals("plus", "(2,3)", ii.toString());
+		Assertions.assertEquals("(2,3)", ii.toString(), "plus");
 	}
 
 	/**
@@ -150,7 +150,7 @@ public class Int2Test {
 	@Test
 	public void testSubtract() {
 		Int2 ii = i12.subtract(i11);
-		Assert.assertEquals("subtract", "(0,1)", ii.toString());
+		Assertions.assertEquals("(0,1)", ii.toString(), "subtract");
 	}
 
 	/**
@@ -159,7 +159,7 @@ public class Int2Test {
 	@Test
 	public void testNegative() {
 		i12.negative();
-		Assert.assertEquals("negative", "(-1,-2)", i12.toString());
+		Assertions.assertEquals("(-1,-2)", i12.toString(), "negative");
 	}
 
 	/**
@@ -168,7 +168,7 @@ public class Int2Test {
 	@Test
 	public void testMultiplyBy() {
 		Int2 ii = i12.multiplyBy(3);
-		Assert.assertEquals("multiply", "(3,6)", ii.toString());
+		Assertions.assertEquals("(3,6)", ii.toString(), "multiply");
 	}
 
 	/**
@@ -176,7 +176,7 @@ public class Int2Test {
 	 */
 	@Test
 	public void testGetX() {
-		Assert.assertEquals("getX", 1, i12.getX());
+		Assertions.assertEquals(1, i12.getX(), "getX");
 	}
 
 	/**
@@ -184,7 +184,7 @@ public class Int2Test {
 	 */
 	@Test
 	public void testGetY() {
-		Assert.assertEquals("getY", 2, i12.getY());
+		Assertions.assertEquals(2, i12.getY(), "getY");
 	}
 
 	/**
@@ -192,8 +192,8 @@ public class Int2Test {
 	 */
 	@Test
 	public void testElementAt() {
-		Assert.assertEquals("elementAt", 1, i12.elementAt(0));
-		Assert.assertEquals("elementAt", 2, i12.elementAt(1));
+		Assertions.assertEquals(1, i12.elementAt(0), "elementAt");
+		Assertions.assertEquals(2, i12.elementAt(1), "elementAt");
 	}
 
 	/**
@@ -202,7 +202,7 @@ public class Int2Test {
 	@Test
 	public void testGetMidPoint() {
 		Int2 m = i12.getMidPoint(new Int2(3, 4));
-		Assert.assertEquals("mid point", "(2,3)", m.toString());
+		Assertions.assertEquals("(2,3)", m.toString(), "mid point");
 	}
 
 	/**
@@ -211,7 +211,7 @@ public class Int2Test {
 	@Test
 	public void testDotProduct() {
 		int i = i12.dotProduct(new Int2(3, 4));
-		Assert.assertEquals("dor", 11, i);
+		Assertions.assertEquals(11, i, "dor");
 	}
 
 	/**
@@ -219,7 +219,7 @@ public class Int2Test {
 	 */
 	@Test
 	public void testToString() {
-		Assert.assertEquals("toString", "(1,2)", i12.toString());
+		Assertions.assertEquals("(1,2)", i12.toString(), "toString");
 	}
 
 }

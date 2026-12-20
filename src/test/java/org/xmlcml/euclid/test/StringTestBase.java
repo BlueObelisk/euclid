@@ -15,7 +15,7 @@
  */
 package org.xmlcml.euclid.test;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * 
@@ -48,7 +48,7 @@ public class StringTestBase {
 	public static void assertEquals(String message, String[] a, String[] b) {
 		String s = testEquals(a, b);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			Assertions.fail(message + "; " + s);
 		}
 	}
 
@@ -65,12 +65,12 @@ public class StringTestBase {
 	 */
 	public static void assertEquals(String message, String expected, String[] actual) {
 		if(expected==null){
-			Assert.fail(message+"; "+"null expected String");
+			Assertions.fail(message+"; "+"null expected String");
 		}
 		String[] aa = expected.split(S_SPACE);
 		String s = testEquals(aa, actual);
 		if (s != null) {
-			Assert.fail(message + "; " + s);
+			Assertions.fail(message + "; " + s);
 		}
 	}
 
@@ -118,7 +118,7 @@ public class StringTestBase {
 	public static void assertNotEquals(String message, String[] expected, String[] actual) {
 		String s = testEquals(expected, actual);
 		if (s == null) {
-			Assert.fail(message + "; arrays are equal");
+			Assertions.fail(message + "; arrays are equal");
 		}
 	}
 

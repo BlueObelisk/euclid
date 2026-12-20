@@ -14,8 +14,8 @@
  */
 package org.xmlcml.stml;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import nu.xom.Element;
 
@@ -24,14 +24,14 @@ public class STMLArrayTest {
 	@Test
 	public void testDefaultConstructor() {
 		STMLArray array = new STMLArray();
-		Assert.assertNotNull(array);
+		Assertions.assertNotNull(array);
 	}
 
 	@Test
 	public void testCopy() {
 		STMLArray array = new STMLArray();
 		Element copy = array.copy();
-		Assert.assertTrue(copy instanceof STMLArray);
+		Assertions.assertTrue(copy instanceof STMLArray);
 	}
 
 }

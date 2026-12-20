@@ -17,7 +17,7 @@ package org.xmlcml.euclid.testutil;
 
 import static org.xmlcml.euclid.EuclidConstants.S_RBRAK;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.xmlcml.euclid.Real2;
 import org.xmlcml.euclid.test.DoubleTestBase;
 
@@ -34,9 +34,9 @@ public class Real2TestUtil {
 	
 	public static void assertEquals(String msg, Real2 test, Real2 expected,
 			double epsilon) {
-		Assert.assertNotNull("test should not be null (" + msg + S_RBRAK, test);
-		Assert.assertNotNull("expected should not be null (" + msg + S_RBRAK,
-				expected);
+		Assertions.assertNotNull(test, "test should not be null (" + msg + S_RBRAK);
+		Assertions.assertNotNull(expected,
+				"expected should not be null (" + msg + S_RBRAK);
 		DoubleTestBase.assertEquals(msg, test.getXY(), expected.getXY(),
 				epsilon);
 	}
